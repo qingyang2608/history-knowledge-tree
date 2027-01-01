@@ -9,6 +9,8 @@
     { id: 'world', t: '世界史', era: '约前3500年—至今', icon: '🌍', children: window.__D5 }
   ];
 
+  var WENDA = window.__WD || [];
+
   var GROUP_ICON = {
     __g1: '🦴', __g2: '🏺', __g3: '🏯', __g4: '⚔️', __g5: '🏛️', __g6: '🧭', __g7: '👑', __g8: '🚢',
     __g9: '🔥', __g10: '🚩', __g11: '🌅', __g12: '🔧', __g13: '🚀', __g14: '🗿', __g15: '⚗️', __g16: '🛰️'
@@ -42,7 +44,9 @@
     { id: 'hundred', icon: '🗡️', name: '百题斩', desc: '累计答对 100 题', chk: function (s) { return s.correct >= 100; } },
     { id: 'xueba', icon: '👑', name: '状元及第', desc: '成长值达到 1900 XP', chk: function (s) { return s.xp >= 1900; } },
     { id: 'mk3', icon: '🩹', name: '错题终结者', desc: '攻克 3 道错题（连对 3 次）', chk: function (s, c) { return c.masteredMistakes >= 3; } },
-    { id: 'mk10', icon: '🧹', name: '错题清道夫', desc: '攻克 10 道错题', chk: function (s, c) { return c.masteredMistakes >= 10; } }
+    { id: 'mk10', icon: '🧹', name: '错题清道夫', desc: '攻克 10 道错题', chk: function (s, c) { return c.masteredMistakes >= 10; } },
+    { id: 'qa1', icon: '✍️', name: '笔下有神', desc: '一道问答题自评得分率达 80%', chk: function (s, c) { return c.qaGood >= 1; } },
+    { id: 'qa5', icon: '📜', name: '答题圣手', desc: '5 道问答题拿到满分', chk: function (s, c) { return c.qaPerfect >= 5; } }
   ];
 
   var S = {
@@ -56,7 +60,10 @@
     nodeMap: {},
     groupMap: {},
     leaves: [],
-    groups: []
+    groups: [],
+    qas: [],
+    qaById: {},
+    qaByLeaf: {}
   };
 
   /* ---------- 工具 ---------- */
@@ -92,7 +99,7 @@
 
   /* ---------- 存档 ---------- */
   function freshState() {
-    return { v: 2, nodes: {}, xp: 0, streak: 0, bestStreak: 0, correct: 0, answered: 0, perfectRuns: 0, badges: {}, levels: {}, mistakes: {} };
+    return { v: 2, nodes: {}, xp: 0, streak: 0, bestStreak: 0, correct: 0, answered: 0, perfectRuns: 0, badges: {}, levels: {}, mistakes: {}, qa: {} };
   }
   function loadProgress() {
     var st = null;
@@ -141,7 +148,14 @@
     Object.keys(s.levels).forEach(function (k) { if (s.levels[k] && s.levels[k].stars > 0) cleared++; });
     var pendingMistakes = 0, masteredMistakes = 0;
     Object.keys(s.mistakes || {}).forEach(function (k) { var m = s.mistakes[k]; if (!m) return; if (m.mastered) masteredMistakes++; else pendingMistakes++; });
-    return { good: good, seen: seen, cleared: cleared, pendingMistakes: pendingMistakes, masteredMistakes: masteredMistakes };
+    var qaGood = 0, qaPerfect = 0, qaDone = 0;
+    Object.keys(s.qa || {}).forEach(function (k) {
+      var r = s.qa[k]; if (!r || !r.tries) return;
+      qaDone++;
+      if (r.best >= 80) qaGood++;
+      if (r.best >= 100) qaPerfect++;
+    });
+    return { good: good, seen: seen, cleared: cleared, pendingMistakes: pendingMistakes, masteredMistakes: masteredMistakes, qaGood: qaGood, qaPerfect: qaPerfect, qaDone: qaDone };
   }
   function stars(n) {
     var s = '';
@@ -176,6 +190,15 @@
         });
       });
     });
+    S.qas = []; S.qaById = {}; S.qaByLeaf = {};
+    WENDA.forEach(function (w) {
+      var ent = S.nodeMap[w.leaf];
+      if (!ent || ent.type !== 'leaf') return;
+      w._leaf = ent.data;
+      S.qas.push(w);
+      S.qaById[w.id] = w;
+      (S.qaByLeaf[w.leaf] = S.qaByLeaf[w.leaf] || []).push(w);
+    });
   }
 
   /* ---------- 筛选 ---------- */
@@ -189,7 +212,10 @@
   function matchQuery(leaf) {
     var q = S.query.trim().toLowerCase();
     if (!q) return true;
-    var hay = [leaf.t, leaf.era, leaf.sum, leaf.tip || '', leaf.pts.join(' '), leaf.qs.map(function (x) { return x.q; }).join(' ')].join(' ').toLowerCase();
+    var qaText = (S.qaByLeaf[leaf.id] || []).map(function (w) {
+      return [w.type || '', w.mat || '', w.q, w.ans, w.pts.map(function (p) { return p[0]; }).join(' ')].join(' ');
+    }).join(' ');
+    var hay = [leaf.t, leaf.era, leaf.sum, leaf.tip || '', leaf.pts.join(' '), leaf.qs.map(function (x) { return x.q; }).join(' '), qaText].join(' ').toLowerCase();
     return hay.indexOf(q) >= 0;
   }
   function visibleGroups() {
@@ -298,9 +324,10 @@
       '<div>' +
       '<p class="map-kicker">闯关模式 · 共 16 关</p>' +
       '<h1>从元谋人打到世界多极化，一关一关啃下来</h1>' +
-      '<p class="map-sub">每关抽 6 道题：正确率 ≥80% 得 ★★★，≥60% 得 ★★，≥40% 得 ★。答对加成长值，连对还有额外加成；答错当场给解析，并把该知识点自动标成“薄弱”。</p>' +
+      '<p class="map-sub">每关抽 6 道题：正确率 ≥80% 得 ★★★，≥60% 得 ★★，≥40% 得 ★。答对加成长值，连对还有额外加成；答错当场给解析，并把该知识点自动标成“薄弱”。另有 ' + S.qas.length + ' 道材料问答题，写完后对照参考答案、逐个勾选得分点自评。</p>' +
       '<div class="hero-actions">' +
       '<button class="btn primary big" data-act="continue">▶ 继续闯关：' + esc(nextG.data.t) + '</button>' +
+      '<button class="btn big" data-act="open-qa">✍️ 问答题（' + S.qas.length + ' 题 · 带得分点）</button>' +
       '<button class="btn big" data-act="random-node">🎲 随机抽个考点</button>' +
       '</div></div>' +
       '<div class="map-stats">' +
@@ -346,6 +373,34 @@
   }
 
   /* ---------- 渲染：节点详情 ---------- */
+  function qaTotal(w) { var t = 0; w.pts.forEach(function (p) { t += p[1]; }); return t; }
+  function qaScoreLabel(pct) { return pct >= 100 ? '满分' : pct >= 80 ? '优秀' : pct >= 60 ? '及格' : '待补'; }
+  function qaAnswerHtml(w) {
+    return '<div class="qa-ans" hidden>' +
+      '<div class="qa-ans-label">参考答案</div>' +
+      '<div class="qa-ans-text">' + rich(w.ans) + '</div>' +
+      '<div class="qa-ans-label">得分点（共 ' + qaTotal(w) + ' 分）</div>' +
+      '<ul class="qa-pts">' + w.pts.map(function (p, i) {
+        return '<li><span class="qa-pt-no">' + (i + 1) + '</span><span class="qa-pt-txt">' + rich(p[0]) + '</span><span class="qa-pt-sc">' + p[1] + ' 分</span></li>';
+      }).join('') + '</ul>' +
+      (w.tip ? '<div class="qa-tip">💡 ' + rich(w.tip) + '</div>' : '') +
+      '</div>';
+  }
+  function renderNodeQa(leaf) {
+    var list = S.qaByLeaf[leaf.id] || [];
+    if (!list.length) return '';
+    return '<div class="sec"><h3>问答题 · 参考答案与得分点</h3>' +
+      list.map(function (w) {
+        var rec = S.state.qa[w.id];
+        var best = rec && rec.tries ? '<span class="qa-best">最佳 ' + Math.round(rec.best / 100 * qaTotal(w)) + '/' + qaTotal(w) + ' 分</span>' : '';
+        return '<div class="qa-card" data-qa="' + w.id + '">' +
+          '<div class="qa-top"><span class="qa-type">' + esc(w.type || '简答题') + '</span>' + best + '</div>' +
+          (w.mat ? '<div class="qa-mat">' + rich(w.mat) + '</div>' : '') +
+          '<div class="qa-q">' + rich(w.q) + '</div>' +
+          '<button class="btn ghost sm qa-toggle" data-act="toggle-qa-ans">查看参考答案与得分点 ▾</button>' +
+          qaAnswerHtml(w) + '</div>';
+      }).join('') + '</div>';
+  }
   function renderDetail() {
     if (S.view === 'map') { renderMap(); return; }
     if (!S.sel) S.sel = S.leaves[0].id;
@@ -372,6 +427,7 @@
         }).join('') + '</div></div>';
     }
 
+    var nodeQas = S.qaByLeaf[leaf.id] || [];
     host.innerHTML = '' +
       '<div class="crumb"><button class="backmap" data-act="view" data-view="map">← 闯关地图</button><i>/</i><span>' + leaf._block.icon + ' ' + esc(leaf._block.t) + '</span><i>/</i><span>' + esc(leaf._group.t) + '</span><i>/</i><span class="crumb-cur">第 ' + (idx + 1) + ' 节</span></div>' +
       '<div class="detail-head">' +
@@ -382,12 +438,14 @@
       '<span class="mastery-tag m-' + m.level + '">' + m.label + (m.tot ? '（' + Math.round(m.acc * 100) + '% · ' + m.tot + '题）' : '') + '</span>' +
       '</div></div>' +
       '<div class="detail-actions">' +
+      (nodeQas.length ? '<button class="btn" data-act="qa-node">✍️ 练本节问答（' + nodeQas.length + '题）</button>' : '') +
       '<button class="btn primary" data-act="practice-node">⚔️ 随堂练习（' + leaf.qs.length + '题）</button>' +
       '</div></div>' +
       '<p class="summary">' + rich(leaf.sum) + '</p>' +
       '<div class="sec"><h3>核心考点</h3><ul class="points">' + ptsHtml + '</ul></div>' +
       (leaf.tip ? '<div class="tipbox"><b>💡 易错点拨</b><p>' + rich(leaf.tip) + '</p></div>' : '') +
       relHtml +
+      renderNodeQa(leaf) +
       '<div class="pager">' +
       (prev ? '<button class="btn ghost" data-jump="' + prev.id + '">← ' + esc(prev.t) + '</button>' : '<span></span>') +
       (next ? '<button class="btn ghost right" data-jump="' + next.id + '">' + esc(next.t) + ' →</button>' : '<span></span>') +
@@ -580,6 +638,7 @@
     var q = S.quiz;
     var box = $('#quizbox');
     if (!q) { box.innerHTML = ''; return; }
+    if (q.view.indexOf('qa-') === 0) { renderQa(box, q); return; }
 
     if (q.view === 'setup') {
       var pal = poolFor(q.scope).length;
@@ -614,6 +673,7 @@
         '<div class="bstat"><b>' + c.cleared + '/16</b><span>通关时期</span></div>' +
         '<div class="bstat"><b>' + (tot2 ? acc0 + '%' : '—') + '</b><span>正确率</span></div>' +
         '<div class="bstat"><b>' + s.bestStreak + '</b><span>最佳连击</span></div>' +
+        '<div class="bstat"><b>' + c.qaGood + '/' + S.qas.length + '</b><span>问答掌握</span></div>' +
         '</div>' +
         '<p class="qz-label">成就 ' + got + ' / ' + BADGES.length + '</p>' +
         '<div class="badge-grid">' + BADGES.map(function (b) {
@@ -707,6 +767,249 @@
         '<button class="btn" data-act="requiz">同范围再来一次</button>' +
         (q.scope === 'mistakes' && collectMistakes().pending.length ? '<button class="btn" data-act="quiz-mistakes">再刷一轮错题（' + collectMistakes().pending.length + '）</button>' : '') +
         (q.record ? '<button class="btn" data-act="next-level">挑战下一关 →</button>' : '') +
+        '<button class="btn primary" data-act="close-quiz">返回</button>' +
+        '</div></div>';
+      return;
+    }
+  }
+
+  /* ---------- 问答题引擎 ---------- */
+  function qaScopeLabel(scope) {
+    var map = { all: '全部问答题', cna: '中国古代史', cnm: '中国近代史', cnc: '中国现代史', world: '世界史', star3: '仅三星高频', qaweak: '未掌握问答', 'qa-retry': '失分题重做' };
+    if (scope.indexOf('node:') === 0) {
+      var e = S.nodeMap[scope.slice(5)];
+      return (e ? e.data.t : '本节') + ' · 问答';
+    }
+    return map[scope] || '全部问答题';
+  }
+  function matchQaScope(w, scope) {
+    var l = w._leaf;
+    if (scope === 'all' || scope === 'qa-retry') return true;
+    if (scope === 'cna') return l._block.id === 'cn-ancient';
+    if (scope === 'cnm') return l._block.id === 'cn-modern';
+    if (scope === 'cnc') return l._block.id === 'cn-contemp';
+    if (scope === 'world') return l._block.id === 'world';
+    if (scope === 'star3') return l.star >= 3;
+    if (scope === 'qaweak') { var r = S.state.qa[w.id]; return !r || !r.tries || r.best < 80; }
+    if (scope === 'node') return l.id === S.sel;
+    if (scope.indexOf('node:') === 0) return l.id === scope.slice(5);
+    return true;
+  }
+  function poolQa(scope) {
+    var out = [];
+    S.qas.forEach(function (w) { if (matchQaScope(w, scope)) out.push({ qa: w, leaf: w._leaf }); });
+    return out;
+  }
+  function openQa(scope) {
+    S.quiz = { view: 'qa-setup', scope: scope || 'all', count: 5 };
+    renderQuiz();
+    showMask();
+  }
+  function beginQa(scope, count) {
+    var pool = poolQa(scope);
+    if (!pool.length) { toast('📭', '没有可用的问答题', '换一个范围试试。'); return; }
+    var picked = shuffle(pool);
+    if (count && count < picked.length) picked = picked.slice(0, count);
+    S.quiz = { view: 'qa-run', scope: scope, items: picked, i: 0, revealed: false, hits: [], results: [], draft: {}, startAt: Date.now(), finished: false };
+    renderQuiz();
+  }
+  function qaReveal() {
+    var q = S.quiz;
+    if (!q || q.view !== 'qa-run' || q.revealed) return;
+    q.revealed = true;
+    q.hits = q.items[q.i].qa.pts.map(function () { return false; });
+    renderQuiz();
+  }
+  function qaHit(i) {
+    var q = S.quiz;
+    if (!q || q.view !== 'qa-run' || !q.revealed) return;
+    if (i < 0 || i >= q.hits.length) return;
+    q.hits[i] = !q.hits[i];
+    renderQuiz();
+  }
+  function applyQaResult(w, leaf, got, total, pct) {
+    var st = S.state, before = levelInfo(st.xp).i;
+    var base = 12 + (leaf.star === 3 ? 3 : 0);
+    var gain = Math.round(base * pct / 100) + (pct >= 100 ? 4 : 0);
+    var rec = st.qa[w.id] || (st.qa[w.id] = { tries: 0, best: 0, last: 0, at: 0 });
+    rec.tries++; rec.last = pct; rec.at = Date.now();
+    if (pct > rec.best) rec.best = pct;
+    st.answered++;
+    if (pct >= 80) {
+      st.correct++;
+      st.streak = (st.streak || 0) + 1;
+      if (st.streak > st.bestStreak) st.bestStreak = st.streak;
+      if (st.streak >= 5) gain += 10; else if (st.streak >= 3) gain += 5;
+      pget(leaf.id).r++;
+    } else {
+      st.streak = 0;
+      pget(leaf.id).w++;
+    }
+    st.xp += gain;
+    pget(leaf.id).seen = true;
+    var after = levelInfo(st.xp);
+    if (after.i > before) toast('🎉', '升级！' + after.cur.icon + ' ' + after.cur.name, '当前成长值 ' + st.xp + ' XP');
+    saveProgress();
+    checkBadges();
+    return gain;
+  }
+  function qaNext() {
+    var q = S.quiz;
+    if (!q || q.view !== 'qa-run' || !q.revealed) return;
+    var it = q.items[q.i], w = it.qa;
+    var total = qaTotal(w), got = 0;
+    w.pts.forEach(function (p, i) { if (q.hits[i]) got += p[1]; });
+    var pct = total ? Math.round(got / total * 100) : 0;
+    var gain = applyQaResult(w, it.leaf, got, total, pct);
+    q.results.push({
+      id: w.id, got: got, total: total, pct: pct, gain: gain,
+      missed: w.pts.map(function (p, i) { return q.hits[i] ? -1 : i; }).filter(function (x) { return x >= 0; })
+    });
+    if (q.i === q.items.length - 1) {
+      q.view = 'qa-result';
+      q.finished = true;
+      q.endAt = Date.now();
+      renderQuiz();
+      renderStats(); renderLevel(); renderTree();
+      if (S.view === 'node') renderDetail();
+      return;
+    }
+    q.i++; q.revealed = false; q.hits = [];
+    renderQuiz();
+  }
+  function qaRetryMissed() {
+    var q = S.quiz;
+    if (!q || !q.results) return;
+    var items = [];
+    q.results.forEach(function (r) {
+      if (r.pct >= 80) return;
+      var w = S.qaById[r.id];
+      if (w) items.push({ qa: w, leaf: w._leaf });
+    });
+    if (!items.length) return;
+    S.quiz = { view: 'qa-run', scope: 'qa-retry', items: items, i: 0, revealed: false, hits: [], results: [], draft: {}, startAt: Date.now(), finished: false };
+    renderQuiz();
+  }
+  function qaAgain() {
+    var q = S.quiz;
+    if (!q) return;
+    var sc = q.scope === 'qa-retry' ? 'all' : q.scope;
+    var cnt = q.items && q.items.length > 5 ? 10 : 5;
+    S.quiz = { view: 'qa-setup', scope: sc, count: cnt };
+    renderQuiz();
+  }
+  function renderQa(box, q) {
+    if (q.view === 'qa-setup') {
+      var pal = poolQa(q.scope).length;
+      var c = counts();
+      var scopes = [['all', '全部'], ['cna', '中国古代史'], ['cnm', '中国近代史'], ['cnc', '中国现代史'], ['world', '世界史'], ['star3', '仅三星高频'], ['qaweak', '未掌握问答']];
+      box.innerHTML = '<div class="qz-head"><h2>✍️ 问答题 · 参考答案与得分点</h2><button class="icon-btn" data-act="close-quiz">✕</button></div>' +
+        '<div class="qz-body">' +
+        '<p class="qz-pool">共 <b>' + S.qas.length + '</b> 道材料/简答题，覆盖全部 <b>★★★</b> 高频考点。作答流程：先自己写要点 → 看参考答案 → 逐个勾选你答到的<b>得分点</b>自评。得分率 ≥80% 记为掌握，满分额外奖励 XP。</p>' +
+        '<div class="bstats">' +
+        '<div class="bstat"><b>' + S.qas.length + '</b><span>问答题总数</span></div>' +
+        '<div class="bstat"><b>' + c.qaGood + '</b><span>已掌握 ≥80%</span></div>' +
+        '<div class="bstat"><b>' + c.qaPerfect + '</b><span>满分题</span></div>' +
+        '<div class="bstat"><b>' + c.qaDone + '</b><span>已练过</span></div>' +
+        '</div>' +
+        '<p class="qz-label">练习范围</p>' +
+        '<div class="scope-grid">' +
+        scopes.map(function (s) {
+          return '<button class="scope-btn' + (q.scope === s[0] ? ' on' : '') + '" data-act="qa-scope" data-scope="' + s[0] + '">' + s[1] + '</button>';
+        }).join('') + '</div>' +
+        '<p class="qz-label">题量</p>' +
+        '<div class="scope-grid">' +
+        [3, 5, 10, 0].map(function (n) {
+          return '<button class="scope-btn' + (q.count === n ? ' on' : '') + '" data-act="qa-count" data-count="' + n + '">' + (n === 0 ? '全部' : n + ' 题') + '</button>';
+        }).join('') + '</div>' +
+        '<p class="qz-pool">当前范围可用：<b>' + pal + '</b> 题。</p>' +
+        '<button class="btn primary big block" data-act="qa-go"' + (pal ? '' : ' disabled') + '>开始作答</button></div>';
+      return;
+    }
+
+    if (q.view === 'qa-run') {
+      var it = q.items[q.i], w = it.qa, leaf = it.leaf;
+      var total = qaTotal(w);
+      var got = 0;
+      if (q.revealed) w.pts.forEach(function (p, i) { if (q.hits[i]) got += p[1]; });
+      var prog = Math.round(q.i / q.items.length * 100);
+      var draft = q.draft[q.i] || '';
+      var ptsHtml = w.pts.map(function (p, i) {
+        var on = !!q.hits[i];
+        return '<button class="qa-pt' + (on ? ' on' : '') + '" data-act="qa-hit" data-i="' + i + '">' +
+          '<span class="qa-check">' + (on ? '✓' : '') + '</span>' +
+          '<span class="qa-pt-txt">' + (i + 1) + '. ' + rich(p[0]) + '</span>' +
+          '<span class="qa-pt-sc">' + p[1] + ' 分</span></button>';
+      }).join('');
+      var refHtml = q.revealed ? '<div class="qa-ref">' +
+        '<div class="qa-ref-label">参考答案</div>' +
+        '<div class="qa-ref-ans">' + rich(w.ans) + '</div>' +
+        '<div class="qa-ref-label">得分点（答到就点一下，意思相近也算）' +
+        '<span class="qa-total">自评 <b>' + got + '</b> / ' + total + ' 分 · ' + qaScoreLabel(total ? Math.round(got / total * 100) : 0) + '</span></div>' +
+        '<div class="qa-pt-list">' + ptsHtml + '</div>' +
+        (w.tip ? '<div class="qa-tip">💡 ' + rich(w.tip) + '</div>' : '') +
+        '</div>' : '';
+      box.innerHTML = '' +
+        '<div class="qz-head"><div class="qz-title">✍️ ' + esc(qaScopeLabel(q.scope)) + ' · 第 ' + (q.i + 1) + '/' + q.items.length + ' 题</div>' +
+        '<div class="qz-tools"><span class="qz-score">≥80% 掌握</span><button class="icon-btn" data-act="close-quiz">✕</button></div></div>' +
+        '<div class="qz-bar"><i style="width:' + prog + '%"></i></div>' +
+        '<div class="qz-body">' +
+        '<div class="qa-meta"><span class="qa-type">' + esc(w.type || '简答题') + '</span>' +
+        '<button class="link" data-jump="' + leaf.id + '">' + esc(leaf.t) + '</button>' +
+        '<span class="qa-star s' + leaf.star + '">' + stars(leaf.star) + ' ' + starLabel(leaf.star) + '</span>' +
+        '<span class="qa-full">满分 ' + total + ' 分</span></div>' +
+        (w.mat ? '<div class="qa-mat">' + rich(w.mat) + '</div>' : '') +
+        '<div class="qa-q">' + rich(w.q) + '</div>' +
+        '<textarea id="qa-draft" class="qa-draft" rows="5" placeholder="先自己写下要点（列关键词也行），写完再对答案，记得才牢。">' + esc(draft) + '</textarea>' +
+        '<p class="qa-strategy">答题模板：审设问（问什么答什么）→ 按“时间 + 人物 + 事件 + 内容 + 影响”分点作答 → 每点写成一句完整的话，标上 ①②③。</p>' +
+        refHtml +
+        '<div class="qz-foot">' +
+        '<span class="qz-hint">' + (q.revealed ? '勾选得分点后点“下一题”提交自评' : '先憋 1 分钟，再看参考答案') + '</span>' +
+        (q.revealed
+          ? '<button class="btn primary" data-act="qa-next">' + (q.i === q.items.length - 1 ? '提交并查看结果' : '下一题 →') + '</button>'
+          : '<button class="btn primary" data-act="qa-reveal">查看参考答案与得分点</button>') +
+        '</div></div>';
+      return;
+    }
+
+    if (q.view === 'qa-result') {
+      var totGot = 0, totAll = 0;
+      q.results.forEach(function (r) { totGot += r.got; totAll += r.total; });
+      var rate = totAll ? Math.round(totGot / totAll * 100) : 0;
+      var dur = Math.max(1, Math.round(((q.endAt || Date.now()) - q.startAt) / 1000));
+      var ringColor = rate >= 80 ? 'var(--good)' : rate >= 60 ? 'var(--warn)' : 'var(--bad)';
+      var missedN = q.results.filter(function (r) { return r.pct < 80; }).length;
+      var advice = rate >= 85
+        ? '得分点抓得很准。下一步换“未掌握问答”范围清尾，或直接去刷三星选择题。'
+        : rate >= 65
+          ? '大题骨架有了，但得分点常漏一两个。看看下面漏掉的点属于哪一板块，再练一组。'
+          : '先把参考答案当“背诵模板”读两遍，记住“时间 + 人物 + 事件 + 影响”的结构，再重做这批题。';
+      var rows = q.results.map(function (r) {
+        var w = S.qaById[r.id];
+        if (!w) return '';
+        return '<div class="qa-res-item qa-card ' + (r.pct >= 80 ? 'ok' : r.pct >= 60 ? 'mid' : 'bad') + '">' +
+          '<div class="qa-res-top"><button class="link" data-jump="' + w._leaf.id + '">' + esc(w._leaf.t) + '</button>' +
+          '<span class="qa-res-score">' + r.got + ' / ' + r.total + ' 分 · ' + r.pct + '%' + (r.pct >= 100 ? ' 🎉' : '') + '</span></div>' +
+          '<div class="qa-res-q">' + rich(w.q) + '</div>' +
+          (r.missed.length
+            ? '<div class="qa-missed"><b>漏掉：</b>' + r.missed.map(function (i) { return rich(w.pts[i][0]) + '（' + w.pts[i][1] + '分）'; }).join('；') + '</div>'
+            : '<div class="qa-allpts">✓ 得分点全部命中</div>') +
+          '<button class="btn ghost sm" data-act="toggle-qa-ans">查看参考答案与得分点 ▾</button>' +
+          qaAnswerHtml(w) +
+          '</div>';
+      }).join('');
+      box.innerHTML = '' +
+        '<div class="qz-head"><h2>✍️ 问答自评结果</h2><button class="icon-btn" data-act="close-quiz">✕</button></div>' +
+        '<div class="qz-body">' +
+        '<div class="result-top">' +
+        '<div class="ring" style="background:conic-gradient(' + ringColor + ' ' + rate + '%, var(--line) 0)"><div class="ring-in"><b>' + rate + '%</b><span>' + totGot + '/' + totAll + ' 分</span></div></div>' +
+        '<div class="result-txt"><h3>' + (rate >= 85 ? '得分点抓得准' : rate >= 65 ? '基本答全' : '要点缺口大') + '</h3>' +
+        '<p>范围：' + esc(qaScopeLabel(q.scope)) + '　共 ' + q.items.length + ' 题　用时约 ' + dur + ' 秒</p><p>' + advice + '</p></div>' +
+        '</div>' +
+        '<p class="qz-label">逐题回顾</p><div class="qa-res-list">' + rows + '</div>' +
+        '<div class="qz-foot center">' +
+        (missedN ? '<button class="btn" data-act="qa-missed">只重做失分题（' + missedN + '）</button>' : '') +
+        '<button class="btn" data-act="qa-again">同范围再来一组</button>' +
         '<button class="btn primary" data-act="close-quiz">返回</button>' +
         '</div></div>';
       return;
@@ -902,6 +1205,24 @@
         }
       }
       else if (act === 'retry-wrong') { retryWrong(); }
+      else if (act === 'open-qa') { openQa('all'); }
+      else if (act === 'qa-node') { if (!S.sel) return; showMask(); beginQa('node:' + S.sel, 0); }
+      else if (act === 'qa-scope') { S.quiz.scope = t.dataset.scope; renderQuiz(); }
+      else if (act === 'qa-count') { S.quiz.count = parseInt(t.dataset.count, 10); renderQuiz(); }
+      else if (act === 'qa-go') { beginQa(S.quiz.scope, S.quiz.count || 0); }
+      else if (act === 'qa-reveal') { qaReveal(); }
+      else if (act === 'qa-hit') { qaHit(parseInt(t.dataset.i, 10)); }
+      else if (act === 'qa-next') { qaNext(); }
+      else if (act === 'qa-missed') { qaRetryMissed(); }
+      else if (act === 'qa-again') { qaAgain(); }
+      else if (act === 'toggle-qa-ans') {
+        var card = t.closest('.qa-card');
+        var ansEl = card && card.querySelector('.qa-ans');
+        if (ansEl) {
+          ansEl.hidden = !ansEl.hidden;
+          t.textContent = ansEl.hidden ? '查看参考答案与得分点 ▾' : '收起参考答案 ▴';
+        }
+      }
     });
 
     document.addEventListener('keydown', function (e) {
@@ -917,6 +1238,9 @@
     });
 
     $('#search').addEventListener('input', function () { S.query = this.value; renderTree(); });
+    document.addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'qa-draft' && S.quiz && S.quiz.view === 'qa-run') S.quiz.draft[S.quiz.i] = e.target.value;
+    });
     document.querySelectorAll('.fchip').forEach(function (btn) {
       btn.addEventListener('click', function () {
         document.querySelectorAll('.fchip').forEach(function (b) { b.classList.remove('on'); });
@@ -926,6 +1250,7 @@
       });
     });
     $('#btn-test').addEventListener('click', function () { openQuizSetup('all'); });
+    var bw = $('#btn-wenda'); if (bw) bw.addEventListener('click', function () { openQa('all'); });
     $('#btn-badges').addEventListener('click', function () { openBadges(); });
     $('#btn-mistakes').addEventListener('click', function () { openMistakes(); });
     $('#btn-reset').addEventListener('click', function () {
