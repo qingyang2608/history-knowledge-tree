@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初中历史知识树 · 人教版 · 中考复习</title>
+<style>
+:root{
+  --paper:#f2ecdf; --panel:#fffdf7; --panel2:#f9f4e8; --ink:#212a31; --ink2:#48535d; --muted:#8b8474;
+  --line:#e3d9c4; --line2:#efe7d5;
+  --red:#b03a2e; --red-soft:#fbeae6; --gold:#9c751f; --gold-soft:#fbf1d9;
+  --good:#2e7d5b; --good-soft:#e4f2ea; --warn:#a8761a; --warn-soft:#fbf0d8; --bad:#b03a2e; --bad-soft:#fbe9e5;
+  --shadow:0 8px 26px rgba(70,52,22,.09);
+  --radius:14px;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0; font-family:var(--sans); color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(circle at 12% 0%, rgba(176,58,46,.06), transparent 42%),radial-gradient(circle at 92% 8%, rgba(156,117,31,.08), transparent 40%);
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+}
+body.no-scroll{overflow:hidden;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:.02em;}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:22px;
+  padding:12px 26px; background:rgba(255,253,247,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.seal{
+  width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:var(--red);color:#fff8ee;
+  font-family:var(--serif);font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.22), 0 4px 12px rgba(176,58,46,.28);
+}
+.brand h1{font-size:20px;line-height:1.2;white-space:nowrap;}
+.brand p{margin:2px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;}
+.stats{display:flex;gap:10px;margin-left:auto;}
+.stat{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;padding:4px 10px;
+  background:var(--panel2);border:1px solid var(--line2);border-radius:10px;
+}
+.stat b{font-size:17px;line-height:1.25;color:var(--red);font-variant-numeric:tabular-nums;}
+.stat span{font-size:11px;color:var(--muted);}
+.actions{display:flex;gap:8px;}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  padding:8px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  font-size:13.5px;font-weight:600;transition:.16s ease;white-space:nowrap;
+}
+.btn:hover{border-color:#cdbfa3;transform:translateY(-1px);box-shadow:0 4px 12px rgba(70,52,22,.08);}
+.btn:active{transform:translateY(0);}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff9f0;}
+.btn.primary:hover{background:#9d3025;}
+.btn.primary:disabled{background:#d9b3ab;border-color:#d9b3ab;cursor:not-allowed;transform:none;box-shadow:none;opacity:.75;}
+.btn.ghost{background:transparent;color:var(--ink2);font-weight:500;}
+.btn.big{padding:11px 22px;font-size:14.5px;border-radius:12px;}
+.btn.block{width:100%;margin-top:14px;text-align:center;}
+.btn.right{text-align:right;}
+.icon-btn{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);font-size:14px;line-height:1;}
+.icon-btn:hover{background:var(--panel2);}
+
+/* ---------- 布局 ---------- */
+.layout{
+  display:grid;grid-template-columns:352px minmax(0,1fr);min-width:0;gap:20px;
+  max-width:1500px;margin:0 auto;padding:20px 26px 26px;align-items:start;
+}
+.sidebar{
+  position:sticky;top:92px;max-height:calc(100vh - 112px);overflow:hidden;display:flex;flex-direction:column;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  scrollbar-width:thin;scrollbar-color:#d5c8ac transparent;
+}
+.sidebar::-webkit-scrollbar{width:8px;}
+.sidebar::-webkit-scrollbar-thumb{background:#d9cdb3;border-radius:8px;}
+.side-top{flex:0 0 auto;background:var(--panel);padding:14px 14px 10px;border-bottom:1px solid var(--line2);}
+.searchwrap input{
+  width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);
+  font-size:13.5px;color:var(--ink);outline:none;transition:.16s;
+}
+.searchwrap input:focus{border-color:#c9a37a;background:#fff;box-shadow:0 0 0 3px rgba(176,58,46,.08);}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.fchip{
+  padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:transparent;font-size:12px;color:var(--ink2);
+  transition:.15s;
+}
+.fchip:hover{border-color:#cdbfa3;background:var(--panel2);}
+.fchip.on{background:var(--red);border-color:var(--red);color:#fff8ef;}
+.fchip.ghost{margin-left:auto;color:var(--muted);}
+.legend{display:flex;gap:12px;margin-top:9px;font-size:11px;color:var(--muted);flex-wrap:wrap;}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px;}
+.lg-good{background:var(--good);} .lg-ok{background:var(--warn);} .lg-bad{background:var(--bad);} .lg-new{background:#cfc5ae;}
+
+/* ---------- 知识树 ---------- */
+.tree{padding:6px 8px 14px;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;scrollbar-width:thin;scrollbar-color:#d5c8ac transparent;}
+.tree::-webkit-scrollbar{width:8px;}
+.tree::-webkit-scrollbar-thumb{background:#d9cdb3;border-radius:8px;}
+.t-block{margin-top:4px;}
+.t-blockhead{
+  width:100%;display:flex;align-items:center;gap:8px;padding:10px 8px;border:none;background:transparent;text-align:left;
+  border-radius:10px;transition:.15s;
+}
+.t-blockhead:hover{background:var(--panel2);}
+.caret{display:inline-block;width:12px;font-size:13px;color:#b8ac92;transition:transform .18s ease;transform-origin:50% 50%;}
+.closed>.t-blockhead .caret,.closed>.t-grouphead .caret{transform:rotate(-90deg);}
+.t-blockname{font-family:var(--serif);font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:.02em;}
+.t-count{margin-left:auto;font-size:11px;color:var(--muted);background:var(--panel2);border-radius:20px;padding:1px 8px;border:1px solid var(--line2);}
+.t-blockbody{margin-left:4px;border-left:1px dashed var(--line);padding-left:6px;}
+.t-block.closed>.t-blockbody{display:none;}
+.t-group{margin:2px 0 4px;}
+.t-grouphead{
+  width:100%;display:flex;align-items:center;gap:6px;padding:7px 8px;border:none;background:transparent;text-align:left;border-radius:9px;
+}
+.t-grouphead:hover{background:var(--panel2);}
+.t-groupname{font-size:13px;font-weight:600;color:var(--ink2);}
+.t-era{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap;padding-left:8px;}
+.t-leaves{list-style:none;margin:0;padding:0 0 2px 10px;}
+.t-group.closed>.t-leaves{display:none;}
+.t-leaf{
+  display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;margin:1px 0;border-radius:9px;cursor:pointer;
+  border-left:2px solid transparent;transition:.14s;font-size:13.5px;
+}
+.t-leaf:hover{background:var(--panel2);}
+.t-leaf.active{background:var(--red-soft);border-left-color:var(--red);}
+.t-leaf.active .t-name{color:var(--red);font-weight:700;}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:#d6ccb6;}
+.dot-good{background:var(--good);} .dot-ok{background:var(--warn);} .dot-bad{background:var(--bad);}
+.dot-new{background:#d6ccb6;}
+.t-name{flex:1;min-width:0;color:var(--ink);white-space:normal;line-height:1.35;}
+.t-star{font-size:11px;letter-spacing:-1px;white-space:nowrap;}
+.s3{color:var(--red);} .s2{color:var(--gold);} .s1{color:#b6ab93;}
+.empty-tree{padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9;}
+
+/* ---------- 内容区 ---------- */
+.content{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:30px 36px 26px;min-height:calc(100vh - 112px);
+}
+.welcome{padding:14px 4px 8px;}
+.welcome-kicker{font-size:12px;letter-spacing:.22em;color:var(--red);font-weight:700;margin-bottom:10px;}
+.welcome h1{font-size:38px;line-height:1.2;margin-bottom:14px;}
+.lead{font-size:15px;color:var(--ink2);max-width:720px;margin:0 0 26px;}
+.lead b{color:var(--red);font-weight:700;}
+.welcome-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px;}
+.wcard{padding:18px 18px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);border-top:3px solid var(--red);}
+.wcard h3{font-size:17px;margin-bottom:8px;}
+.wcard p{margin:0;font-size:13px;color:var(--ink2);line-height:1.75;}
+.welcome-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.hint{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.8;}
+
+.crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap;}
+.crumb i{font-style:normal;color:#c9bfa8;}
+.crumb-cur{color:var(--red);font-weight:600;}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:10px;}
+.detail-head h2{font-size:30px;line-height:1.25;}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;}
+.era{color:var(--ink2);background:var(--panel2);border:1px solid var(--line2);padding:2px 10px;border-radius:20px;font-variant-numeric:tabular-nums;}
+.star-tag,.mastery-tag{padding:2px 10px;border-radius:20px;font-weight:700;font-size:12px;letter-spacing:.02em;}
+.star-tag.s3{background:var(--red-soft);color:var(--red);border:1px solid #efc8bf;}
+.star-tag.s2{background:var(--gold-soft);color:var(--gold);border:1px solid #ecd9a8;}
+.star-tag.s1{background:var(--panel2);color:var(--muted);border:1px solid var(--line2);}
+.mastery-tag.m-new{background:var(--panel2);color:var(--muted);border:1px solid var(--line2);}
+.mastery-tag.m-good{background:var(--good-soft);color:var(--good);border:1px solid #bfdccd;}
+.mastery-tag.m-ok{background:var(--warn-soft);color:var(--warn);border:1px solid #e9d49c;}
+.mastery-tag.m-bad{background:var(--bad-soft);color:var(--bad);border:1px solid #efc8bf;}
+.summary{font-size:15.5px;color:var(--ink);background:linear-gradient(90deg,var(--panel2),transparent);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin:20px 0 4px;}
+.sec{margin-top:26px;}
+.sec h3{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.sec h3::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--red);display:inline-block;}
+.points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.points li{
+  position:relative;padding:10px 14px 10px 34px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2);
+  font-size:14.5px;line-height:1.75;color:var(--ink);
+}
+.points li::before{content:"";position:absolute;left:15px;top:18px;width:6px;height:6px;border-radius:50%;background:#c3b696;}
+.points li.exam{background:linear-gradient(90deg,#fdf0ec,#fffdf7 70%);border-color:#f0cdc4;}
+.points li.exam::before{background:var(--red);box-shadow:0 0 0 3px rgba(176,58,46,.12);}
+.badge-exam{
+  display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 7px;margin-right:8px;
+  vertical-align:1.5px;letter-spacing:.04em;
+}
+.tipbox{margin-top:18px;padding:13px 16px;border-radius:10px;background:var(--gold-soft);border:1px dashed #dcc07d;}
+.tipbox b{font-size:12.5px;color:#8a651a;letter-spacing:.06em;display:block;margin-bottom:4px;}
+.tipbox p{margin:0;font-size:13.5px;color:#5c4a20;line-height:1.75;}
+.rels{display:flex;flex-wrap:wrap;gap:8px;}
+.rel-chip{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 13px;border-radius:11px;
+  border:1px solid var(--line);background:var(--panel);text-align:left;transition:.15s;max-width:100%;
+}
+.rel-chip:hover{border-color:var(--red);background:var(--red-soft);transform:translateY(-1px);}
+.rel-title{font-size:13.5px;font-weight:700;color:var(--ink);}
+.rel-chip:hover .rel-title{color:var(--red);}
+.rel-why{font-size:11.5px;color:var(--muted);line-height:1.5;}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:18px;border-top:1px dashed var(--line);}
+.pager .btn{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* ---------- 测试弹层 ---------- */
+.mask{
+  position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;
+  background:rgba(33,30,24,.5);backdrop-filter:blur(3px);padding:5vh 18px;overflow-y:auto;
+}
+.mask.show{display:flex;}
+.quizbox{
+  width:min(760px,100%);background:var(--panel);border-radius:18px;box-shadow:0 26px 70px rgba(20,14,4,.32);
+  border:1px solid var(--line);overflow:hidden;animation:pop .18s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985);}to{opacity:1;transform:none;}}
+.qz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line2);background:var(--panel2);}
+.qz-head h2{font-size:19px;}
+.qz-title{font-size:13.5px;font-weight:700;color:var(--ink2);}
+.qz-tools{display:flex;align-items:center;gap:10px;}
+.qz-score{font-size:12.5px;color:var(--good);font-weight:700;background:var(--good-soft);padding:3px 10px;border-radius:20px;}
+.qz-bar{height:4px;background:var(--line2);}
+.qz-bar i{display:block;height:100%;background:var(--red);transition:width .25s ease;}
+.qz-body{padding:22px 24px 20px;}
+.qz-label{font-size:12px;color:var(--muted);letter-spacing:.08em;margin:0 0 8px;font-weight:600;}
+.qz-label:not(:first-child){margin-top:18px;}
+.scope-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.scope-btn{
+  padding:8px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:13.5px;color:var(--ink2);
+  font-weight:600;transition:.15s;
+}
+.scope-btn:hover{border-color:#c9a37a;background:var(--panel2);}
+.scope-btn.on{background:var(--red);border-color:var(--red);color:#fff8ef;}
+.qz-pool{font-size:12.5px;color:var(--muted);margin:18px 0 4px;line-height:1.8;}
+.qz-pool b{color:var(--red);}
+.qz-q{font-family:var(--serif);font-size:18px;line-height:1.65;font-weight:700;margin-bottom:18px;color:var(--ink);}
+.opts{display:flex;flex-direction:column;gap:10px;}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel2);text-align:left;font-size:14.5px;line-height:1.6;color:var(--ink);transition:.14s;
+}
+.opt:hover:not(:disabled){border-color:var(--red);background:#fff;transform:translateX(2px);}
+.opt:disabled{cursor:default;}
+.opt-key{
+  flex:0 0 24px;height:24px;border-radius:7px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:1px;
+}
+.opt.correct{border-color:var(--good);background:var(--good-soft);}
+.opt.correct .opt-key{background:var(--good);border-color:var(--good);color:#fff;}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);}
+.opt.wrong .opt-key{background:var(--bad);border-color:var(--bad);color:#fff;}
+.feedback{margin-top:16px;padding:13px 16px;border-radius:11px;font-size:13.5px;line-height:1.75;animation:fade .2s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+.feedback.ok{background:var(--good-soft);border:1px solid #bfdccd;}
+.feedback.no{background:var(--bad-soft);border:1px solid #efc8bf;}
+.fb-title{font-weight:700;margin-bottom:5px;}
+.feedback.ok .fb-title{color:var(--good);}
+.feedback.no .fb-title{color:var(--bad);}
+.fb-ex{color:var(--ink2);}
+.fb-ex b{color:var(--ink);}
+.fb-src{font-size:12px;color:var(--muted);margin-top:6px;}
+.link{background:none;border:none;padding:0;color:var(--red);font-weight:700;font-size:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;}
+.link:hover{color:#8d2a20;}
+.qz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap;}
+.qz-foot.center{justify-content:center;}
+.qz-hint{font-size:12px;color:var(--muted);}
+.result-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+.ring{width:126px;height:126px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 126px;}
+.ring-in{width:98px;height:98px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(70,52,22,.08);}
+.ring-in b{font-size:26px;font-family:var(--serif);color:var(--ink);line-height:1.1;}
+.ring-in span{font-size:12px;color:var(--muted);margin-top:2px;}
+.result-txt h3{font-size:22px;margin-bottom:6px;}
+.result-txt p{margin:0 0 6px;font-size:13.5px;color:var(--ink2);line-height:1.75;max-width:430px;}
+.wrong-list{display:flex;flex-direction:column;gap:10px;}
+.wrong-item{padding:12px 14px;border-radius:11px;border:1px solid var(--line2);background:var(--panel2);}
+.wrong-item .link{font-size:13px;}
+.wq{font-size:14px;font-weight:600;margin:5px 0 4px;line-height:1.65;}
+.wa{font-size:13px;color:var(--good);font-weight:700;}
+.we{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:3px;}
+.allright{padding:22px;text-align:center;border-radius:12px;background:var(--good-soft);border:1px solid #bfdccd;color:var(--good);font-weight:700;font-size:14.5px;margin-top:16px;}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1120px){
+  .stats{display:none;}
+  .layout{grid-template-columns:320px minmax(0,1fr);}
+}
+@media (max-width:900px){
+  .topbar{flex-wrap:wrap;gap:10px;padding:10px 16px;}
+  .brand h1{font-size:18px;}
+  .brand p{display:none;}
+  .actions{margin-left:auto;}
+  .layout{grid-template-columns:1fr;padding:14px;gap:14px;}
+  .sidebar{position:static;max-height:46vh;}
+  .content{padding:22px 18px;min-height:auto;}
+  .welcome h1{font-size:28px;}
+  .welcome-cards{grid-template-columns:1fr;}
+  .detail-head h2{font-size:24px;}
+  .ring{width:104px;height:104px;flex-basis:104px;}
+  .ring-in{width:80px;height:80px;}
+  .ring-in b{font-size:21px;}
+  .mask{padding:10px;}
+}
+</style>
+<style>
+/* ===== v2 游戏化皮肤 ===== */
+/* 顶栏成长值 */
+.lvl{display:flex;flex-direction:column;gap:4px;min-width:176px;padding:5px 12px 6px;border-radius:11px;background:linear-gradient(135deg,#fff8ea,#fbeee0);border:1px solid #ead9bd;}
+.lvl-top{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#7a5a1e;}
+.lvl-top b{font-family:var(--serif);font-size:14px;color:#6b4a13;letter-spacing:.02em;}
+.lvl-icon{font-size:16px;line-height:1;}
+.lvl-xp{margin-left:auto;font-size:11px;color:#9b8355;font-variant-numeric:tabular-nums;}
+.lvl-bar{height:5px;border-radius:5px;background:#ecdfc6;overflow:hidden;}
+.lvl-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#e0a13c,#c9622c);transition:width .5s ease;}
+
+/* 侧栏视图切换 */
+.viewtabs{display:flex;gap:5px;background:var(--panel2);border:1px solid var(--line2);border-radius:11px;padding:4px;margin-bottom:10px;}
+.vtab{flex:1;padding:7px 6px;border:none;background:transparent;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink2);transition:.15s;}
+.vtab:hover{color:var(--red);}
+.vtab.on{background:var(--panel);box-shadow:0 2px 8px rgba(70,52,22,.12);color:var(--red);}
+
+/* 闯关地图 */
+.backmap{background:none;border:none;padding:0;color:var(--red);font-weight:700;font-size:12px;cursor:pointer;}
+.backmap:hover{text-decoration:underline;}
+.map-hero{display:flex;gap:24px;justify-content:space-between;align-items:center;padding:24px 26px;border-radius:16px;background:linear-gradient(120deg,#2c3a45,#3d4c58 55%,#5a4632);color:#fdf6e8;margin-bottom:24px;box-shadow:0 12px 28px rgba(40,32,20,.18);flex-wrap:wrap;}
+.map-kicker{font-size:12px;letter-spacing:.2em;color:#f0c37a;margin:0 0 8px;font-weight:700;}
+.map-hero h1{font-size:25px;line-height:1.4;margin:0 0 8px;color:#fff8ec;}
+.map-sub{margin:0 0 16px;font-size:13.5px;color:#e8d9c0;max-width:560px;line-height:1.85;}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.map-hero .btn:not(.primary){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);color:#fff3dd;}
+.map-hero .btn:not(.primary):hover{background:rgba(255,255,255,.18);}
+.map-stats{display:flex;gap:10px;flex-wrap:wrap;}
+.mstat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;text-align:center;min-width:82px;}
+.mstat b{display:block;font-size:20px;font-family:var(--serif);color:#ffd58a;line-height:1.3;}
+.mstat span{font-size:11px;color:#d9c7aa;}
+.map-block{margin-bottom:26px;}
+.mb-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.mb-icon{font-size:21px;line-height:1;}
+.mb-head h3{font-size:17px;}
+.mb-era{font-size:12px;color:var(--muted);}
+.mb-prog{margin-left:auto;font-size:12px;color:var(--ink2);background:var(--panel2);border:1px solid var(--line2);border-radius:20px;padding:2px 10px;}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
+.lv-card{position:relative;padding:14px 15px 13px;border-radius:13px;background:var(--panel2);border:1px solid var(--line2);transition:.18s;display:flex;flex-direction:column;gap:6px;}
+.lv-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(70,52,22,.12);border-color:#d8c6a2;}
+.lv-card.done{background:linear-gradient(160deg,#fff9ec,#fdf1da);border-color:#e6cf9c;}
+.lv-top{display:flex;align-items:center;gap:8px;}
+.lv-no{font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:20px;padding:1px 9px;letter-spacing:.04em;}
+.lv-card.done .lv-no{background:var(--gold);}
+.lv-icon{font-size:20px;line-height:1;}
+.lv-stars{margin-left:auto;font-size:14px;letter-spacing:1px;color:#d5c8ad;}
+.lv-stars b{color:#e0a13c;font-weight:400;}
+.lv-card h4{margin:2px 0 0;font-family:var(--serif);font-size:15px;line-height:1.45;}
+.lv-era{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.lv-meta{font-size:12px;color:var(--ink2);}
+.lv-prog{height:5px;border-radius:5px;background:#e9dfc9;overflow:hidden;}
+.lv-prog i{display:block;height:100%;background:linear-gradient(90deg,#8cc7a8,#2e7d5b);border-radius:5px;transition:width .4s;}
+.lv-btns{display:flex;gap:7px;margin-top:4px;}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:9px;}
+
+/* 成就 / 提示 / 飘字 */
+.toasts{position:fixed;top:78px;right:20px;z-index:90;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{display:flex;align-items:center;gap:10px;padding:10px 15px;border-radius:12px;background:#fffaf0;border:1px solid #e7d2a4;box-shadow:0 10px 26px rgba(70,52,22,.2);animation:toastIn .3s ease, toastOut .4s ease 3.4s forwards;}
+.toast .ti{font-size:22px;line-height:1;}
+.toast b{display:block;font-size:13px;color:#6b4a13;font-family:var(--serif);}
+.toast span{font-size:11.5px;color:var(--muted);}
+@keyframes toastIn{from{opacity:0;transform:translateX(24px) scale(.96);}to{opacity:1;transform:none;}}
+@keyframes toastOut{to{opacity:0;transform:translateX(20px);}}
+.quizbox{position:relative;}
+.xp-pop{position:absolute;right:26px;top:56px;font-weight:800;font-size:15px;color:#d9822b;pointer-events:none;animation:xpUp 1.1s ease forwards;text-shadow:0 1px 0 #fff;}
+@keyframes xpUp{0%{opacity:0;transform:translateY(8px) scale(.9);}25%{opacity:1;transform:translateY(0) scale(1.06);}100%{opacity:0;transform:translateY(-28px) scale(1);}}
+.qz-combo{margin-left:8px;font-size:12px;font-weight:700;color:#c9622c;background:#fff1e2;border:1px solid #f0d3ae;border-radius:20px;padding:2px 9px;white-space:nowrap;}
+.rstars{letter-spacing:1px;color:#d5c8ad;font-size:13px;}
+.rstars b{color:#e0a13c;font-weight:400;}
+.lv-result{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--gold-soft);border:1px dashed #dcc07d;font-size:13px;color:#6b4a13;font-weight:700;display:inline-block;}
+
+/* 成就面板 */
+.bstats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+.bstat{flex:1;min-width:100px;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);}
+.bstat b{display:block;font-size:20px;font-family:var(--serif);color:var(--red);line-height:1.35;}
+.bstat span{font-size:11.5px;color:var(--muted);}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:10px;}
+.bg-item{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);opacity:.55;filter:grayscale(1);}
+.bg-item.got{opacity:1;filter:none;background:linear-gradient(150deg,#fff9ea,#fdf1da);border-color:#e6cf9c;}
+.bg-ic{font-size:22px;line-height:1.1;}
+.bg-item b{display:block;font-size:13px;font-family:var(--serif);}
+.bg-item span{font-size:11.5px;color:var(--muted);line-height:1.55;display:block;}
+
+/* 正文关键词着色 */
+.k-book{color:#8a4b12;font-weight:700;}
+.k-num{color:#b03a2e;font-weight:700;font-variant-numeric:tabular-nums;}
+.k-term{color:#2e6e8e;font-weight:700;}
+.summary .k-book,.summary .k-num,.summary .k-term{font-weight:700;}
+
+/* 响应式补充 */
+@media (max-width:1120px){
+  .lvl{min-width:150px;}
+}
+@media (max-width:900px){
+  .topbar{gap:8px 12px;}
+  .lvl{order:3;flex:1 1 150px;min-width:140px;}
+  .actions{order:2;margin-left:auto;}
+  .map-hero{padding:18px 18px;gap:14px;}
+  .map-hero h1{font-size:21px;}
+  .map-stats{width:100%;}
+  .mstat{flex:1;min-width:70px;padding:8px 10px;}
+  .lv-grid{grid-template-columns:1fr 1fr;}
+  .mb-prog{margin-left:0;}
+  .toasts{top:auto;bottom:16px;right:12px;left:12px;}
+}
+@media (max-width:560px){
+  .lv-grid{grid-template-columns:1fr;}
+}
+
+</style>
+<style>
+.layout>*{min-width:0;}
+.sidebar,.content{min-width:0;}
+.t-grouphead{min-width:0;}
+.t-groupname{overflow-wrap:anywhere;}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .topbar .actions{flex-wrap:wrap;justify-content:flex-end;}
+  .map-hero{min-width:0;}
+  .map-sub,.map-hero h1{overflow-wrap:anywhere;}
+  .lv-card,.lv-card h4{overflow-wrap:anywhere;}
+}
+</style>
+<style>
+.hero-actions .btn{white-space:normal;line-height:1.45;text-align:left;}
+@media (max-width:900px){
+  .hero-actions{flex-direction:column;align-items:stretch;}
+  .hero-actions .btn{width:100%;}
+}
+</style>
+<style>
+.mcount{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;vertical-align:1px;line-height:1;}
+.mk-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.mk-tabs{display:flex;gap:8px;margin:6px 0 14px;}
+.mk-list{display:flex;flex-direction:column;gap:10px;max-height:44vh;overflow-y:auto;padding-right:4px;}
+.mk-item{padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);}
+.mk-item.done{background:linear-gradient(150deg,#f2fbf6,#fcfdfa);border-color:#cfe6d9;}
+.mk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px;}
+.mk-top .link{font-size:13px;}
+.mk-meta{font-size:11.5px;color:var(--muted);}
+.mk-dots{margin-left:auto;font-size:13px;letter-spacing:2px;color:#c9622c;font-weight:700;font-variant-numeric:tabular-nums;}
+.mk-tag{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--good);background:var(--good-soft);border:1px solid #bfdccd;border-radius:20px;padding:1px 9px;}
+.mk-q{font-size:14px;font-weight:600;line-height:1.65;margin-bottom:4px;}
+.mk-a{font-size:13px;color:var(--good);font-weight:700;line-height:1.6;}
+.mk-ex{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:2px;}
+.mk-empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:12px;background:var(--panel2);}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="seal">史</span>
+    <div>
+      <h1>初中历史知识树</h1>
+      <p>人教版 · 时间轴 × 关联网 · 中考重点标注</p>
+    </div>
+  </div>
+  <div class="lvl" id="levelbox"></div>
+  <div class="stats" id="stats"></div>
+  <div class="actions">
+    <button class="btn" id="btn-mistakes">📕 错题本<span class="mcount" id="mcount">0</span></button>
+    <button class="btn" id="btn-badges">🏅 成就</button>
+    <button class="btn primary" id="btn-test">🎯 开始测试</button>
+    <button class="btn" id="btn-reset">重置</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-top">
+      <div class="viewtabs">
+        <button class="vtab on" data-act="view" data-view="map">🗺️ 闯关</button>
+        <button class="vtab" data-act="view" data-view="tree">🌳 知识树</button>
+      </div>
+      <div class="searchwrap">
+        <input id="search" type="search" placeholder="搜索：知识点 / 考点 / 题干关键词">
+      </div>
+      <div class="filters">
+        <button class="fchip on" data-filter="all">全部</button>
+        <button class="fchip" data-filter="star3">★★★高频</button>
+        <button class="fchip" data-filter="weak">未掌握</button>
+        <button class="fchip" data-filter="mastered">已熟练</button>
+        <button class="fchip ghost" id="btn-expand">收起分组</button>
+      </div>
+      <div class="legend">
+        <span><i class="lg-good"></i>熟练</span>
+        <span><i class="lg-ok"></i>掌握</span>
+        <span><i class="lg-bad"></i>薄弱</span>
+        <span><i class="lg-new"></i>未测</span>
+        <span style="margin-left:auto;color:#b6ab93">★1 了解 ★★2 常考 ★★★3 必考</span>
+      </div>
+    </div>
+    <div class="tree" id="tree"></div>
+  </aside>
+
+  <section class="content" id="detail"></section>
+</div>
+
+<div class="mask" id="mask">
+  <div class="quizbox" id="quizbox" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+/* 中国古代史（上）：史前时期 · 夏商周 · 秦汉 */
+window.__D1 = [
+{
+  id: '__g1', t: '史前时期：原始社会与文明起源', era: '约170万年前—约前2070年', open: true,
+  children: [
+    {
+      id: 'yuanmou', t: '元谋人', era: '距今约170万年', star: 1,
+      sum: '云南元谋发现的古人类，是我国境内目前已确认的最早的古人类之一。',
+      pts: ['地点：云南省元谋县', '能够制作工具，知道使用火', '研究价值：推算人类起源与早期演化'],
+      rel: [['beijingren', '同为旧石器时代早期人类，可对比年代先后']],
+      qs: [
+        { q: '我国境内目前已知最早的古人类之一是（ ）', o: ['北京人', '元谋人', '山顶洞人', '半坡人'], a: 1, ex: '元谋人距今约170万年，位于云南元谋，早于北京人和山顶洞人。' }
+      ]
+    },
+    {
+      id: 'beijingren', t: '北京人', era: '距今约70万—20万年', star: 2,
+      sum: '生活在北京周口店龙骨山的原始人类，是研究古人类演化的重要代表。',
+      pts: ['使用打制石器（旧石器时代的标志）', '会使用天然火，并能长时间保存火种', '过群居生活，共同劳动、共同分享', '遗址出土了头盖骨、牙齿等化石，意义重大'],
+      rel: [['yuanmou', '年代更早的古人类'], ['shandingdong', '同一遗址的晚期人类，会人工取火'], ['hemudu', '原始农业出现的对比节点']],
+      tip: '易错：北京人只会使用天然火，人工取火是山顶洞人。',
+      qs: [
+        { q: '北京人掌握的重要技能是（ ）', o: ['人工取火', '使用天然火并保存火种', '种植粟', '制造彩陶'], a: 1, ex: '北京人已会使用天然火，并有控制火、保存火种的能力；人工取火属于山顶洞人。' }
+      ]
+    },
+    {
+      id: 'shandingdong', t: '山顶洞人', era: '距今约3万年', star: 1,
+      sum: '与北京人同址的晚期人类，工具和生活技术明显进步。',
+      pts: ['掌握磨光和钻孔技术', '会人工取火', '有爱美意识，出现装饰品', '出现氏族公社的萌芽'],
+      rel: [['beijingren', '同一地点、更晚阶段，对比工具与用火'], ['hemudu', '从采集渔猎走向原始农业']],
+      qs: [
+        { q: '下列属于山顶洞人、而不属于北京人的特征是（ ）', o: ['使用打制石器', '使用天然火', '人工取火并掌握磨光钻孔技术', '过群居生活'], a: 2, ex: '山顶洞人已会人工取火，掌握磨光、钻孔技术，有审美意识。' }
+      ]
+    },
+    {
+      id: 'hemudu', t: '河姆渡人', era: '距今约7000年', star: 2,
+      sum: '长江流域原始农耕文化的代表，是世界上最早种植水稻的地区之一。',
+      pts: ['地点：浙江余姚，属长江流域', '种植水稻，饲养家畜', '建造干栏式房屋（适应南方潮湿气候）', '使用骨耜，制作黑陶、玉器', '★长江中下游是亚洲稻作农业的重要起源地'],
+      rel: [['banpo', '黄河与长江农耕文化对比，中考高频'], ['beijingren', '从采集渔猎到农耕的转折']],
+      tip: '口诀：河姆渡、种水稻、干栏屋、在长江。',
+      qs: [
+        { q: '河姆渡遗址出土的文物最能说明（ ）', o: ['黄河流域最早种植粟', '长江流域最早种植水稻', '北方最早出现铁器', '南方最早出现青铜文明'], a: 1, ex: '河姆渡遗址出土大量稻谷遗存，证明长江中下游是世界水稻起源地之一。' }
+      ]
+    },
+    {
+      id: 'banpo', t: '半坡人', era: '距今约6000年', star: 2,
+      sum: '黄河流域原始农耕文化的代表，以粟作农业和彩陶著称。',
+      pts: ['地点：陕西西安，属黄河流域', '种植粟，饲养家畜，使用磨制石器', '建造半地穴式圆形房屋（适应北方寒冷干燥）', '制作彩陶，其中人面鱼纹盆最著名', '出现了纺织、骨制箭头等'],
+      rel: [['hemudu', '南北农耕对比：粟与稻、半地穴与干栏'], ['yanhuang', '同时期的远古人类社会发展水平']],
+      tip: '口诀：半坡人、种粟米、半地穴、在黄河。',
+      qs: [
+        { q: '半坡人居住的房屋样式是（ ）', o: ['干栏式建筑', '半地穴式圆形房屋', '四合院', '窑洞式楼房'], a: 1, ex: '半坡人生活在黄河流域，房屋为半地穴式圆形房屋，可御寒保暖；干栏式建筑属于河姆渡人。' }
+      ]
+    },
+    {
+      id: 'yanhuang', t: '远古传说与炎黄联盟', era: '距今约四五千年前', star: 2,
+      sum: '炎帝、黄帝被尊为中华民族的人文初祖，传说时代与考古发现相互印证。',
+      pts: ['阪泉之战后炎黄结盟，涿鹿之战打败蚩尤', '★黄帝被尊崇为中华民族的人文初祖，华人也称炎黄子孙', '尧舜禹时期实行禅让制（民主推举部落联盟首领）', '大禹治水，采用疏导方法，三过家门而不入', '传说含神话色彩，但部分能与考古发现相印证'],
+      rel: [['liangzhu', '考古证明中华文明五千多年'], ['xia', '禅让制到世袭制的转变']],
+      tip: '易错：禅让制被世袭制取代的标志是禹的儿子启继承王位。',
+      qs: [
+        { q: '被尊崇为中华民族人文初祖的是（ ）', o: ['炎帝和黄帝', '尧和舜', '蚩尤和黄帝', '禹和启'], a: 0, ex: '炎黄部落联盟形成华夏族，炎帝、黄帝被尊为中华民族的人文初祖。' }
+      ]
+    },
+    {
+      id: 'liangzhu', t: '良渚古城与陶寺都城', era: '距今约5300—4000年', star: 1,
+      sum: '考古发现表明，距今约5000年我国已出现早期国家，进入文明社会。',
+      pts: ['良渚古城：浙江余杭，大型水利工程、高等级墓葬与玉器', '陶寺都城：山西襄汾，宫殿建筑、天文观象设施', '★考古实证中华文明五千多年，是早期国家形成的重要证据', '社会的分化：出现阶级、王权与礼制'],
+      rel: [['yanhuang', '传说时代与考古发现相互印证'], ['xia', '早期国家到王朝国家的演进']],
+      qs: [
+        { q: '良渚古城遗址的考古发现能够证明（ ）', o: ['中国有文字可考的历史开始于商朝', '距今约5000年长江下游已进入早期国家阶段', '夏朝已建立完备的分封制', '铁器在南方广泛使用'], a: 1, ex: '良渚古城的大型工程、高等级墓葬与玉礼器，说明当时已出现王权与早期国家，实证中华五千多年文明史。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g2', t: '夏商周时期：早期国家与社会变革', era: '约前2070年—前221年',
+  children: [
+    {
+      id: 'xia', t: '夏朝的建立', era: '约前2070年—约前1600年', star: 3,
+      sum: '禹建立夏朝，中国历史上第一个王朝国家出现，世袭制代替禅让制。',
+      pts: ['★约公元前2070年，禹建立夏朝，中国历史上第一个王朝', '★启继承父位，世袭制代替禅让制，“公天下”变为“家天下”', '遗址：河南偃师二里头遗址，反映夏代的宫殿与青铜器', '夏桀暴政，商汤灭夏'],
+      rel: [['shang', '商汤灭夏，王朝更替'], ['yanhuang', '禅让制到世袭制的转折'], ['liangzhu', '早期国家向王朝国家的演进']],
+      qs: [
+        { q: '我国历史上第一个王朝是（ ）', o: ['商朝', '夏朝', '西周', '秦朝'], a: 1, ex: '约公元前2070年禹建立夏朝，是我国历史上第一个王朝。' },
+        { q: '世袭制代替禅让制开始的标志是（ ）', o: ['禹治理洪水', '启继承父位', '汤灭夏', '武王伐纣'], a: 1, ex: '禹死后其子启继承王位，从此王位世袭制取代禅让制。' }
+      ]
+    },
+    {
+      id: 'shang', t: '商朝与甲骨文、青铜器', era: '约前1600年—前1046年', star: 3,
+      sum: '商汤灭夏建商，甲骨文与青铜器是商代文明的标志性成就。',
+      pts: ['★约公元前1600年汤灭夏，建立商朝；盘庚迁殷使商朝稳定', '★甲骨文：刻写在龟甲、兽骨上的文字，是我国已发现的年代最早、体系较为完整的文字，我国有文字可考的历史从商朝开始', '★青铜器：司母戊鼎（后母戊鼎）是目前世界上出土最重的青铜器，四羊方尊造型精美', '甲骨文采用象形、指事、会意、形声等造字方法，与今天的汉字有渊源', '商纣王暴政，周武王伐纣'],
+      rel: [['xia', '商汤灭夏'], ['zhou', '武王伐纣，牧野之战'], ['qinm', '秦统一文字，与甲骨文的文字源流关系']],
+      tip: '易错：甲骨文是最早的成熟文字体系，但我国有文字可考的历史从商朝开始，不能等同于“最早的文字”。',
+      qs: [
+        { q: '我国有文字可考的历史开始于（ ）', o: ['夏朝', '商朝', '西周', '春秋'], a: 1, ex: '商朝的甲骨文是我国已发现的年代最早、体系较为完整的文字，我国有文字可考的历史从商朝开始。' },
+        { q: '目前世界上出土的最重的青铜器是（ ）', o: ['四羊方尊', '司母戊鼎', '毛公鼎', '青铜面具'], a: 1, ex: '司母戊鼎（后母戊鼎）是目前世界上出土最重的青铜器，体现商代高超的青铜铸造工艺。' }
+      ]
+    },
+    {
+      id: 'zhou', t: '西周的分封制', era: '前1046年—前771年', star: 3,
+      sum: '周武王经牧野之战灭商建周，实行分封制以巩固对广大地区的统治。',
+      pts: ['前1046年牧野之战，周武王灭商，建立西周，定都镐京', '★分封制的目的：稳定周初政治形势，巩固疆土', '★分封的依据与内容：按血缘关系远近和功劳大小分封宗亲、功臣等，授予土地和人口，诸侯承担镇守疆土、随从作战、交纳贡赋等义务', '分封制的等级序列：天子—诸侯—卿大夫—士', '前771年犬戎攻破镐京，西周灭亡；前770年平王东迁洛邑'],
+      rel: [['shang', '武王伐纣'], ['chunqiu', '王室衰微，分封制瓦解'], ['qinm', '分封制与郡县制的对比，中考高频']],
+      qs: [
+        { q: '西周实行分封制的根本目的是（ ）', o: ['发展农业生产', '稳定政治形势、巩固疆土', '传播中原文化', '建立中央集权'], a: 1, ex: '分封制是为稳定周初政治形势、巩固对广大地区的统治而实行的。' },
+        { q: '西周分封制下诸侯的义务不包括（ ）', o: ['向周王进献贡赋', '服从周王调兵', '镇守疆土', '直接任免卿大夫之外的官员并自定历法'], a: 3, ex: '诸侯需镇守疆土、随从作战、交纳贡赋、朝觐述职；历法由周王统一，诸侯不得自定。' }
+      ]
+    },
+    {
+      id: 'chunqiu', t: '春秋时期的争霸与变革', era: '前770年—前476年', star: 3,
+      sum: '平王东迁后王室衰微，诸侯争霸，铁农具和牛耕出现推动社会变革。',
+      pts: ['前770年周平王东迁洛邑，史称东周，分为春秋和战国两个时期', '★春秋争霸：齐桓公首霸（管仲改革，“尊王攘夷”），后有晋文公、楚庄王、秦穆公等；吴越争霸', '★铁农具和牛耕出现于春秋，战国时期进一步推广，是社会生产力发展的重要标志', '诸侯争霸给人民带来灾难，但促进了局部统一与民族交融', '前476年进入战国时期'],
+      rel: [['zhou', '王室衰微，分封制走向瓦解'], ['zhanguo', '铁器牛耕推广，商鞅变法'], ['baijia', '社会变革促成百家争鸣']],
+      tip: '易错：铁农具和牛耕“出现”于春秋，“推广”于战国。',
+      qs: [
+        { q: '春秋时期出现、战国时期得到推广的生产技术是（ ）', o: ['青铜铸造', '铁制农具和牛耕', '曲辕犁', '筒车灌溉'], a: 1, ex: '春秋时期铁制农具和牛耕出现，战国时期进一步推广，推动了社会大变革。' }
+      ]
+    },
+    {
+      id: 'zhanguo', t: '战国七雄与商鞅变法', era: '前475年—前221年', star: 3,
+      sum: '战国七雄并立，各诸侯国变法图强，秦国商鞅变法成效最大。',
+      pts: ['三家分晋（韩、赵、魏）与田氏代齐，形成战国七雄：齐楚燕韩赵魏秦', '著名战役：桂陵之战、马陵之战、长平之战（规模最大）', '★商鞅变法（前356年，秦孝公支持）：确立县制，废除贵族世袭特权；废除井田制，允许土地自由买卖；奖励耕织；奖励军功；统一度量衡', '★变法作用：秦国国力大为增强，军队战斗力提高，为以后统一全国奠定基础', '改革是推动社会进步的重要动力，商鞅“立木为信”'],
+      rel: [['chunqiu', '铁器牛耕推广是变法的根本原因'], ['qinm', '商鞅变法为秦统一奠定基础'], ['wanganshi', '商鞅变法成功与王安石变法失败的对比']],
+      tip: '易错：商鞅变法最大的历史作用是使秦国富国强兵，为统一奠定基础，而非直接完成统一。',
+      qs: [
+        { q: '商鞅变法中对后世行政制度影响最深远的措施是（ ）', o: ['奖励耕织', '确立县制，由国君直接派官吏治理', '统一度量衡', '奖励军功'], a: 1, ex: '确立县制、由国君直接派官吏治理，加强了中央对地方的控制，是后来郡县制的先声。' },
+        { q: '商鞅变法能够成功的主要原因是（ ）', o: ['得到秦孝公支持，顺应了时代潮流', '变法措施完全照搬他国', '没有触动旧贵族利益', '以儒家思想为指导'], a: 0, ex: '商鞅变法顺应了战国时期社会大变革的潮流，又有秦孝公支持，所以成效显著。' }
+      ]
+    },
+    {
+      id: 'dianjiang', t: '都江堰与战国经济', era: '约前256年', star: 1,
+      sum: '秦国蜀郡郡守李冰主持修建都江堰，是战国时期重大水利工程。',
+      pts: ['修建者：秦国蜀郡郡守李冰，位于岷江', '功能：防洪、灌溉、水运，使成都平原成为“天府之国”', '体现了古代中国人民的智慧与人与自然和谐相处的理念', '战国时期手工业、商业繁荣，出现铁制工具和金属货币'],
+      rel: [['zhanguo', '秦国富强的经济基础'], ['qinm', '秦国的水利与国力']],
+      qs: [
+        { q: '使成都平原成为“天府之国”的水利工程是（ ）', o: ['郑国渠', '都江堰', '灵渠', '大运河'], a: 1, ex: '战国时期秦国蜀郡郡守李冰主持修建都江堰，发挥防洪灌溉作用，使成都平原成为沃野。' }
+      ]
+    },
+    {
+      id: 'baijia', t: '老子、孔子与百家争鸣', era: '春秋战国', star: 3,
+      sum: '春秋战国时期思想文化空前繁荣，形成百家争鸣的局面。',
+      pts: ['★老子：道家学派创始人，著作《道德经》，主张“顺应自然”“无为而治”，认为事物有对立面并可相互转化', '★孔子：儒家学派创始人，核心思想是“仁”；政治上主张以德治国，反对苛政；教育上创办私学、有教无类、因材施教，言论收在《论语》', '★百家争鸣：墨子（兼爱、非攻）、孟子（仁政、民贵君轻）、荀子（礼治）、庄子（顺应自然与民心）、韩非子（以法治国、中央集权）、孙武（《孙子兵法》）', '百家争鸣促进了思想文化的繁荣，是中国古代第一次思想文化发展的高峰，成为后世思想文化的源头', '儒家思想后来成为中国封建社会的正统思想'],
+      rel: [['qinm', '法家思想为秦统一提供理论基础'], ['wudi', '儒家思想成为正统'], ['wenyi', '春秋战国时期的文艺成就']],
+      tip: '易错：孔子主张“以德治国”，韩非子主张“以法治国”，不要混淆。',
+      qs: [
+        { q: '下列关于孔子思想主张的表述，错误的是（ ）', o: ['核心思想是“仁”', '主张以德治国', '主张以法治国、建立中央集权', '创办私学，主张有教无类'], a: 2, ex: '“以法治国、建立中央集权”是法家韩非子的主张，不是孔子的思想。' },
+        { q: '战国时期主张“兼爱”“非攻”的思想家是（ ）', o: ['孟子', '墨子', '庄子', '韩非子'], a: 1, ex: '墨子是墨家创始人，主张兼爱、非攻，反对不义之战。' }
+      ]
+    },
+    {
+      id: 'wenyi', t: '春秋战国时期的文艺与科技', era: '春秋战国', star: 1,
+      sum: '春秋战国时期文学、艺术、天文历法成就突出。',
+      pts: ['《诗经》：我国现存最早的一部诗歌总集，分风、雅、颂', '屈原：战国楚国人，代表作《离骚》，世界文化名人', '战国时期出现“钟鼓之乐”，湖北随县曾侯乙编钟是代表', '天文历法、医学（扁鹊“四诊法”）有较高成就'],
+      rel: [['baijia', '百家争鸣时期的文化繁荣']],
+      qs: [
+        { q: '我国现存最早的一部诗歌总集是（ ）', o: ['《离骚》', '《诗经》', '《论语》', '《春秋》'], a: 1, ex: '《诗经》是我国现存最早的诗歌总集，收录西周至春秋的诗歌。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g3', t: '秦汉时期：统一多民族国家的建立和巩固', era: '前221年—220年',
+  children: [
+    {
+      id: 'qinm', t: '秦统一中国与中央集权制度', era: '前221年—前207年', star: 3,
+      sum: '秦王嬴政统一六国，建立中国历史上第一个统一的多民族的封建国家。',
+      pts: ['★前221年，嬴政灭六国，建立秦朝，定都咸阳，自称“始皇帝”', '★政治制度：皇帝制度；中央设丞相、太尉、御史大夫（三公）；地方推行郡县制，郡县长官由朝廷直接任免', '★巩固统一的措施：统一文字（小篆）、统一货币（圆形方孔半两钱）、统一度量衡、统一车轨、开灵渠、修长城（西起临洮，东到辽东）', '★秦朝创立的中央集权制度奠定了此后两千多年中国政治制度的基本格局', '秦的疆域四至：东至东海，西到陇西，北至长城一带，南达南海'],
+      rel: [['zhanguo', '商鞅变法为统一奠基'], ['wudi', '汉承秦制并加以巩固'], ['zhou', '分封制与郡县制对比']],
+      tip: '高频：秦朝巩固统一的措施按“政治—经济—文化—军事”分类记，避免遗漏。',
+      qs: [
+        { q: '秦朝在地方上推行的、对后世影响深远的制度是（ ）', o: ['分封制', '郡县制', '行省制', '三省六部制'], a: 1, ex: '秦朝在地方废分封、行郡县，郡县长官由朝廷直接任免，加强了中央集权。' },
+        { q: '秦统一后作为标准文字推行天下的是（ ）', o: ['甲骨文', '金文', '小篆', '隶书'], a: 2, ex: '秦始皇命李斯等人制定小篆，作为标准文字推行全国。' },
+        { q: '秦长城的东西起止点是（ ）', o: ['西起嘉峪关，东到山海关', '西起临洮，东到辽东', '西起玉门关，东到鸭绿江', '西起陇西，东到东海'], a: 1, ex: '秦长城西起临洮，东到辽东；明长城西起嘉峪关，东到鸭绿江。' }
+      ]
+    },
+    {
+      id: 'qinwang', t: '秦的暴政与秦末农民起义', era: '前209年—前207年', star: 2,
+      sum: '秦朝暴政导致陈胜吴广起义，中国历史上第一次大规模农民起义爆发。',
+      pts: ['秦的暴政：赋税沉重、徭役兵役繁重、刑罚严酷、焚书坑儒', '★前209年陈胜、吴广在大泽乡起义，提出“王侯将相宁有种乎”，是中国历史上第一次大规模的农民起义', '项羽在巨鹿之战以少胜多，刘邦率军攻入咸阳，前207年秦朝灭亡', '楚汉之争（前206—前202），刘邦战胜项羽'],
+      rel: [['qinm', '秦的统一与暴政'], ['hanchu', '汉初休养生息政策的背景'], ['sanguo', '以弱胜强的著名战例']],
+      qs: [
+        { q: '中国历史上第一次大规模的农民起义是（ ）', o: ['黄巾起义', '陈胜吴广起义（大泽乡起义）', '黄巢起义', '太平天国运动'], a: 1, ex: '公元前209年陈胜、吴广在大泽乡发动起义，是中国历史上第一次大规模的农民起义。' }
+      ]
+    },
+    {
+      id: 'hanchu', t: '西汉建立与文景之治', era: '前202年—前141年', star: 2,
+      sum: '刘邦建立西汉，实行休养生息政策，文帝景帝时期出现“文景之治”。',
+      pts: ['前202年刘邦建立西汉，定都长安，史称汉高祖', '吸取秦亡教训，实行休养生息政策：轻徭薄赋、发展农业', '文帝、景帝重视农业生产，提倡勤俭治国，出现“文景之治”', '汉初对匈奴主要采取和亲政策'],
+      rel: [['qinwang', '秦亡的教训'], ['wudi', '文景之治为汉武帝大一统奠定基础']],
+      qs: [
+        { q: '汉初实行休养生息政策的主要原因是（ ）', o: ['秦末战乱使社会经济残破，教训深刻', '匈奴的军事威胁', '地方诸侯王势力过大', '儒家思想的影响'], a: 0, ex: '汉初经济凋敝、人口锐减，统治者吸取秦亡教训，实行休养生息。' }
+      ]
+    },
+    {
+      id: 'wudi', t: '汉武帝巩固大一统王朝', era: '前141年—前87年', star: 3,
+      sum: '汉武帝从政治、思想、经济、军事等方面加强中央集权，使西汉进入鼎盛。',
+      pts: ['★政治：颁布“推恩令”削弱诸侯王势力；设刺史监察地方官吏和豪强', '★思想：采纳董仲舒建议，“罢黜百家，尊崇儒术”，儒家学说成为封建正统思想；在长安兴办太学', '★经济：把铸币权收归中央，统一铸造五铢钱；盐铁官营、专卖；平抑物价', '★军事与边疆：派卫青、霍去病北击匈奴（漠北战役），派张骞出使西域', '汉武帝大一统使西汉王朝进入鼎盛时期'],
+      rel: [['hanchu', '文景之治提供物质基础'], ['sichou', '张骞通西域开辟丝绸之路'], ['baijia', '儒家思想成为正统思想'], ['qinm', '汉承秦制并加强中央集权']],
+      tip: '高频：汉武帝“大一统”的措施按政治、思想、经济、军事四条背，每条对应一个具体史实。',
+      qs: [
+        { q: '汉武帝为解决诸侯王势力过大问题采取的措施是（ ）', o: ['实行分封制', '颁布“推恩令”', '设置西域都护', '盐铁官营'], a: 1, ex: '汉武帝颁布“推恩令”，让诸侯王将封地分给子弟，使侯国越来越小，削弱了王国势力。' },
+        { q: '汉武帝“罢黜百家，尊崇儒术”的直接影响是（ ）', o: ['使儒家思想成为中国封建社会的正统思想', '确立了法家思想的主导地位', '结束了百家争鸣的文化繁荣', '使道家思想成为治国主流'], a: 0, ex: '董仲舒的建议被采纳后，儒家学说成为封建王朝的正统思想，影响深远。' }
+      ]
+    },
+    {
+      id: 'sichou', t: '丝绸之路与西域开发', era: '前138年—前60年', star: 3,
+      sum: '张骞通西域开辟了丝绸之路，西汉设置西域都护，新疆地区正式归属中央政权。',
+      pts: ['★前138年、前119年张骞两次出使西域，为丝绸之路的开通奠定基础', '★丝绸之路路线：长安—河西走廊—西域—中亚、西亚—欧洲（大秦）', '★前60年，西汉设置西域都护，标志新疆地区正式归属中央政权管辖', '丝绸之路是古代东西方往来的大动脉，促进了经济文化交流；中国丝绸、瓷器西传，葡萄、苜蓿、佛教等传入', '东汉班超经营西域，派甘英出使大秦'],
+      rel: [['wudi', '汉武帝的大一统'], ['handai', '两汉科技文化，佛教经丝绸之路东传'], ['tangfan', '唐代丝绸之路的延续与对外交往']],
+      tip: '易错：西域都护设置于公元前60年，不是张骞出使时；标志新疆地区正式归属中央政权。',
+      qs: [
+        { q: '新疆地区正式归属中央政权管辖的标志是（ ）', o: ['张骞出使西域', '公元前60年西汉设置西域都护', '班超经营西域', '丝绸之路的开通'], a: 1, ex: '公元前60年西汉设西域都护，总管西域事务，标志新疆地区正式归属中央政权管辖。' },
+        { q: '丝绸之路的起点是（ ）', o: ['洛阳', '长安', '咸阳', '敦煌'], a: 1, ex: '丝绸之路从长安出发，经河西走廊、西域，通往中亚、西亚直至欧洲。' }
+      ]
+    },
+    {
+      id: 'handai', t: '两汉的科技与文化', era: '西汉至东汉', star: 3,
+      sum: '造纸术、医学、史学和宗教在汉代取得重大成就，影响深远。',
+      pts: ['★造纸术：西汉已出现早期纸，东汉蔡伦改进造纸术，原料易得、成本低廉，是中国对世界文明的伟大贡献', '★医学：张仲景著《伤寒杂病论》，发展“辨证分析”，被后世尊为“医圣”；华佗发明麻沸散，创编“五禽戏”', '★史学：司马迁著《史记》，是中国古代第一部纪传体通史，记述从黄帝到汉武帝时期的历史', '★宗教与思想：西汉末年佛教传入中国；东汉末年道教在民间兴起', '★班固《汉书》，我国第一部纪传体断代史'],
+      rel: [['wudi', '汉武帝时期的文化成就'], ['sichou', '丝绸之路上的文化传播'], ['suitang', '隋唐科技与文化的继承发展']],
+      qs: [
+        { q: '被后世尊称为“医圣”的是（ ）', o: ['华佗', '张仲景', '扁鹊', '李时珍'], a: 1, ex: '东汉张仲景著《伤寒杂病论》，被后世尊为“医圣”；华佗发明麻沸散，创编五禽戏。' },
+        { q: '我国古代第一部纪传体通史是（ ）', o: ['《春秋》', '《史记》', '《汉书》', '《资治通鉴》'], a: 1, ex: '西汉司马迁的《史记》是我国第一部纪传体通史，记述黄帝到汉武帝时期的历史。' },
+        { q: '东汉时期改进造纸术的是（ ）', o: ['张衡', '蔡伦', '毕昇', '华佗'], a: 1, ex: '东汉蔡伦改进造纸术，用树皮、麻头、破布等原料造纸，成本低、便于推广。' }
+      ]
+    },
+    {
+      id: 'donghan', t: '东汉的兴衰', era: '25年—220年', star: 2,
+      sum: '刘秀建立东汉，前期出现光武中兴，后期外戚宦官交替专权，最终走向衰亡。',
+      pts: ['25年刘秀（光武帝）建立东汉，定都洛阳', '光武中兴：多次下令释放奴婢，减轻赋税，整顿吏治，合并郡县', '中期以后外戚与宦官交替专权，政治腐朽', '184年张角领导黄巾起义（太平道），沉重打击东汉统治', '⬆220年曹丕废汉献帝，东汉灭亡'],
+      rel: [['sanguo', '东汉末年群雄割据与三国鼎立'], ['wudi', '东汉前期中央集权的延续']],
+      qs: [
+        { q: '东汉时期政治腐朽的突出表现是（ ）', o: ['诸侯王割据', '外戚与宦官交替专权', '藩镇割据', '宦官专权与藩镇割据并存'], a: 1, ex: '东汉中期以后，皇帝大多幼年即位，形成外戚与宦官交替专权的局面，政治日益腐朽。' }
+      ]
+    }
+  ]
+}
+];
+
+;
+/* 中国古代史（下）：三国两晋南北朝 · 隋唐 · 辽宋夏金元 · 明清 */
+window.__D2 = [
+{
+  id: '__g4', t: '三国两晋南北朝：政权分立与民族交融', era: '220年—589年',
+  children: [
+    {
+      id: 'sanguo', t: '三国鼎立', era: '200年—280年', star: 3,
+      sum: '官渡之战、赤壁之战奠定三国鼎立局面的基础，三国鼎立实现了局部统一。',
+      pts: ['★200年官渡之战：曹操以少胜多打败袁绍，为统一北方奠定基础', '★208年赤壁之战：孙刘联军以少胜多打败曹操，为三国鼎立局面形成奠定基础', '220年曹丕称帝，定都洛阳，国号魏；221年刘备称帝，定都成都，国号汉（蜀）；229年孙权称帝，定都建业，国号吴', '三国鼎立是从分裂割据走向局部统一，是历史的进步', '经济发展：蜀汉丝织业发达（蜀锦），吴国造船业发达，卫温率船队到达夷洲（台湾）'],
+      rel: [['donghan', '东汉末年军阀割据'], ['jinchao', '西晋统一三国'], ['qinwang', '古代以少胜多的著名战例']],
+      tip: '易错：曹操是东汉末年人，不是三国时期人；三国鼎立局面正式形成于229年孙权称帝。',
+      qs: [
+        { q: '为三国鼎立局面的形成奠定基础的战役是（ ）', o: ['官渡之战', '赤壁之战', '淝水之战', '巨鹿之战'], a: 1, ex: '208年赤壁之战中孙刘联军打败曹操，为三国鼎立局面奠定基础；官渡之战为曹操统一北方奠定基础。' },
+        { q: '三国鼎立局面正式形成的标志是（ ）', o: ['曹丕称帝', '刘备称帝', '孙权称帝', '赤壁之战'], a: 2, ex: '220年曹丕称帝、221年刘备称帝、229年孙权称帝，三国鼎立局面正式形成。' }
+      ]
+    },
+    {
+      id: 'jinchao', t: '西晋的短暂统一与北方民族内迁', era: '266年—316年', star: 2,
+      sum: '西晋短暂统一后因统治腐朽和内乱而灭亡，北方游牧民族内迁。',
+      pts: ['266年司马炎建立西晋，280年灭吴，结束分裂局面', '西晋统治集团腐朽（石崇斗富），晋惠帝时发生“八王之乱”', '★东汉、魏、晋时期，匈奴、鲜卑、羯、氐、羌等北方民族不断内迁', '316年内迁匈奴人灭西晋；317年司马睿在建康建立东晋'],
+      rel: [['sanguo', '西晋统一三国'], ['dongjin', '东晋与南朝'], ['xiaowen', '民族内迁与北魏孝文帝改革']],
+      qs: [
+        { q: '西晋后期发生的大规模内乱是（ ）', o: ['七国之乱', '八王之乱', '安史之乱', '靖难之役'], a: 1, ex: '晋惠帝时期爆发“八王之乱”，西晋国力衰弱，随后被内迁的匈奴人所灭。' }
+      ]
+    },
+    {
+      id: 'dongjin', t: '东晋南朝与江南地区的开发', era: '317年—589年', star: 2,
+      sum: '东晋南朝时期，江南地区得到大规模开发，为经济重心南移奠定基础。',
+      pts: ['317年司马睿建立东晋，定都建康；南朝为宋、齐、梁、陈四朝', '★383年淝水之战：前秦苻坚大败于东晋（谢石、谢玄），东晋以少胜多', '★江南开发的背景：北方人口大量南迁，带来劳动力、先进生产工具和生产技术；江南自然条件优越；社会相对安定', '江南开发的影响：为经济重心逐渐南移奠定基础', '北魏统一北方（439年），后分裂为东魏、西魏，再变为北齐、北周'],
+      rel: [['nanbei', '江南开发与南北朝文化'], ['songdai', '经济重心南移的完成']],
+      tip: '易错：江南开发的根本原因是北方人口南迁带来先进技术和劳动力，不是南方人聪明。',
+      qs: [
+        { q: '东晋南朝时期江南地区得到开发的最主要原因是（ ）', o: ['江南自然条件优越', '北方人口大量南迁，带来劳动力和先进技术', '统治者实行轻徭薄赋', '南方少数民族的支持'], a: 1, ex: '北方战乱使大量人口南迁，为江南带来劳动力、生产工具和先进技术，这是江南开发的最主要原因。' }
+      ]
+    },
+    {
+      id: 'xiaowen', t: '北魏孝文帝改革与民族交融', era: '439年—589年', star: 3,
+      sum: '北魏统一北方后，孝文帝推行汉化改革，促进了民族交融。',
+      pts: ['439年北魏统一北方，结束十六国以来的分裂局面', '★494年孝文帝迁都洛阳；推行汉化措施：说汉语、穿汉服、改汉姓、与汉族通婚、学汉礼', '★改革意义：促进了民族交融，也增强了北魏的实力', '民族交融的表现：生产生活相互影响，汉族吸收少数民族饮食服装，少数民族学习汉族农业和制度文化'],
+      rel: [['jinchao', '少数民族内迁'], ['dongjin', '南北对峙与交流'], ['suitang', '民族交融为隋统一奠定基础']],
+      qs: [
+        { q: '北魏孝文帝改革的最重要历史作用是（ ）', o: ['实现了北方统一', '促进了民族交融', '结束了南北分裂', '确立了科举制度'], a: 1, ex: '孝文帝的汉化改革促进了民族交融，也增强了北魏的实力，为以后国家统一奠定基础。' }
+      ]
+    },
+    {
+      id: 'nanbei', t: '魏晋南北朝的科技与文化', era: '三国两晋南北朝', star: 2,
+      sum: '政权分立时期，科技文化仍有重要成就，具有承上启下的作用。',
+      pts: ['贾思勰著《齐民要术》，是我国现存最早的一部完整的农书', '祖冲之把圆周率精确到小数点后第七位，领先世界近千年，制定《大明历》', '王羲之被誉为“书圣”，代表作《兰亭集序》为“天下第一行书”', '顾恺之代表作《女史箴图》《洛神赋图》；云冈石窟、龙门石窟；郦道元《水经注》', '书法逐渐成为艺术，佛教石窟艺术盛行'],
+      rel: [['dongjin', '东晋南朝的社会背景'], ['suitang', '隋唐文化的渊源']],
+      qs: [
+        { q: '下列关于魏晋南北朝时期科技文化成就的表述，正确的是（ ）', o: ['贾思勰著《齐民要术》', '祖冲之编写《周髀算经》', '王羲之创作《洛神赋图》', '张仲景发明麻沸散'], a: 0, ex: '《齐民要术》是南北朝贾思勰所著农书；祖冲之制定《大明历》，顾恺之创作《洛神赋图》。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g5', t: '隋唐时期：繁荣与开放的时代', era: '581年—907年',
+  children: [
+    {
+      id: 'suitang', t: '隋朝的统一与灭亡', era: '581年—618年', star: 3,
+      sum: '隋朝统一全国，开创科举制和大运河，但暴政导致短暂而亡。',
+      pts: ['★581年杨坚（隋文帝）建立隋朝，589年灭陈，统一全国', '★大运河：605年起隋炀帝开凿，以洛阳为中心，北抵涿郡，南至余杭，四段为永济渠、通济渠、邗沟、江南河，加强南北经济文化交流', '★科举制：隋文帝开始用分科考试的方法选拔官员，隋炀帝设置进士科，标志科举制正式创立', '隋朝灭亡原因：隋炀帝暴政，赋税徭役繁重；618年隋朝灭亡', '隋朝意义：统一结束了长期分裂，为唐朝繁荣奠定基础'],
+      rel: [['tangchu', '唐承隋制，贞观之治'], ['songdai', '科举制在宋代的发展']],
+      tip: '高频：大运河“三点四段”——中心洛阳，起点余杭、终点涿郡；元朝又开凿会通河、通惠河。',
+      qs: [
+        { q: '标志科举制正式创立的是（ ）', o: ['隋文帝分科考试选官', '隋炀帝设置进士科', '唐太宗增加考试科目', '武则天创立殿试'], a: 1, ex: '隋文帝时用分科考试选官，隋炀帝时进士科的设置标志科举制正式创立。' },
+        { q: '隋朝大运河的中心是（ ）', o: ['长安', '洛阳', '涿郡', '余杭'], a: 1, ex: '大运河以洛阳为中心，北抵涿郡（今北京），南至余杭（今杭州）。' }
+      ]
+    },
+    {
+      id: 'tangchu', t: '唐朝的建立与贞观之治', era: '618年—649年', star: 3,
+      sum: '唐太宗吸取隋亡教训，励精图治，出现“贞观之治”。',
+      pts: ['618年李渊建立唐朝，定都长安；李渊即唐高祖，传位李世民为唐太宗', '★唐太宗的治国思想：以民为本，吸取隋亡教训，“水能载舟，亦能覆舟”', '★贞观之治措施：虚心纳谏（魏征）、选贤任能（房谋杜断）；完善制度；发展生产；实行开明的民族政策（被尊为“天可汗”）', '武则天改国号为周，开创殿试、武举，发展农业生产，“政启开元，治宏贞观”', '唐玄宗前期任用姚崇、宋璟，开创“开元盛世”'],
+      rel: [['suitang', '隋亡的教训'], ['kaiyuan', '开元盛世'], ['minzu', '开明的民族政策']],
+      qs: [
+        { q: '唐太宗时期出现的盛世局面被称为（ ）', o: ['文景之治', '贞观之治', '开元盛世', '康乾盛世'], a: 1, ex: '唐太宗李世民在位期间政治较清明、经济发展，史称“贞观之治”。' },
+        { q: '“政启开元，治宏贞观”评价的统治者是（ ）', o: ['唐太宗', '武则天', '唐玄宗', '唐高宗'], a: 1, ex: '武则天统治时期继续发展农业生产、完善科举（开创殿试和武举），起到承上启下的作用。' }
+      ]
+    },
+    {
+      id: 'kaiyuan', t: '开元盛世与盛唐经济', era: '712年—755年', star: 3,
+      sum: '唐玄宗前期政治稳定、经济繁荣，唐朝进入鼎盛时期。',
+      pts: ['★开元盛世：唐玄宗任用贤能（姚崇、宋璟），整顿吏治，发展经济，唐朝进入鼎盛', '农业进步：曲辕犁（耕作工具）、筒车（灌溉工具）；茶叶种植兴起', '手工业：蜀锦闻名；越窑青瓷、邢窑白瓷、唐三彩', '商业与城市：长安城为国际大都市，坊市分开，长安、洛阳、扬州、成都商业繁荣', '人口增长，国库充盈，社会秩序安定'],
+      rel: [['tangchu', '贞观之治的延续'], ['tangfan', '繁荣开放的对外关系'], ['anluan', '由盛转衰的转折']],
+      qs: [
+        { q: '唐朝出现的先进耕作工具和灌溉工具分别是（ ）', o: ['铁犁牛耕、都江堰', '曲辕犁、筒车', '翻车、风车', '耧车、水排'], a: 1, ex: '唐代发明曲辕犁，便于深耕；创制筒车，用于灌溉，促进农业发展。' },
+        { q: '“开元盛世”出现在（ ）统治时期', o: ['唐太宗', '武则天', '唐玄宗', '唐高宗'], a: 2, ex: '唐玄宗前期年号开元，政治清明、经济繁荣，史称“开元盛世”。' }
+      ]
+    },
+    {
+      id: 'minzu', t: '唐朝的民族政策与边疆治理', era: '7—9世纪', star: 2,
+      sum: '唐朝实行开明的民族政策，唐太宗被北方各族尊为“天可汗”。',
+      pts: ['★641年文成公主入藏，与吐蕃赞普松赞干布联姻，促进汉藏友好与吐蕃经济发展', '金城公主入藏，唐蕃“和同为一家”；唐穆宗时立“唐蕃会盟碑”', '设置安西都护府（唐太宗）和北庭都护府（武则天）管理西域', '册封渤海郡王（靺鞨）、云南王（南诏）、怀仁可汗（回纥）', '“天可汗”：唐太宗被西北各族首领尊奉'],
+      rel: [['tangchu', '开明的治国思想'], ['jinchao', '民族内迁与交融的历史脉络'], ['qingjiang', '清朝对西藏的治理']],
+      qs: [
+        { q: '641年入藏与吐蕃赞普松赞干布联姻的是（ ）', o: ['金城公主', '文成公主', '昭君', '太平公主'], a: 1, ex: '唐太宗时文成公主入藏，嫁给松赞干布，促进了吐蕃经济文化的发展与汉藏友好。' }
+      ]
+    },
+    {
+      id: 'tangfan', t: '唐朝的中外交往', era: '7—8世纪', star: 3,
+      sum: '唐朝实行开放的对外政策，与日本、新罗、天竺等交往密切。',
+      pts: ['日本派遣唐使来华，鉴真六次东渡日本，传播唐朝文化，主持修建唐招提寺', '★玄奘西行天竺（印度）求取佛经，著《大唐西域记》，是研究中亚、印度半岛及我国新疆地区历史地理的重要典籍', '新罗派遣使节和留学生来唐，模仿唐制', '唐朝与大食（阿拉伯）、波斯等交往，长安、广州、扬州成为国际性大都市', '推行开放的对外政策，兼收并蓄'],
+      rel: [['kaiyuan', '盛唐国力强盛，对外吸引力强'], ['zhenghe', '中国古代对外交往的对比'], ['sichou', '丝绸之路的连接']],
+      qs: [
+        { q: '下列历史人物与事迹搭配正确的是（ ）', o: ['鉴真——西行天竺取经', '玄奘——东渡日本传法', '鉴真——东渡日本传播唐文化', '张骞——到达印度'], a: 2, ex: '鉴真东渡日本传播唐朝文化；玄奘西行天竺取经，著《大唐西域记》。' }
+      ]
+    },
+    {
+      id: 'anluan', t: '安史之乱与唐朝衰亡', era: '755年—907年', star: 2,
+      sum: '安史之乱是唐朝由盛转衰的转折点，此后藩镇割据、唐朝灭亡。',
+      pts: ['755—763年安禄山、史思明发动安史之乱，是唐朝由盛转衰的转折点', '原因：唐玄宗后期怠于朝政，任人唯亲，社会矛盾尖锐，节度使势力膨胀', '影响：北方经济遭受破坏，中央权力衰弱，形成藩镇割据局面', '唐末黄巢起义沉重打击唐朝统治；907年朱温建立后梁，唐朝灭亡，进入五代十国时期'],
+      rel: [['kaiyuan', '盛极而衰'], ['suitang', '唐朝的兴衰与五代十国分裂']],
+      qs: [
+        { q: '唐朝由盛转衰的转折点是（ ）', o: ['安史之乱', '黄巢起义', '玄武门之变', '藩镇割据'], a: 0, ex: '755年爆发的安史之乱持续八年，唐朝国势由盛转衰，此后形成藩镇割据局面。' }
+      ]
+    },
+    {
+      id: 'tangwen', t: '隋唐时期的科技与文化', era: '隋唐', star: 3,
+      sum: '隋唐时期科技领先、文化辉煌，兼收并蓄、全面繁荣。',
+      pts: ['★赵州桥：隋朝李春设计建造，是世界上现存最古老的石拱桥', '★雕版印刷术：唐朝发明，《金刚经》是现存最早的标有确切日期的雕版印刷品', '★火药：唐末开始用于军事', '唐诗：李白（诗仙，浪漫主义）、杜甫（诗圣，“诗史”，现实主义）、白居易（通俗平易）', '书法：颜真卿、柳公权；绘画：阎立本、吴道子（画圣）；敦煌莫高窟是石窟艺术的宝库'],
+      rel: [['songwen', '宋元科技的继承发展'], ['suitang', '隋唐国家的统一与繁荣']],
+      qs: [
+        { q: '世界上现存最古老的石拱桥是（ ）', o: ['卢沟桥', '赵州桥', '洛阳桥', '广济桥'], a: 1, ex: '隋朝工匠李春设计建造的赵州桥，是世界上现存最古老的石拱桥。' },
+        { q: '被后人称为“诗圣”、其诗被称为“诗史”的唐代诗人是（ ）', o: ['李白', '杜甫', '白居易', '王维'], a: 1, ex: '杜甫身处唐朝由盛转衰时期，其诗反映社会现实，被称为“诗史”，他被尊为“诗圣”。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g6', t: '辽宋夏金元时期：民族关系发展和社会变化', era: '960年—1368年',
+  children: [
+    {
+      id: 'beisong', t: '北宋的建立与中央集权强化', era: '960年—1127年', star: 3,
+      sum: '赵匡胤建立北宋，采取一系列措施加强中央集权，形成重文轻武的局面。',
+      pts: ['★960年赵匡胤发动陈桥兵变，建立北宋，定都开封（东京）', '★军事：解除禁军将领兵权（杯酒释兵权），控制军队调动，定期换防', '★行政：设置参知政事分割相权；地方设通判、转运使，分权制衡并控制财权', '★思想文化：重文轻武，改革和发展科举制，扩大录取名额', '影响：加强了中央集权，有利于政权稳定和社会安定，但导致军队战斗力削弱、行政效率低下'],
+      rel: [['tangchu', '唐末藩镇割据的教训'], ['wanganshi', '北宋中期的改革'], ['songdai', '宋代经济文化发展']],
+      qs: [
+        { q: '北宋加强中央集权在地方设置的管理财政的官员是（ ）', o: ['通判', '转运使', '节度使', '刺史'], a: 1, ex: '转运使负责把地方财赋转运中央，削弱地方财政基础；通判监督地方长官。' },
+        { q: '北宋实行“重文轻武”政策的主要目的是（ ）', o: ['防止武将专权，加强中央集权', '提高军队战斗力', '减轻财政负担', '发展文化教育'], a: 0, ex: '北宋吸取唐末五代藩镇割据、武将专权的教训，实行重文轻武，加强中央集权。' }
+      ]
+    },
+    {
+      id: 'wanganshi', t: '王安石变法', era: '1069年—1085年', star: 1,
+      sum: '北宋中期面临财政危机和社会矛盾，王安石主持变法，但最终失败。',
+      pts: ['背景：北宋中期财政困难（冗官、冗兵、冗费），社会矛盾尖锐', '1069年宋神宗任用王安石变法，实行青苗法、募役法、方田均税法、农田水利法、保甲法等', '目的：富国强兵，摆脱统治危机', '结果：遭到大官僚大地主反对，变法失败'],
+      rel: [['beisong', '北宋加强中央集权的弊端'], ['zhanguo', '改革变法的对比：商鞅变法成功，王安石变法失败']],
+      qs: [
+        { q: '王安石变法的主要目的是（ ）', o: ['结束分裂，统一全国', '富国强兵，摆脱统治危机', '加强思想控制', '建立君主立宪'], a: 1, ex: '王安石变法针对北宋中期“三冗”造成的财政危机而进行，目的是富国强兵。' }
+      ]
+    },
+    {
+      id: 'liao', t: '辽、西夏与北宋的并立', era: '916年—1125年', star: 2,
+      sum: '辽、西夏与北宋长期并立，有和有战，澶渊之盟促进了边境的稳定与交流。',
+      pts: ['辽：916年契丹族耶律阿保机建立，创制契丹文字', '北宋与辽：1005年澶渊之盟（澶州之战后宋真宗、寇准力主抗战），宋辽约为兄弟之国，宋给辽岁币，此后长期和平', '西夏：1038年党项族元昊建立，创制西夏文字', '北宋与西夏：元昊称帝后与宋交战，后议和，西夏向宋称臣，宋给西夏岁赐', '和议影响：促进边境贸易与民族交融，使老百姓获得相对安定的生产生活环境'],
+      rel: [['beisong', '北宋的民族关系'], ['nansong', '宋金对峙']],
+      qs: [
+        { q: '澶渊之盟的积极影响是（ ）', o: ['使宋辽之间保持长期相对和平，促进边境贸易与民族交融', '使北宋收回燕云十六州', '导致北宋灭亡', '促成宋金对峙'], a: 0, ex: '澶渊之盟后宋辽保持长期相对和平，边境榷场贸易活跃，有利于民族交融。' }
+      ]
+    },
+    {
+      id: 'nansong', t: '金与南宋的对峙', era: '1115年—1279年', star: 3,
+      sum: '女真族建立金朝，灭辽灭北宋，南宋与金形成对峙局面。',
+      pts: ['★1115年女真族完颜阿骨打建立金朝', '★1127年（靖康之变）金灭北宋，同年赵构建立南宋，定都临安（今杭州）', '岳飞抗金：郾城大捷，1141年宋金议和（绍兴和议）后被害', '★宋金议和：南宋向金称臣，给金岁币，双方以淮水至大散关一线划定分界线，形成对峙局面', '金迁都燕京（中都），推行汉化改革'],
+      rel: [['beisong', '北宋灭亡'], ['mon', '蒙古灭金与南宋'], ['songwen', '宋金对峙时期的文化']],
+      tip: '易错：宋金分界线是淮水至大散关，不是长江。',
+      qs: [
+        { q: '1127年灭北宋、俘虏宋徽宗和宋钦宗的事件是（ ）', o: ['澶渊之盟', '靖康之变', '绍兴和议', '靖难之役'], a: 1, ex: '1127年金军攻破东京，掳走徽钦二帝，北宋灭亡，史称“靖康之变”。' }
+      ]
+    },
+    {
+      id: 'songdai', t: '宋代经济的发展与经济重心南移', era: '960年—1279年', star: 3,
+      sum: '宋代农业、手工业和商业繁荣，经济重心南移在南宋时完成。',
+      pts: ['★农业：占城稻（越南传入）推广；苏州、湖州成为粮仓，“苏湖熟，天下足”；棉花种植推广到长江流域；茶业兴盛', '★手工业：蜀地丝织品“号为冠天下”；江西景德镇成为瓷都（北宋兴镇）；广东、福建造船业发达，海船规模大、技术先进', '★商业：城市出现早市、夜市和草市；北宋前期四川地区出现“交子”，是世界上最早的纸币', '★海外贸易：广州、泉州是闻名世界的大商港，设市舶司管理海外贸易', '★经济重心南移：从唐朝中期开始，南宋时最后完成，“国家根本，仰给东南”'],
+      rel: [['dongjin', '江南早期开发'], ['nansong', '南宋政治中心与经济重心'], ['songwen', '宋代商业与文化']],
+      tip: '高频：经济重心南移完成于南宋；交子出现在北宋前期、四川地区。',
+      qs: [
+        { q: '我国经济重心南移最后完成于（ ）', o: ['唐朝中期', '北宋', '南宋', '元朝'], a: 2, ex: '唐朝中期开始经济重心南移，到南宋时最后完成，“国家根本，仰给东南”。' },
+        { q: '世界上最早的纸币“交子”出现于（ ）', o: ['北宋前期的四川地区', '南宋的临安', '唐朝的长安', '元朝的大都'], a: 0, ex: '北宋前期，四川地区出现“交子”，是世界上最早的纸币。' }
+      ]
+    },
+    {
+      id: 'mon', t: '蒙古的崛起与元朝的统治', era: '1206年—1368年', star: 3,
+      sum: '蒙古族建立元朝并统一全国，推行行省制度，加强对边疆的管辖。',
+      pts: ['★1206年铁木真统一蒙古，被尊为成吉思汗；1227年灭西夏，1234年蒙古灭金', '★1271年忽必烈定国号为元，1272年定都大都；1279年元灭南宋，统一全国', '★行省制度：中央设中书省，地方设行中书省（行省），是我国省级行政区划的开端', '★边疆管理：设宣政院管辖西藏，西藏正式成为中央政府直接管辖的地方行政区域；设澎湖巡检司管辖澎湖和琉球（台湾）', '★民族交融：形成新的民族——回族（波斯人、阿拉伯人、汉人、蒙古人等融合）'],
+      rel: [['nansong', '南宋的灭亡'], ['qingjiang', '元朝行省制对后世的影响'], ['songwen', '元曲与元代文化']],
+      tip: '高频：元朝行省制、宣政院管西藏、澎湖巡检司管台湾，三个“管理”措施要对应清晰。',
+      qs: [
+        { q: '元朝时设置管理西藏地区的机构是（ ）', o: ['宣政院', '理藩院', '驻藏大臣', '中书省'], a: 0, ex: '元朝设置宣政院，管辖西藏地区，西藏正式成为中央政府直接管辖的地方行政区域。' },
+        { q: '元朝设置的管辖澎湖和琉球（台湾）的机构是（ ）', o: ['台湾府', '澎湖巡检司', '市舶司', '宣政院'], a: 1, ex: '元朝在澎湖设澎湖巡检司，管辖澎湖和琉球（台湾）。' },
+        { q: '元朝在地方推行的行政制度是（ ）', o: ['分封制', '郡县制', '行省制', '猛安谋克制'], a: 2, ex: '元朝在地方设行中书省（行省），加强了中央对地方的控制，是我国省级行政区划的开端。' }
+      ]
+    },
+    {
+      id: 'songwen', t: '宋元时期的科技与文化', era: '宋代—元代', star: 3,
+      sum: '宋元时期活字印刷术、指南针、火药广泛应用，文学艺术繁荣。',
+      pts: ['★活字印刷术：北宋匠人毕昇发明泥活字，大大促进文化传播', '★指南针：战国时出现司南，宋代制成罗盘并应用于航海', '★火药：唐末开始用于军事，宋元时期广泛用于战争，13世纪传入阿拉伯和欧洲', '★文化：词（豪放派苏轼、辛弃疾；婉约派李清照）；元曲（关汉卿《窦娥冤》）', '史学：司马光主编《资治通鉴》，是一部编年体通史巨著；苏轼、黄庭坚、米芾、蔡襄为“宋四家”；张择端《清明上河图》'],
+      rel: [['songdai', '宋元经济繁荣提供基础'], ['tangwen', '隋唐科技的延续'], ['renaissance', '四大发明对欧洲近代化的影响']],
+      qs: [
+        { q: '北宋时发明活字印刷术的是（ ）', o: ['蔡伦', '毕昇', '沈括', '郭守敬'], a: 1, ex: '北宋匠人毕昇发明泥活字印刷术，大大促进了文化的传播。' },
+        { q: '《资治通鉴》是一部（ ）', o: ['纪传体通史', '编年体通史', '纪传体断代史', '国别体史书'], a: 1, ex: '北宋司马光主编的《资治通鉴》是一部编年体通史巨著，记载战国到五代的历史。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g7', t: '明清时期：统一多民族国家的巩固与发展', era: '1368年—1840年',
+  children: [
+    {
+      id: 'ming', t: '明朝的建立与强化皇权', era: '1368年—1644年', star: 3,
+      sum: '朱元璋建立明朝，通过废丞相、设内阁、设厂卫等措施强化君主专制。',
+      pts: ['★1368年朱元璋（明太祖）称帝，定都应天府（南京），后明成祖迁都北京', '★政治：废除丞相制度和中书省，权分六部；设内阁（明成祖时期）；设厂卫特务机构（锦衣卫、东厂），实行恐怖专政', '★思想文化：实行八股取士，禁锢思想，阻碍科学文化发展', '地方：废行省，设“三司”，分权管理', '明成祖（朱棣）通过“靖难之役”夺位，迁都北京'],
+      rel: [['qingzz', '清朝君主专制的进一步强化'], ['zhenghe', '明朝前期的国力强盛'], ['suitang', '科举制从创立到僵化']],
+      tip: '易错：废丞相的是明太祖朱元璋，设内阁的是明成祖；军机处是清朝雍正设立。',
+      qs: [
+        { q: '明朝废除丞相制度、权分六部的皇帝是（ ）', o: ['明成祖', '明太祖', '明神宗', '崇祯帝'], a: 1, ex: '明太祖朱元璋废除丞相制度和中书省，把相权分给六部，直接对皇帝负责。' },
+        { q: '明朝实行八股取士的主要影响是（ ）', o: ['扩大了官吏选拔范围', '禁锢了思想，阻碍了科学文化的发展', '提高了官员文化素质', '促进了商品经济发展'], a: 1, ex: '八股取士只允许在四书五经范围内命题，答卷格式刻板，束缚了知识分子的思想。' }
+      ]
+    },
+    {
+      id: 'zhenghe', t: '明朝的对外关系', era: '1405年—1553年', star: 3,
+      sum: '郑和下西洋是世界航海史上的壮举，戚继光抗倭保卫海疆。',
+      pts: ['★1405—1433年郑和七次下西洋，最远到达非洲东海岸和红海沿岸', '★郑和下西洋的意义：是世界航海史上的壮举，增进了中国与亚非国家和地区的相互了解和友好往来', '戚继光抗倭：台州九战九捷，基本解除东南沿海倭患，是民族英雄', '1553年葡萄牙殖民者以晾晒货物为借口租占澳门', '郑和能远航的条件：国家统一、国力强盛、造船与航海技术进步、郑和的航海经验'],
+      rel: [['ming', '明朝前期国力强盛'], ['tangfan', '鉴真东渡与郑和下西洋的对比'], ['yapian', '近代西方殖民者的东来']],
+      qs: [
+        { q: '郑和下西洋最远到达（ ）', o: ['印度洋沿岸', '非洲东海岸和红海沿岸', '美洲西海岸', '地中海沿岸'], a: 1, ex: '1405—1433年郑和七下西洋，最远到达非洲东海岸和红海沿岸。' },
+        { q: '下列关于郑和下西洋的历史意义，说法正确的是（ ）', o: ['开辟了通往美洲的新航路', '是世界航海史上的壮举，增进了与亚非国家的友好往来', '使中国开始沦为半殖民地', '促进了资本主义萌芽的产生'], a: 1, ex: '郑和下西洋是世界航海史上的壮举，增进了中国与亚非国家和地区的相互了解和友好往来。' }
+      ]
+    },
+    {
+      id: 'mingwen', t: '明朝的科技与建筑', era: '明代', star: 2,
+      sum: '明朝出现三部总结性的科技巨著，长城与北京城规模宏大。',
+      pts: ['李时珍《本草纲目》：药物学巨著，被誉为“东方医药巨典”', '宋应星《天工开物》：总结农业和手工业生产技术，被誉为“中国17世纪的工艺百科全书”', '徐光启《农政全书》：农业科学巨著；徐霞客《徐霞客游记》是地理学著作', '明长城：东起鸭绿江，西至嘉峪关；北京城布局严整，紫禁城是明清皇宫', '特点：传统科技仍居世界领先，但缺乏实验科学的理论创新'],
+      rel: [['ming', '明朝社会经济的发展'], ['songwen', '宋元科技的继承'], ['qingwen', '明清文化总结期特征']],
+      qs: [
+        { q: '被誉为“中国17世纪的工艺百科全书”的著作是（ ）', o: ['《本草纲目》', '《天工开物》', '《农政全书》', '《徐霞客游记》'], a: 1, ex: '明代宋应星《天工开物》总结农业和手工业生产技术，被誉为“中国17世纪的工艺百科全书”。' }
+      ]
+    },
+    {
+      id: 'qingda', t: '明朝的灭亡与清朝入关', era: '1644年', star: 1,
+      sum: '明朝后期政治腐朽，李自成起义推翻明朝，清朝入关逐步统一全国。',
+      pts: ['明朝后期政治腐朽，赋税沉重，土地兼并严重', '李自成领导的农民军提出“均田免赋”口号，1644年攻入北京，明朝灭亡', '1616年努尔哈赤建立后金；1636年皇太极改国号为清', '1644年吴三桂引清军入关，后统一全国'],
+      rel: [['ming', '明朝政治腐朽'], ['qingzz', '清朝的统治']],
+      qs: [
+        { q: '1644年推翻明朝统治的农民起义是（ ）', o: ['黄巢起义', '李自成起义', '黄巾起义', '陈胜吴广起义'], a: 1, ex: '1644年李自成领导的农民军攻入北京，明朝灭亡。' }
+      ]
+    },
+    {
+      id: 'qingzz', t: '清朝君主专制的强化与闭关锁国', era: '1644年—1840年', star: 3,
+      sum: '清朝君主专制达到顶峰，实行闭关锁国政策，使中国逐渐落伍于世界。',
+      pts: ['★军机处：雍正帝设立，军国大事全凭皇帝裁决，君主专制达到顶峰', '★思想文化专制：大兴文字狱，钳制思想，摧残文化', '★闭关锁国：严格限制对外贸易，乾隆时只开放广州一处作为对外通商口岸，由“十三行”统一经营管理', '闭关锁国的原因：自给自足的自然经济占主导，统治者夜郎自大', '影响：对西方殖民侵略起到一定自卫作用，但使中国错失了向西方学习先进科技的机会，逐步落伍于世界'],
+      rel: [['ming', '明朝强化君权的延续'], ['yapian', '闭关锁国的后果：鸦片战争的背景'], ['mingwen', '文化专制对科技的影响']],
+      qs: [
+        { q: '清朝君主专制达到顶峰的标志是（ ）', o: ['设立内阁', '设立军机处', '实行八股取士', '大兴文字狱'], a: 1, ex: '雍正帝设立军机处，军国大事全凭皇帝一人裁决，标志我国封建君主专制达到顶峰。' },
+        { q: '清朝“闭关锁国”政策的含义是（ ）', o: ['绝对禁止一切对外贸易', '严格限制对外贸易', '开放所有口岸平等通商', '只允许外国人到中国经商'], a: 1, ex: '闭关锁国不是绝对禁止，而是严格限制对外贸易，乾隆时只开放广州一口通商。' }
+      ]
+    },
+    {
+      id: 'qingjiang', t: '清朝对边疆的管辖与疆域', era: '1662年—1840年', star: 3,
+      sum: '清朝加强对台湾、西藏、新疆等边疆地区的管辖，奠定现代中国的疆域基础。',
+      pts: ['★台湾：1662年郑成功收复台湾；1683年清军进入台湾，1684年设台湾府，隶属福建省', '★西藏：顺治帝册封达赖喇嘛，康熙帝册封班禅额尔德尼；1727年雍正设驻藏大臣，与达赖、班禅共同管理西藏；乾隆时确立金瓶掣签制度', '★新疆：康熙平定噶尔丹叛乱；乾隆平定大小和卓叛乱，设伊犁将军；1771年渥巴锡率土尔扈特部回归祖国', '★东北：雅克萨之战打败沙俄，1689年签订《尼布楚条约》，划定中俄东段边界', '疆域：西跨葱岭，西北达巴勒喀什池，北接西伯利亚，东北至外兴安岭和库页岛，东临太平洋，东南到台湾及附属岛屿，南至南海诸岛；实行改土归流'],
+      rel: [['mon', '元朝对西藏、台湾的管辖'], ['ming', '郑成功收复台湾的历史背景'], ['yapian', '近代列强对边疆的侵略']],
+      tip: '高频：西藏册封“达赖—顺治、班禅—康熙”，雍正设驻藏大臣；新疆设伊犁将军；台湾设台湾府。',
+      qs: [
+        { q: '清朝设置驻藏大臣始于（ ）', o: ['顺治帝', '康熙帝', '雍正帝', '乾隆帝'], a: 2, ex: '1727年雍正帝设驻藏大臣，代表中央政府与达赖、班禅共同管理西藏事务。' },
+        { q: '清朝管理新疆地区的行政机构是（ ）', o: ['伊犁将军', '西域都护', '安西都护府', '北庭都护府'], a: 0, ex: '乾隆平定大小和卓叛乱后，设置伊犁将军，管辖包括巴尔喀什湖在内的整个新疆地区。' },
+        { q: '中俄《尼布楚条约》签订于（ ）', o: ['1685年', '1689年', '1727年', '1793年'], a: 1, ex: '雅克萨之战后，1689年中俄签订《尼布楚条约》，从法律上肯定了黑龙江和乌苏里江流域包括库页岛在内的广大地区都是中国领土。' }
+      ]
+    },
+    {
+      id: 'qingwen', t: '明清时期的文学艺术', era: '明清', star: 1,
+      sum: '明清时期小说创作进入成熟期，京剧等艺术形式形成发展。',
+      pts: ['四大名著：《三国演义》（罗贯中）、《水浒传》（施耐庵）、《西游记》（吴承恩）、《红楼梦》（曹雪芹、高鹗）', '《红楼梦》是中国古典小说的巅峰，深刻反映封建社会由盛转衰的历史', '京剧：乾隆年间四大徽班进京，道光年间形成京剧', '昆曲：《牡丹亭》（汤显祖）'],
+      rel: [['qingzz', '明清社会与文化的时代背景'], ['songwen', '宋元词曲到明清小说的文学发展']],
+      qs: [
+        { q: '我国古典长篇小说的巅峰之作是（ ）', o: ['《三国演义》', '《水浒传》', '《西游记》', '《红楼梦》'], a: 3, ex: '《红楼梦》是中国古典小说的巅峰，通过贾宝玉、林黛玉的爱情悲剧揭示封建社会由盛转衰的历史趋势。' }
+      ]
+    }
+  ]
+}
+];
+
+;
+/* 中国近代史：1840年—1949年 */
+window.__D3 = [
+{
+  id: '__g8', t: '列强侵略与中国人民的抗争（1840—1901）', era: '1840年—1901年',
+  children: [
+    {
+      id: 'yapian', t: '鸦片战争与《南京条约》', era: '1840年—1842年', star: 3,
+      sum: '英国发动鸦片战争，中国战败签订《南京条约》，开始沦为半殖民地半封建社会，是中国近代史的开端。',
+      pts: ['★背景：英国为打开中国市场、扭转贸易逆差向中国走私鸦片；1839年6月林则徐虎门销烟', '★1840年6月英国发动侵略战争，1842年8月清政府战败求和', '★《南京条约》（1842年，中国近代第一个不平等条约）：割香港岛给英国；赔款2100万银元；开放广州、厦门、福州、宁波、上海五处为通商口岸；英商进出口货物应纳税款，中国须同英国商定', '★影响：中国开始沦为半殖民地半封建社会，鸦片战争是中国近代史的开端', '根本原因：英国完成工业革命后要求打开中国市场；战败根本原因：腐朽落后的封建制度'],
+      rel: [['qingzz', '闭关锁国导致落后挨打'], ['erci', '第二次鸦片战争是鸦片战争的继续和扩大'], ['taiPing', '民族危机加深引发太平天国运动']],
+      tip: '高频：五个通商口岸“广厦福宁上”，割地是香港岛（不是香港）；协定关税破坏的是关税自主权。',
+      qs: [
+        { q: '中国近代史的开端是（ ）', o: ['虎门销烟', '鸦片战争', '第二次鸦片战争', '甲午中日战争'], a: 1, ex: '1840—1842年鸦片战争后签订《南京条约》，中国开始沦为半殖民地半封建社会，是中国近代史的开端。' },
+        { q: '《南京条约》中割让给英国的是（ ）', o: ['九龙司地方一区', '香港岛', '澳门', '台湾全岛'], a: 1, ex: '《南京条约》割香港岛给英国；九龙司地方一区是《北京条约》割让的，澳门被葡萄牙租占。' },
+        { q: '《南京条约》开放的五处通商口岸中，位于最北面的是（ ）', o: ['上海', '宁波', '福州', '厦门'], a: 0, ex: '五口通商：广州、厦门、福州、宁波、上海，上海位置最北。' }
+      ]
+    },
+    {
+      id: 'erci', t: '第二次鸦片战争与火烧圆明园', era: '1856年—1860年', star: 3,
+      sum: '英法联军发动第二次鸦片战争，中国半殖民地化程度进一步加深。',
+      pts: ['★根本目的：英法为进一步打开中国市场，扩大侵略权益', '★1860年英法联军攻占北京，火烧圆明园', '★《天津条约》《北京条约》：增开汉口、南京、天津等通商口岸；割九龙司地方一区给英国；赔款增加', '★沙俄趁火打劫，割占中国东北和西北领土150多万平方千米（《瑷珲条约》等）', '影响：中国半殖民地化程度进一步加深'],
+      rel: [['yapian', '鸦片战争的继续和扩大'], ['yangwu', '民族危机推动洋务运动兴起']],
+      qs: [
+        { q: '第二次鸦片战争期间，火烧圆明园的侵略者是（ ）', o: ['英军', '英法联军', '八国联军', '俄军'], a: 1, ex: '1860年英法联军攻入北京，抢劫并烧毁了皇家园林圆明园。' },
+        { q: '第二次鸦片战争前后，侵占中国领土最多的国家是（ ）', o: ['英国', '法国', '俄国', '美国'], a: 2, ex: '沙俄通过一系列不平等条约，共割占中国东北和西北领土150多万平方千米。' }
+      ]
+    },
+    {
+      id: 'taiPing', t: '太平天国运动', era: '1851年—1864年', star: 2,
+      sum: '洪秀全领导太平天国运动，是近代规模最大的反封建反侵略的农民运动。',
+      pts: ['1851年洪秀全发动金田起义，建号太平天国；1853年定都天京（南京）', '★《天朝田亩制度》：主张平均分配土地，有田同耕、有饭同食，反映农民要求废除封建土地所有制，但带有空想性', '1856年天京事变由盛转衰；1864年天京陷落，运动失败', '《资政新篇》（洪仁玕）是中国近代第一个提出发展资本主义的方案', '失败原因：农民阶级的局限性，中外反动势力联合镇压'],
+      rel: [['yapian', '阶级矛盾激化'], ['yangwu', '同一时期清政府的自救']],
+      qs: [
+        { q: '太平天国运动中，反映农民要求获得土地的纲领性文件是（ ）', o: ['《天朝田亩制度》', '《资政新篇》', '《海国图志》', '《四洲志》'], a: 0, ex: '《天朝田亩制度》以解决土地问题为中心，反映了农民要求废除封建土地所有制的强烈愿望。' }
+      ]
+    },
+    {
+      id: 'yangwu', t: '洋务运动', era: '19世纪60年代—90年代', star: 3,
+      sum: '洋务派以“自强”“求富”为口号创办近代军事和民用工业，是中国近代化的开端。',
+      pts: ['★背景：内忧外患（太平天国运动、第二次鸦片战争），统治阶级内部出现洋务派', '★代表人物：中央奕訢，地方曾国藩、李鸿章、左宗棠、张之洞；口号前期“自强”、后期“求富”', '★军事工业：安庆内军械所、江南机器制造总局、福州船政局；民用工业：轮船招商局、汉阳铁厂、湖北织布局', '★海防与教育：筹建北洋、南洋、福建海军（北洋舰队1888年成军）；兴办新式学堂（京师同文馆），派遣留学生', '★评价：是中国近代化的开端，客观上促进了民族资本主义的产生；但只学技术不改制度，甲午战败标志其破产'],
+      rel: [['erci', '内忧外患的背景'], ['jiawu', '甲午战败标志洋务运动破产'], ['wuxu', '从器物层面到制度层面的探索']],
+      tip: '高频：洋务运动“学技术不改制度”，甲午中日战争北洋舰队全军覆没标志其破产。',
+      qs: [
+        { q: '洋务运动后期提出的口号是（ ）', o: ['自强', '求富', '变法维新', '实业救国'], a: 1, ex: '洋务运动前期以“自强”为口号创办军事工业，后期以“求富”为口号创办民用工业。' },
+        { q: '洋务运动在中国近代化进程中的地位是（ ）', o: ['开启了政治改革', '中国近代化的开端', '完成了反帝反封建任务', '使中国走上富强道路'], a: 1, ex: '洋务运动引进西方先进技术、创办近代企业，客观上促进了民族资本主义产生，是中国近代化的开端。' },
+        { q: '下列企业属于洋务派创办的民用工业的是（ ）', o: ['江南机器制造总局', '安庆内军械所', '汉阳铁厂', '福州船政局'], a: 2, ex: '汉阳铁厂、轮船招商局、湖北织布局属于民用工业；其余为军事工业。' }
+      ]
+    },
+    {
+      id: 'jiawu', t: '甲午中日战争与《马关条约》', era: '1894年—1895年', star: 3,
+      sum: '中国在甲午中日战争中战败，被迫签订《马关条约》，半殖民地化程度大大加深。',
+      pts: ['★主要战役：丰岛海战（开始）、黄海海战（邓世昌壮烈殉国）、辽东战役（旅顺大屠杀）、威海卫战役（北洋舰队全军覆没）', '★《马关条约》（1895年，李鸿章与伊藤博文）：割辽东半岛、台湾全岛及所有附属各岛屿、澎湖列岛给日本；赔款白银2亿两；开放沙市、重庆、苏州、杭州为商埠；允许日本在通商口岸开设工厂', '★影响：大大加深了中国的半殖民地化程度，引发列强瓜分中国的狂潮', '台湾人民反割台斗争（徐骧、刘永福）；“门户开放”政策（美国）', '战败原因：清朝封建制度腐朽，李鸿章避战求和'],
+      rel: [['yangwu', '洋务运动破产'], ['wuxu', '民族危机推动维新变法'], ['biguo', '掀起瓜分中国狂潮']],
+      tip: '高频：《马关条约》最能体现帝国主义时代特征的是“允许日本在通商口岸开设工厂”（资本输出）。',
+      qs: [
+        { q: '《马关条约》中最能体现帝国主义时代侵略特点的条款是（ ）', o: ['割让辽东半岛、台湾全岛及所有附属各岛屿、澎湖列岛', '赔偿白银2亿两', '开放沙市、重庆、苏州、杭州为商埠', '允许日本在通商口岸开设工厂'], a: 3, ex: '允许日本在华开设工厂，标志列强对华经济侵略由商品输出为主转变为资本输出为主。' },
+        { q: '甲午中日战争中北洋舰队全军覆没的战役是（ ）', o: ['黄海海战', '威海卫战役', '辽东战役', '丰岛海战'], a: 1, ex: '1895年日军进攻威海卫，北洋舰队全军覆没，洋务运动随之破产。' }
+      ]
+    },
+    {
+      id: 'biguo', t: '列强瓜分中国的狂潮', era: '1895年—1899年', star: 1,
+      sum: '甲午战后列强掀起瓜分中国的狂潮，中国民族危机空前严重。',
+      pts: ['强占租借地、划分“势力范围”', '美国提出“门户开放”政策，要求在各国势力范围内享有均等贸易机会', '列强对华资本输出：开设工厂、修筑铁路、开采矿山', '民族危机促使戊戌变法和义和团运动的兴起'],
+      rel: [['jiawu', '《马关条约》的后果'], ['yht', '义和团运动反抗侵略']],
+      qs: [
+        { q: '甲午中日战争后，提出“门户开放”政策的国家是（ ）', o: ['英国', '美国', '日本', '俄国'], a: 1, ex: '1899年美国提出“门户开放”政策，要求列强在中国“势力范围”内给予他国均等的贸易机会。' }
+      ]
+    },
+    {
+      id: 'wuxu', t: '戊戌变法（百日维新）', era: '1898年', star: 3,
+      sum: '康有为、梁启超领导的维新变法运动，起了思想启蒙的作用。',
+      pts: ['★序幕：1895年公车上书（康有为、梁启超）；组织强学会；创办《时务报》（梁启超）、《国闻报》（严复）', '★高潮：1898年6月11日光绪帝颁布“明定国是”诏书，开始变法；9月21日慈禧太后发动政变，变法历时103天失败', '★内容：裁撤冗官冗员，允许官民上书言事；鼓励私人兴办工矿企业；开办新式学堂（京师大学堂），废除八股；裁减绿营，训练新式军队', '★意义：在思想文化方面产生广泛而持久的影响，起了思想启蒙的作用，促进了民族觉醒', '失败原因：封建顽固势力强大，资产阶级维新派力量弱小、脱离群众'],
+      rel: [['yangwu', '学习西方从技术到制度'], ['xinwenhua', '思想解放的延续'], ['xinhai', '从改良到革命']],
+      tip: '易错：戊戌变法失败得出的结论是“资产阶级改良道路在中国行不通”。',
+      qs: [
+        { q: '戊戌变法的序幕是（ ）', o: ['强学会成立', '公车上书', '百日维新', '《时务报》创刊'], a: 1, ex: '1895年《马关条约》签订后，康有为、梁启超联合各省举人上书光绪帝，史称“公车上书”，揭开了维新变法的序幕。' },
+        { q: '戊戌变法最重要的历史作用是（ ）', o: ['推翻了清朝统治', '起了思想启蒙的作用', '建立了君主立宪制', '实现了国家的独立富强'], a: 1, ex: '变法虽然失败，但在思想文化方面产生了广泛而持久的影响，起了思想启蒙的作用。' }
+      ]
+    },
+    {
+      id: 'yht', t: '义和团运动与《辛丑条约》', era: '1900年—1901年', star: 3,
+      sum: '义和团抗击八国联军，清政府战败签订《辛丑条约》，中国完全陷入半殖民地半封建社会的深渊。',
+      pts: ['义和团：山东、直隶一带的民间组织，提出“扶清灭洋”口号，具有强烈的反帝爱国倾向，也存在盲目排外的落后性', '★1900年英、美、俄、日、法、德、意、奥八国联军侵华，义和团在廊坊、天津紫竹林等地奋起抵抗', '★《辛丑条约》（1901年）：赔款白银4.5亿两，分39年还清，本息共约9.8亿两；清政府保证严禁人民参加反帝活动；拆毁大沽炮台，允许列强驻兵北京到山海关沿线；划定北京东交民巷为使馆界；改总理衙门为外务部', '★影响：清政府沦为帝国主义统治中国的工具（“洋人的朝廷”），中国完全陷入半殖民地半封建社会的深渊', '最能说明清政府成为洋人朝廷的条款：严禁人民参加各种形式的反帝活动'],
+      rel: [['wuxu', '民族危机持续加深'], ['xinhai', '推翻清朝统治成为必然']],
+      qs: [
+        { q: '《辛丑条约》中最能说明清政府沦为帝国主义统治中国工具的条款是（ ）', o: ['赔款白银4.5亿两', '拆毁大沽炮台', '清政府保证严禁人民参加各种形式的反帝活动', '划定东交民巷为使馆界'], a: 2, ex: '清政府保证严禁人民反帝，说明它已完全成为列强统治中国的工具，即“洋人的朝廷”。' },
+        { q: '中国完全陷入半殖民地半封建社会深渊的标志是（ ）', o: ['《南京条约》', '《马关条约》', '《辛丑条约》', '《北京条约》'], a: 2, ex: '1901年《辛丑条约》签订，中国完全陷入半殖民地半封建社会的深渊。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g9', t: '近代化的探索与民主革命（1911—1927）', era: '1894年—1927年',
+  children: [
+    {
+      id: 'xinhai', t: '辛亥革命与中华民国的建立', era: '1894年—1912年', star: 3,
+      sum: '孙中山领导辛亥革命，推翻清朝统治，结束了两千多年的君主专制制度。',
+      pts: ['★组织准备：1894年孙中山在檀香山建立兴中会；1905年在日本东京成立中国同盟会，是第一个全国规模的资产阶级革命政党，机关报《民报》，提出“三民主义”（民族、民权、民生）', '★1911年10月10日武昌起义爆发（武昌新军），各省纷纷独立', '★1912年1月1日中华民国临时政府在南京成立，孙中山任临时大总统；2月12日宣统帝退位', '★1912年3月11日颁布《中华民国临时约法》，是中国历史上第一部具有资产阶级共和国宪法性质的文件；袁世凯窃取革命果实', '★意义：推翻了清朝统治，结束了两千多年的君主专制制度，开创了完全意义上的近代民族民主革命，使民主共和观念深入人心'],
+      rel: [['wuxu', '改良道路失败后转向革命'], ['xinwenhua', '辛亥革命后民主共和名存实亡'], ['wusi', '十月革命前对中国道路的探索']],
+      tip: '易错：辛亥革命推翻的是“君主专制制度”（封建帝制），不是封建制度；没有改变中国半殖民地半封建的社会性质。',
+      qs: [
+        { q: '中国同盟会成立的时间、地点是（ ）', o: ['1894年、檀香山', '1905年、日本东京', '1911年、武昌', '1912年、南京'], a: 1, ex: '1905年中国同盟会在日本东京成立，是第一个全国规模的资产阶级革命政党。' },
+        { q: '辛亥革命的历史功绩是（ ）', o: ['改变了中国半殖民地半封建的社会性质', '推翻了清朝统治，结束了两千多年的君主专制制度', '完成了反帝反封建的任务', '建立了社会主义制度'], a: 1, ex: '辛亥革命推翻清朝统治，结束君主专制制度，使民主共和观念深入人心，但未改变社会性质。' },
+        { q: '被誉为“中国历史上第一部具有资产阶级共和国宪法性质的文件”的是（ ）', o: ['《中华民国临时约法》', '《中华民国约法》', '《钦定宪法大纲》', '《共同纲领》'], a: 0, ex: '1912年孙中山颁布《中华民国临时约法》，肯定主权属于国民全体、实行三权分立，具有反封建专制制度的进步意义。' }
+      ]
+    },
+    {
+      id: 'xinwenhua', t: '新文化运动', era: '1915年—1919年', star: 3,
+      sum: '以《新青年》为主要阵地，高举民主与科学的大旗，是一次伟大的思想解放运动。',
+      pts: ['★兴起：1915年陈独秀在上海创办《青年杂志》（后改名《新青年》），标志新文化运动兴起', '★口号：民主与科学（“德先生”和“赛先生”）；代表人物：陈独秀、胡适、李大钊、鲁迅等', '★内容：提倡民主与科学，反对专制和愚昧迷信；提倡新道德，反对旧道德；提倡新文学，反对旧文学（胡适《文学改良刍议》，鲁迅《狂人日记》）', '★意义：动摇了封建道德礼教的统治地位，使中国人民接受了一次民主与科学的洗礼，为马克思主义在中国的传播创造了条件', '局限性：对于中国传统文化的看法带有一定的片面性'],
+      rel: [['wuxu', '维新思想启蒙的延续'], ['wusi', '新文化运动推动五四运动'], ['marx', '马克思主义的传播']],
+      qs: [
+        { q: '新文化运动开始的标志是（ ）', o: ['《新青年》改名', '陈独秀创办《青年杂志》', '鲁迅发表《狂人日记》', '五四运动爆发'], a: 1, ex: '1915年陈独秀创办《青年杂志》，标志新文化运动的兴起。' },
+        { q: '新文化运动高举的两面大旗是（ ）', o: ['自强与求富', '民主与科学', '救亡与图存', '维新与变法'], a: 1, ex: '新文化运动以民主与科学为口号，向封建道德礼教发起猛烈进攻。' }
+      ]
+    },
+    {
+      id: 'wusi', t: '五四运动', era: '1919年', star: 3,
+      sum: '五四运动是一场彻底反帝反封建的伟大爱国革命运动，是中国新民主主义革命的开端。',
+      pts: ['★导火索：1919年巴黎和会上中国外交失败（德国在山东的特权转给日本）', '★爆发：1919年5月4日北京学生示威游行，口号“外争主权，内除国贼”“誓死力争，还我青岛”“取消二十一条”', '★发展：6月起中心由北京转到上海，工人阶级登上政治舞台，成为运动主力', '★结果：北洋政府释放被捕学生，罢免曹汝霖、章宗祥、陆宗舆的职务，中国代表拒绝在对德和约上签字', '★意义：中国新民主主义革命的开端；五四精神的核心是爱国主义'],
+      rel: [['xinwenhua', '思想准备'], ['marx', '促进马克思主义传播'], ['gongchandang', '为中国共产党成立准备条件']],
+      qs: [
+        { q: '五四运动的导火索是（ ）', o: ['袁世凯复辟帝制', '巴黎和会上中国外交失败', '日本提出“二十一条”', '北洋军阀混战'], a: 1, ex: '1919年巴黎和会决定将德国在山东的特权转让给日本，中国外交失败，激起五四运动。' },
+        { q: '五四运动在中国近代史上的地位是（ ）', o: ['旧民主主义革命的开端', '新民主主义革命的开端', '近代化探索的开端', '思想解放运动的开端'], a: 1, ex: '五四运动中工人阶级登上政治舞台，促进了马克思主义的传播，是中国新民主主义革命的开端。' }
+      ]
+    },
+    {
+      id: 'gongchandang', t: '中国共产党的诞生', era: '1921年—1923年', star: 3,
+      sum: '1921年中共一大召开，中国共产党诞生，中国革命面貌焕然一新。',
+      pts: ['★思想基础：马克思主义在中国广泛传播（李大钊《我的马克思主义观》）；组织基础：各地共产党早期组织（陈独秀在上海、李大钊在北京）', '★1921年7月中共一大在上海召开（后转至浙江嘉兴南湖游船），确定党的名称为中国共产党，奋斗目标是推翻资产阶级统治、建立无产阶级专政、实现共产主义，中心工作是领导和组织工人运动', '★意义：中国共产党的诞生是中国历史上开天辟地的大事变，使中国革命面貌焕然一新', '1922年中共二大在上海召开，明确提出反帝反封建的民主革命纲领', '1923年京汉铁路大罢工（二七惨案），使党认识到必须建立革命统一战线'],
+      rel: [['wusi', '五四运动为建党准备条件'], ['marx', '马克思主义的传播'], ['guomin', '国共合作与国民革命']],
+      tip: '高频：中共一大“思想基础—阶级基础—组织基础—外部条件”要对应准确；一大在上海、嘉兴南湖。',
+      qs: [
+        { q: '中国共产党第一次全国代表大会召开的时间和地点是（ ）', o: ['1921年7月、上海', '1922年7月、上海', '1921年7月、北京', '1923年6月、广州'], a: 0, ex: '1921年7月中共一大在上海召开，后转移到浙江嘉兴南湖的游船上继续举行。' },
+        { q: '中国共产党诞生的历史意义是（ ）', o: ['实现了民族独立', '是中国历史上开天辟地的大事变，使中国革命面貌焕然一新', '结束了君主专制制度', '完成了反帝反封建的任务'], a: 1, ex: '中共一大召开、中国共产党成立，是中国历史上开天辟地的大事变，中国革命面貌从此焕然一新。' }
+      ]
+    },
+    {
+      id: 'marx', t: '马克思主义的传播与红船精神', era: '1918年—1921年', star: 2,
+      sum: '十月革命后马克思主义在中国广泛传播，为中国共产党的成立作了思想准备。',
+      pts: ['李大钊发表《庶民的胜利》《布尔什维主义的胜利》《我的马克思主义观》，是中国传播马克思主义的先驱', '马克思主义与工人运动相结合，各地成立共产党早期组织', '毛泽东在长沙组织新民学会，创办《湘江评论》', '五四精神与红船精神：爱国、进步、民主、科学；开天辟地、敢为人先'],
+      rel: [['wusi', '五四运动促进传播'], ['gongchandang', '建党思想基础'], ['october', '俄国十月革命的影响']],
+      qs: [
+        { q: '在中国最早宣传马克思主义的是（ ）', o: ['陈独秀', '李大钊', '胡适', '鲁迅'], a: 1, ex: '李大钊发表《庶民的胜利》《布尔什维主义的胜利》《我的马克思主义观》，是中国传播马克思主义的先驱。' }
+      ]
+    },
+    {
+      id: 'guomin', t: '第一次国共合作与北伐战争', era: '1924年—1927年', star: 2,
+      sum: '国共合作推动国民革命高涨，北伐战争基本推翻北洋军阀统治。',
+      pts: ['1924年国民党一大在广州召开，标志国共第一次合作正式建立，新三民主义是合作的政治基础', '黄埔军校：1924年创办于广州，蒋介石任校长，周恩来任政治部主任，为国民革命培养了大批军事政治人才', '1926年北伐开始，主要对象是吴佩孚、孙传芳、张作霖，湖南、湖北是主战场，叶挺独立团在汀泗桥、贺胜桥立下战功', '1927年4月12日蒋介石在上海发动反革命政变，7月15日汪精卫在武汉“分共”，国民革命失败', '1927年4月蒋介石在南京建立国民政府'],
+      rel: [['gongchandang', '中共推动国共合作'], ['jinggang', '国民革命失败后的武装反抗'], ['warlord', '北洋军阀的统治']],
+      qs: [
+        { q: '国共第一次合作正式建立的标志是（ ）', o: ['中共三大召开', '国民党一大召开', '黄埔军校创立', '北伐战争开始'], a: 1, ex: '1924年国民党一大在广州召开，通过的宣言接受了中共反帝反封建的主张，标志国共第一次合作正式建立。' },
+        { q: '北伐战争的主要对象是（ ）', o: ['袁世凯', '吴佩孚、孙传芳、张作霖', '日本侵略者', '国民党右派'], a: 1, ex: '1926年北伐的目标是推翻吴佩孚、孙传芳、张作霖三个北洋军阀，统一全国。' }
+      ]
+    },
+    {
+      id: 'warlord', t: '北洋军阀统治与袁世凯复辟', era: '1912年—1928年', star: 1,
+      sum: '袁世凯窃取革命果实后复辟帝制，北洋军阀割据混战，社会动荡。',
+      pts: ['1913年袁世凯刺杀宋教仁，孙中山发动“二次革命”失败', '1915年袁世凯复辟帝制，蔡锷等发动护国战争，袁世凯被迫取消帝制', '袁世凯死后，北洋军阀分裂为直系、皖系、奉系等，割据混战', '1917年护法运动；军阀混战给人民带来深重灾难'],
+      rel: [['xinhai', '革命果实的丧失'], ['guomin', '北伐推翻北洋军阀']],
+      qs: [
+        { q: '孙中山领导的护国战争爆发的原因是（ ）', o: ['袁世凯刺杀宋教仁', '袁世凯复辟帝制', '张勋复辟', '段祺瑞拒绝恢复《临时约法》'], a: 1, ex: '1915年袁世凯复辟帝制，蔡锷、李烈钧等发动护国战争，袁世凯被迫取消帝制。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g10', t: '新民主主义革命的探索与胜利（1927—1949）', era: '1927年—1949年',
+  children: [
+    {
+      id: 'jinggang', t: '武装反抗与井冈山道路', era: '1927年—1930年', star: 3,
+      sum: '中共独立领导武装斗争，开创“农村包围城市、武装夺取政权”的革命道路。',
+      pts: ['★1927年8月1日南昌起义（周恩来、贺龙、叶挺、朱德、刘伯承），打响武装反抗国民党反动统治的第一枪，是建军节的由来', '★1927年8月7日八七会议在汉口召开，确定土地革命和武装反抗国民党反动统治的总方针', '★1927年9月毛泽东领导秋收起义，文家市决策转向农村，三湾改编确立党对军队的绝对领导', '★1927年10月创建井冈山革命根据地，是第一个农村革命根据地；1928年4月井冈山会师，成立中国工农红军第四军', '井冈山道路：农村包围城市、武装夺取政权，是马克思主义与中国革命实际相结合的产物'],
+      rel: [['guomin', '国民革命失败的教训'], ['changzheng', '农村包围城市道路的发展'], ['gongchandang', '中共独立领导革命']],
+      tip: '高频：南昌起义“打响第一枪”，井冈山革命根据地“第一个农村革命根据地”，注意区分。',
+      qs: [
+        { q: '打响武装反抗国民党反动统治第一枪的事件是（ ）', o: ['秋收起义', '南昌起义', '广州起义', '井冈山会师'], a: 1, ex: '1927年8月1日南昌起义打响了武装反抗国民党反动统治的第一枪，是中国共产党独立领导武装斗争的开始。' },
+        { q: '中国第一个农村革命根据地是（ ）', o: ['井冈山革命根据地', '中央革命根据地', '陕甘宁根据地', '晋察冀根据地'], a: 0, ex: '1927年10月毛泽东率部到达井冈山，创建了第一个农村革命根据地。' }
+      ]
+    },
+    {
+      id: 'changzheng', t: '红军长征与遵义会议', era: '1934年—1936年', star: 3,
+      sum: '红军长征保存了革命力量，遵义会议是党的历史上生死攸关的转折点。',
+      pts: ['★原因：博古、李德等“左”倾错误导致第五次反“围剿”失利；1934年10月中央红军从瑞金出发开始长征', '★遵义会议（1935年1月）：纠正“左”倾错误，肯定毛泽东的正确军事主张，确立以毛泽东为核心的党中央的正确领导，是党的历史上生死攸关的转折点，标志中国共产党从幼年走向成熟', '★主要历程：四渡赤水、巧渡金沙江、强渡大渡河、飞夺泸定桥、爬雪山、过草地；1935年10月中央红军到达陕北吴起镇；1936年10月三大主力在甘肃会宁会师，长征胜利结束', '★长征精神：不怕牺牲、艰苦奋斗、革命乐观主义、团结协作', '长征意义：粉碎了国民党的围剿，保存了党和红军的基干力量，使中国革命转危为安'],
+      rel: [['jinggang', '农村革命根据地的发展'], ['kangri', '长征后北上抗日'], ['sanda', '革命力量在长征中得以保存，为解放战争奠基']],
+      qs: [
+        { q: '中国共产党历史上生死攸关的转折点是（ ）', o: ['八七会议', '遵义会议', '中共七大', '十一届三中全会'], a: 1, ex: '1935年1月遵义会议纠正了“左”倾错误，确立了毛泽东在党和红军中的领导地位，是党的历史上生死攸关的转折点。' },
+        { q: '红军长征胜利结束的标志是（ ）', o: ['中央红军到达吴起镇', '三大主力在甘肃会宁会师', '强渡大渡河', '遵义会议召开'], a: 1, ex: '1936年10月红一、红二、红四方面军在甘肃会宁地区会师，宣告长征胜利结束。' }
+      ]
+    },
+    {
+      id: 'kangri', t: '九一八事变与局部抗战', era: '1931年—1937年', star: 3,
+      sum: '日本发动九一八事变，中国局部抗战开始，抗日民族统一战线初步形成。',
+      pts: ['★1931年9月18日日本关东军制造九一八事变，中国局部抗战开始；蒋介石不抵抗政策使东北迅速沦陷', '1932年日本扶植溥仪建立伪满洲国', '1935年华北事变，中华民族危机空前严重；一二·九运动（北平学生）掀起抗日救亡运动新高潮', '★西安事变：1936年12月12日张学良、杨虎城扣押蒋介石，逼蒋抗日；和平解决标志十年内战基本结束，抗日民族统一战线初步形成', '东北抗日联军（杨靖宇等）坚持斗争'],
+      rel: [['changzheng', '中共北上抗日'], ['qisi', '全民族抗战的开始'], ['guomin', '国共由内战走向合作']],
+      tip: '高频：九一八事变→局部抗战开始；七七事变→全民族抗战开始；抗日民族统一战线初步形成于西安事变和平解决。',
+      qs: [
+        { q: '中国人民局部抗战开始的标志是（ ）', o: ['九一八事变', '华北事变', '七七事变', '西安事变'], a: 0, ex: '1931年九一八事变后，中国人民开始奋起抵抗日本的侵略，局部抗战开始。' },
+        { q: '抗日民族统一战线初步形成的标志是（ ）', o: ['中共发表八一宣言', '一二·九运动', '西安事变的和平解决', '国民党公布国共合作宣言'], a: 2, ex: '西安事变和平解决，十年内战基本结束，抗日民族统一战线初步形成。' }
+      ]
+    },
+    {
+      id: 'qisi', t: '七七事变与全民族抗战', era: '1937年—1938年', star: 3,
+      sum: '七七事变标志全民族抗战开始，国共第二次合作，正面战场与敌后战场相互配合。',
+      pts: ['★1937年7月7日卢沟桥事变（七七事变），日本全面侵华，中国全民族抗战开始', '★1937年9月国民党公布中共中央提交的国共合作宣言，第二次国共合作正式实现，工农红军改编为八路军、新四军', '★正面战场：淞沪会战（1937年，姚子青、谢晋元，粉碎日本3个月灭亡中国的迷梦）；太原会战（平型关大捷，全国抗战以来第一个大胜利）；徐州会战（台儿庄战役，李宗仁指挥，抗战以来中国正面战场取得的最大一场胜仗）；武汉会战（1938年，抗战进入相持阶段）', '★南京大屠杀：1937年12月13日日军占领南京，屠杀中国军民30万人以上', '敌后战场：八路军、新四军建立抗日根据地，开展游击战争'],
+      rel: [['kangri', '抗日民族统一战线初步形成'], ['shengli', '抗战胜利'], ['weizhan', '正面战场与敌后战场的配合']],
+      qs: [
+        { q: '中国全民族抗战开始的标志是（ ）', o: ['九一八事变', '西安事变', '七七事变', '八一三事变'], a: 2, ex: '1937年7月7日卢沟桥事变，日本全面侵华，中国人民全民族抗战开始。' },
+        { q: '抗战以来中国军队在正面战场取得的最大一场胜仗是（ ）', o: ['平型关大捷', '台儿庄战役', '百团大战', '武汉会战'], a: 1, ex: '1938年春李宗仁指挥的台儿庄战役，歼敌一万余人，是抗战以来中国正面战场取得的最大一场胜仗。' }
+      ]
+    },
+    {
+      id: 'weizhan', t: '敌后战场与百团大战', era: '1940年', star: 2,
+      sum: '中共领导敌后战场，百团大战振奋了全国军民的抗战信心。',
+      pts: ['八路军、新四军开辟敌后抗日根据地，陕甘宁边区是总后方，延安是中共中央所在地', '★百团大战（1940年，彭德怀指挥）：以破袭日军交通线为主要目标，是全民族抗战以来中国军队主动出击日军的最大规模战役', '左权等抗日将领为国捐躯，淞沪会战中姚子青、谢晋元英勇抗敌', '正面战场与敌后战场相互配合，构成中国抗日战争的整体'],
+      rel: [['qisi', '全民族抗战'], ['shengli', '抗战胜利的原因']],
+      qs: [
+        { q: '抗战期间中国军队主动出击日军的最大规模战役是（ ）', o: ['台儿庄战役', '平型关大捷', '百团大战', '淞沪会战'], a: 2, ex: '1940年彭德怀指挥的百团大战，是抗战期间中国军队主动出击日军的最大规模战役。' }
+      ]
+    },
+    {
+      id: 'shengli', t: '抗日战争的胜利', era: '1945年', star: 3,
+      sum: '中共七大确立毛泽东思想为党的指导思想，1945年抗日战争取得伟大胜利。',
+      pts: ['★中共七大（1945年4—6月，延安）：确立毛泽东思想为中国共产党的指导思想，为夺取抗日战争的胜利和新民主主义革命在全国的胜利准备了条件', '★抗战胜利：1945年8月15日日本宣布无条件投降；9月2日日本签署投降书，二战结束；10月25日台湾光复', '★意义：中国近代以来第一次取得反抗外敌入侵的完全胜利，洗刷了民族耻辱，是中华民族由衰败到振兴的转折点；是世界反法西斯战争的重要组成部分', '★胜利原因：抗日民族统一战线的建立、中国共产党的中流砥柱作用、全民族抗战、世界反法西斯力量的支持', '抗战精神：天下兴亡、匹夫有责的爱国情怀，百折不挠、坚忍不拔的必胜信念'],
+      rel: [['qisi', '全民族抗战'], ['worldwar2', '世界反法西斯战争'], ['jiefang', '抗战胜利后的国内形势']],
+      tip: '高频：抗战胜利是“近代以来第一次取得反抗外敌入侵的完全胜利”；台湾光复是抗战胜利的重要成果。',
+      qs: [
+        { q: '确立毛泽东思想为党的指导思想的会议是（ ）', o: ['遵义会议', '中共七大', '中共八大', '十一届三中全会'], a: 1, ex: '1945年在延安召开的中共七大确立了毛泽东思想为党的指导思想。' },
+        { q: '抗日战争胜利的历史意义是（ ）', o: ['是中国近代以来第一次取得反抗外敌入侵的完全胜利', '结束了半殖民地半封建社会', '标志着新民主主义革命的胜利', '完成了反帝反封建的任务'], a: 0, ex: '抗日战争的胜利是中国近代以来第一次取得反抗外敌入侵的完全胜利，是中华民族由衰败到振兴的转折点。' }
+      ]
+    },
+    {
+      id: 'jiefang', t: '重庆谈判与全面内战爆发', era: '1945年—1947年', star: 2,
+      sum: '重庆谈判签订《双十协定》，1946年6月全面内战爆发，人民解放军转入战略反攻。',
+      pts: ['1945年8—10月重庆谈判，签订《双十协定》，蒋介石被迫承认和平建国基本方针', '1946年1月政治协商会议在重庆召开', '★1946年6月国民党军队大举进攻中原解放区，全面内战爆发', '中共中央转战陕北，采取运动战；孟良崮战役（陈毅、粟裕）全歼国民党整编第七十四师', '★1947年夏，刘邓大军挺进大别山，揭开人民解放军战略进攻的序幕；1947年《中国土地法大纲》颁布，解放区进行土地改革'],
+      rel: [['shengli', '抗战胜利后的时局'], ['sanda', '战略决战']],
+      qs: [
+        { q: '全面内战爆发的标志是（ ）', o: ['国民党进攻中原解放区', '重庆谈判破裂', '政治协商会议闭幕', '刘邓大军挺进大别山'], a: 0, ex: '1946年6月，国民党军队20多万人向中原解放区发起大规模进攻，全面内战爆发。' }
+      ]
+    },
+    {
+      id: 'sanda', t: '三大战役与渡江战役', era: '1948年—1949年', star: 3,
+      sum: '三大战役基本消灭国民党主力，渡江战役解放南京，国民党统治覆灭。',
+      pts: ['★三大战役：辽沈战役（林彪、罗荣桓，锦州—长春—沈阳，解放东北全境）、淮海战役（刘伯承、陈毅、粟裕，徐州，奠定长江以北解放基础）、平津战役（北平和平改编，傅作义接受改编）', '★作用：三大战役共歼灭和改编国民党军队150多万人，国民党军队主力基本被消灭', '1949年3月七届二中全会（西柏坡）：工作重心由乡村转移到城市，提出“两个务必”', '★1949年4月渡江战役，4月23日南京解放，标志国民党统治覆灭', '国民党败因：独裁内战、失去民心；中共胜利原因：得民心、正确的战略战术、土地改革'],
+      rel: [['jiefang', '战略反攻'], ['jianguo', '新中国的成立']],
+      qs: [
+        { q: '基本消灭国民党军队主力的战役是（ ）', o: ['渡江战役', '三大战役', '孟良崮战役', '挺进大别山'], a: 1, ex: '辽沈、淮海、平津三大战役共歼灭和改编国民党军队150多万人，国民党军队主力基本被消灭。' },
+        { q: '标志国民党反动统治覆灭的事件是（ ）', o: ['三大战役的胜利', '南京解放', '中华人民共和国成立', '北平和平解放'], a: 1, ex: '1949年4月23日人民解放军占领南京，统治中国22年的国民党政权覆灭。' }
+      ]
+    },
+    {
+      id: 'jindaiwen', t: '近代经济、社会生活与思想文化', era: '19世纪—20世纪', star: 2,
+      sum: '近代中国民族工业曲折发展，社会生活变化，教育与思想文化走向近代化。',
+      pts: ['民族资本主义：张謇创办大生纱厂，倡导“实业救国”；民族工业在夹缝中生存，发展艰难、畸形', '近代交通与通讯：火车、轮船、电报、照相、电影传入中国', '社会生活变化：剪辫易服、废止缠足、改称“先生”“君”等，体现平等自由的新风尚', '教育与报刊：京师大学堂（1898年）、废除科举制（1905年）；《申报》是中国近代存在时间最长的中文报纸；商务印书馆', '文学艺术：鲁迅《阿Q正传》；聂耳《义勇军进行曲》、冼星海《黄河大合唱》；徐悲鸿、齐白石；詹天佑主持修建京张铁路、侯德榜钻研制碱技术'],
+      rel: [['yangwu', '近代工业的起点'], ['xinwenhua', '思想文化近代化']],
+      qs: [
+        { q: '主持修建京张铁路的近代工程师是（ ）', o: ['詹天佑', '侯德榜', '严复', '张謇'], a: 0, ex: '詹天佑主持修建京张铁路，设计“人”字形线路，是中国近代著名的铁路工程师。' },
+        { q: '清朝废除科举制的时间是（ ）', o: ['1898年', '1901年', '1905年', '1912年'], a: 2, ex: '1905年清政府废除科举制，加快了近代新式教育的发展。' }
+      ]
+    }
+  ]
+}
+];
+
+;
+/* 中国现代史：1949年至今 */
+window.__D4 = [
+{
+  id: '__g11', t: '中华人民共和国的成立和巩固（1949—1953）', era: '1949年—1953年',
+  children: [
+    {
+      id: 'jianguo', t: '中华人民共和国的成立', era: '1949年', star: 3,
+      sum: '中华人民共和国成立，中国人民从此站起来了，实现了民族独立和人民解放。',
+      pts: ['★1949年9月第一届中国人民政治协商会议在北平召开，通过《共同纲领》（起临时宪法作用），选举中央人民政府委员会，决定国都、国旗、代国歌、纪年', '★1949年10月1日开国大典，中华人民共和国成立', '★意义：开辟了中国历史的新纪元，中国真正成为独立自主的国家，中国人民从此站起来了；壮大了世界和平民主和社会主义的力量', '1951年西藏和平解放，祖国大陆获得统一，各族人民实现大团结', '新中国成立标志着新民主主义革命的基本胜利'],
+      rel: [['sanda', '解放战争的胜利'], ['zhengzhi', '1954年宪法与政治制度'], ['tudi', '巩固新生政权']],
+      tip: '高频：新中国成立标志“新民主主义革命基本胜利”，不是社会主义制度建立（1956年三大改造完成）。',
+      qs: [
+        { q: '中华人民共和国成立的历史意义是（ ）', o: ['标志社会主义制度确立', '开辟了中国历史新纪元，中国人民从此站起来了', '完成了反帝反封建的任务，进入社会主义初级阶段', '标志新民主主义革命的开端'], a: 1, ex: '新中国成立开辟中国历史新纪元，中国人民成为国家的主人，中国真正成为独立自主的国家。' },
+        { q: '西藏和平解放的时间和意义是（ ）', o: ['1949年，西藏成为自治区', '1951年，祖国大陆获得统一', '1959年，完成民主改革', '1954年，确立民族区域自治'], a: 1, ex: '1951年西藏和平解放，标志祖国大陆获得统一，各族人民实现了大团结。' }
+      ]
+    },
+    {
+      id: 'tudi', t: '土地改革', era: '1950年—1952年', star: 3,
+      sum: '废除封建剥削的土地所有制，实行农民的土地所有制，为国家工业化准备了条件。',
+      pts: ['★原因：封建土地制度严重阻碍农村经济和中国社会的发展（地主占有大部分土地，农民受剥削）', '★1950年颁布《中华人民共和国土地改革法》，规定废除地主阶级封建剥削的土地所有制，实行农民的土地所有制', '★结果：1952年底，除部分少数民族地区外，全国大陆基本上完成了土地改革', '★意义：彻底摧毁了我国存在两千多年的封建土地制度，农民翻身成为土地的主人，巩固了人民政权，为国家工业化建设准备了条件', '注意：土地改革后土地仍为私有，实行农民土地私有制'],
+      rel: [['jianguo', '巩固新生政权'], ['yiwu', '为工业化准备条件'], ['sangaizao', '从农民私有到集体公有']],
+      tip: '易错：土地改革确立了农民土地私有制，土地仍归农民私有；三大改造后变为集体所有。',
+      qs: [
+        { q: '我国土地改革完成的时间是（ ）', o: ['1950年底', '1952年底', '1953年底', '1956年底'], a: 1, ex: '到1952年底，除部分少数民族地区外，全国大陆基本完成土地改革。' },
+        { q: '土地改革完成后，我国农村的土地所有制形式是（ ）', o: ['地主土地所有制', '农民土地所有制', '社会主义集体所有制', '国家所有制'], a: 1, ex: '土地改革废除封建地主土地所有制，实行农民的土地所有制，土地归农民私有。' }
+      ]
+    },
+    {
+      id: 'chaoxian', t: '抗美援朝', era: '1950年—1953年', star: 3,
+      sum: '中国人民志愿军抗美援朝、保家卫国，提高了中国的国际地位。',
+      pts: ['★背景：1950年朝鲜内战爆发，美国出兵朝鲜并派第七舰队入侵台湾海峡，严重威胁中国安全', '★1950年10月中国人民志愿军在彭德怀率领下开赴朝鲜，1953年7月美国被迫签订《朝鲜停战协定》', '★英雄人物：黄继光（用胸膛堵枪口）、邱少云（严守纪律烈火焚身）、杨根思；上甘岭战役', '★意义：保卫了新中国安全，提高了中国的国际地位，为国内经济建设赢得相对稳定的和平环境', '抗美援朝精神：爱国主义、革命英雄主义、革命乐观主义、国际主义'],
+      rel: [['jianguo', '保家卫国、巩固政权'], ['waijiao', '新中国国际地位的提升']],
+      qs: [
+        { q: '抗美援朝战争中，中国人民志愿军的司令员是（ ）', o: ['林彪', '彭德怀', '刘伯承', '陈毅'], a: 1, ex: '1950年10月，中国人民志愿军在彭德怀率领下开赴朝鲜作战。' },
+        { q: '抗美援朝战争胜利的标志是（ ）', o: ['上甘岭战役胜利', '美国被迫签订《朝鲜停战协定》', '收复平壤', '志愿军全部回国'], a: 1, ex: '1953年7月，美国被迫在《朝鲜停战协定》上签字，抗美援朝战争取得胜利。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g12', t: '社会主义制度的建立与探索（1953—1976）', era: '1953年—1976年',
+  children: [
+    {
+      id: 'yiwu', t: '第一个五年计划', era: '1953年—1957年', star: 3,
+      sum: '“一五”计划集中力量发展重工业，我国开始改变工业落后的面貌。',
+      pts: ['★基本任务：集中主要力量发展重工业，建立国家工业化和国防现代化的初步基础；相应发展交通运输业、轻工业、农业和商业', '★主要成就：鞍山钢铁公司、长春第一汽车制造厂、沈阳第一机床厂、飞机制造厂；武汉长江大桥（1957年）；川藏、青藏、新藏公路；鹰厦铁路', '★意义：我国开始改变工业落后的面貌，向社会主义工业化迈进', '背景：工业水平低、基础薄弱，门类不全', '“一五”计划期间苏联援助156项重点工程'],
+      rel: [['tudi', '土地改革为工业化准备条件'], ['sangaizao', '三大改造与工业化并举'], ['kaifang', '改革开放后的工业化腾飞']],
+      qs: [
+        { q: '“一五”计划的基本任务是（ ）', o: ['优先发展农业', '集中主要力量发展重工业', '大力发展轻工业', '优先发展商业'], a: 1, ex: '“一五”计划集中主要力量发展重工业，建立国家工业化和国防现代化的初步基础。' },
+        { q: '下列成就属于“一五”计划时期的是（ ）', o: ['武汉长江大桥', '大庆油田', '南京长江大桥', '三峡水利枢纽'], a: 0, ex: '“一五”计划期间建成武汉长江大桥，被称为“万里长江第一桥”。' }
+      ]
+    },
+    {
+      id: 'sangaizao', t: '三大改造', era: '1953年—1956年', star: 3,
+      sum: '对农业、手工业和资本主义工商业的社会主义改造，标志社会主义制度基本建立。',
+      pts: ['★内容：农业（建立农业生产合作社）、手工业（手工业生产合作社）、资本主义工商业（公私合营，实行赎买政策）', '★实质：把生产资料私有制转变为社会主义公有制', '★完成：1956年底基本完成，标志社会主义基本制度在我国建立起来，我国进入社会主义初级阶段', '评价：是中国历史上最深刻的社会变革，实现了生产资料私有制向社会主义公有制的转变', '缺点：后期存在要求过急、工作过粗、改变过快等问题'],
+      rel: [['tudi', '从农民私有到集体所有'], ['yiwu', '工业化与改造同时进行'], ['shiyijie', '社会主义初级阶段的探索']],
+      tip: '高频：1956年三大改造完成是“社会主义制度建立”的标志；1949年新中国成立是“新民主主义革命胜利”的标志，两者不要混。',
+      qs: [
+        { q: '我国社会主义基本制度建立的标志是（ ）', o: ['新中国成立', '土地改革完成', '三大改造完成', '一五计划完成'], a: 2, ex: '1956年底三大改造基本完成，生产资料私有制转变为社会主义公有制，社会主义基本制度建立。' },
+        { q: '对资本主义工商业进行社会主义改造的主要方式是（ ）', o: ['没收', '公私合营，实行赎买政策', '建立合作社', '承包经营'], a: 1, ex: '对资本主义工商业采取公私合营的方式，实行赎买政策，实现了和平过渡。' }
+      ]
+    },
+    {
+      id: 'zhengzhi', t: '民主政治建设与1954年宪法', era: '1954年', star: 3,
+      sum: '第一届全国人大召开，制定颁布《中华人民共和国宪法》，确立人民代表大会制度。',
+      pts: ['★1954年9月第一届全国人民代表大会在北京召开，制定《中华人民共和国宪法》', '★宪法性质：是我国第一部社会主义类型的宪法，也是我国有史以来真正反映人民利益的宪法', '★宪法规定：中华人民共和国是全国各族人民共同缔造的统一的多民族国家，中华人民共和国的一切权力属于人民，人民代表大会制度是我国的根本政治制度', '政治制度体系：人民代表大会制度（根本政治制度）；中国共产党领导的多党合作和政治协商制度；民族区域自治制度；基层群众自治制度', '1949年《共同纲领》起临时宪法作用；1954年宪法取代它'],
+      rel: [['jianguo', '《共同纲领》到1954年宪法'], ['tongyi', '民族区域自治制度'], ['shiyijie', '社会主义民主法制建设']],
+      qs: [
+        { q: '我国第一部社会主义类型的宪法制定于（ ）', o: ['1949年', '1954年', '1956年', '1978年'], a: 1, ex: '1954年第一届全国人民代表大会制定《中华人民共和国宪法》，是我国第一部社会主义类型的宪法。' },
+        { q: '我国的根本政治制度是（ ）', o: ['中国共产党领导的多党合作和政治协商制度', '人民代表大会制度', '民族区域自治制度', '基层群众自治制度'], a: 1, ex: '人民代表大会制度是我国根本政治制度，保证人民当家作主。' }
+      ]
+    },
+    {
+      id: 'tansuo', t: '艰辛探索与建设成就', era: '1956年—1976年', star: 2,
+      sum: '社会主义建设的探索中既有重大成就，也经历了严重曲折。',
+      pts: ['★中共八大（1956年）：正确分析国内主要矛盾，指出党和人民的主要任务是集中力量发展社会生产力，是探索社会主义道路的良好开端', '★严重失误：1958年“大跃进”和人民公社化运动（急于求成、忽视客观经济规律）；1966—1976年“文化大革命”（给党、国家和各族人民带来新中国成立后最严重的挫折）', '国民经济调整：1961年“调整、巩固、充实、提高”的八字方针', '★模范人物：邓稼先（“两弹元勋”）、王进喜（“铁人”）、焦裕禄（“党的好干部”）、雷锋（“解放军好战士”）', '成就：大庆油田、胜利油田；第一颗原子弹、氢弹爆炸成功；人工合成结晶牛胰岛素；籼型杂交水稻'],
+      rel: [['sangaizao', '进入社会主义初级阶段'], ['shiyijie', '吸取教训、伟大转折'], ['keji', '科技成就的延续']],
+      qs: [
+        { q: '我国社会主义道路探索的良好开端是（ ）', o: ['中共八大', '十一届三中全会', '中共十四大', '中共十九大'], a: 0, ex: '1956年中共八大正确分析国内主要矛盾，是探索社会主义道路的良好开端。' },
+        { q: '“文化大革命”结束的标志是（ ）', o: ['林彪反革命集团被粉碎', '1976年10月粉碎江青反革命集团', '周恩来逝世', '十一届三中全会召开'], a: 1, ex: '1976年10月，中共中央粉碎江青反革命集团，宣告“文化大革命”结束。' }
+      ]
+    },
+    {
+      id: 'wenhua', t: '“双百”方针与社会主义文化', era: '1956年', star: 1,
+      sum: '“百花齐放、百家争鸣”方针促进了社会主义文化事业的发展。',
+      pts: ['1956年毛泽东提出“百花齐放、百家争鸣”的“双百”方针', '文学艺术创作出现繁荣，《青春之歌》《红岩》等作品影响深远', '文化事业发展与政治环境密切相关，文化大革命期间文化事业遭到严重破坏', '新时代文化自信：传承中华优秀传统文化，发展社会主义先进文化'],
+      rel: [['tansuo', '探索时期的文教事业'], ['keji', '科教兴国']],
+      qs: [
+        { q: '“双百”方针的具体内容是（ ）', o: ['百花齐放、百家争鸣', '又红又专', '科教兴国', '推陈出新'], a: 0, ex: '1956年毛泽东提出“百花齐放、百家争鸣”的方针，促进了文化艺术和科学的发展。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g13', t: '改革开放与中国特色社会主义（1978年至今）', era: '1978年—至今',
+  children: [
+    {
+      id: 'shiyijie', t: '伟大的历史转折——十一届三中全会', era: '1978年12月', star: 3,
+      sum: '十一届三中全会是新中国成立以来党的历史上具有深远意义的伟大转折。',
+      pts: ['★背景：粉碎“四人帮”后，“两个凡是”方针引起不满；1978年真理标准问题的大讨论为会议奠定思想基础', '★内容：思想上确立解放思想、实事求是的思想路线；政治上把党的工作中心转移到经济建设上来，实行改革开放；组织上形成以邓小平为核心的党中央领导集体', '★意义：是新中国成立以来党的历史上具有深远意义的伟大转折，开启了改革开放和社会主义现代化建设新时期', '平反冤假错案（为刘少奇等平反），恢复高考（1977年）', '会议完成了党的思想路线、政治路线和组织路线的拨乱反正'],
+      rel: [['tansuo', '吸取建设探索的教训'], ['gaige', '经济体制改革'], ['kaifang', '对外开放格局']],
+      tip: '高频：十一届三中全会“伟大转折”体现在三个路线的转变：思想路线、政治路线（工作中心转移）、组织路线。',
+      qs: [
+        { q: '新中国成立以来党的历史上具有深远意义的伟大转折是（ ）', o: ['中共八大', '十一届三中全会', '中共十四大', '中共十九大'], a: 1, ex: '1978年12月十一届三中全会作出把党的工作中心转移到经济建设上来的决策，是新中国成立以来党的历史上具有深远意义的伟大转折。' },
+        { q: '十一届三中全会作出的决策不包括（ ）', o: ['解放思想、实事求是', '把工作中心转移到经济建设上来', '实行改革开放', '建立社会主义市场经济体制'], a: 3, ex: '建立社会主义市场经济体制是1992年中共十四大提出的目标。' }
+      ]
+    },
+    {
+      id: 'gaige', t: '经济体制改革', era: '1978年—1993年', star: 3,
+      sum: '从农村家庭联产承包责任制到城市经济体制改革，最终确立社会主义市场经济体制。',
+      pts: ['★农村改革：1978年安徽凤阳小岗村率先实行家庭联产承包责任制，调动了农民生产积极性，解放了农村生产力', '★城市改革：1984年中共十二届三中全会后全面展开，中心环节是增强企业活力；改革所有制结构（公有制为主体、多种所有制经济共同发展）、扩大企业经营自主权、实行按劳分配为主', '★1992年邓小平南方谈话，进一步解放思想；中共十四大明确提出建立社会主义市场经济体制的目标', '1993年中共十四届三中全会通过《关于建立社会主义市场经济体制若干问题的决定》', '改革特点：从农村到城市，从沿海到内地，循序渐进'],
+      rel: [['shiyijie', '改革开放的决策'], ['kaifang', '对外开放相互促进'], ['lilun', '邓小平理论的形成']],
+      qs: [
+        { q: '我国农村经济体制改革的主要形式是（ ）', o: ['人民公社', '家庭联产承包责任制', '农业生产合作社', '土地私有化'], a: 1, ex: '1978年安徽凤阳小岗村率先实行家庭联产承包责任制，随后在全国推广。' },
+        { q: '城市经济体制改革的中心环节是（ ）', o: ['增强企业活力', '发展乡镇企业', '建立经济特区', '改革税收制度'], a: 0, ex: '1984年城市经济体制改革全面展开，中心环节是增强企业活力。' },
+        { q: '明确提出建立社会主义市场经济体制目标的会议是（ ）', o: ['中共十二大', '中共十三大', '中共十四大', '中共十五大'], a: 2, ex: '1992年中共十四大明确提出我国经济体制改革的目标是建立社会主义市场经济体制。' }
+      ]
+    },
+    {
+      id: 'kaifang', t: '对外开放格局的形成', era: '1980年至今', star: 3,
+      sum: '我国逐步形成全方位、多层次、宽领域的对外开放格局，加入世界贸易组织融入世界经济。',
+      pts: ['★1980年建立深圳、珠海、汕头、厦门四个经济特区（深圳成为对外开放的“窗口”）', '★1984年开放广州、上海等14个沿海城市；1985年开辟沿海经济开放区；1988年设立海南经济特区；1990年开发开放上海浦东', '★格局：经济特区—沿海开放城市—沿海经济开放区—内地，全方位、多层次、宽领域', '★2001年12月中国正式加入世界贸易组织（WTO），为国民经济和社会发展开拓新空间', '对外开放的作用：引进资金、技术和管理经验，促进经济发展和体制改革'],
+      rel: [['gaige', '改革与开放相辅相成'], ['shiyijie', '改革开放决策'], ['global', '经济全球化']],
+      tip: '高频：经济特区“深珠汕厦”，海南是最大的经济特区；浦东开发是90年代对外开放的龙头。',
+      qs: [
+        { q: '我国最早设立的经济特区不包括（ ）', o: ['深圳', '珠海', '上海', '厦门'], a: 2, ex: '1980年设立深圳、珠海、汕头、厦门四个经济特区；上海浦东是1990年开发开放的。' },
+        { q: '我国对外开放格局的特点是（ ）', o: ['全方位、多层次、宽领域', '沿海优先、封闭内地', '单一方面、严格限制', '全面放开、无序发展'], a: 0, ex: '我国形成了经济特区—沿海开放城市—沿海经济开放区—内地的全方位、多层次、宽领域对外开放格局。' }
+      ]
+    },
+    {
+      id: 'lilun', t: '中国特色社会主义理论体系', era: '1978年至今', star: 2,
+      sum: '中国特色社会主义理论体系不断丰富发展，指引中国现代化建设的伟大实践。',
+      pts: ['★中共十二大（1982年）：邓小平提出走自己的路，建设有中国特色的社会主义', '★中共十三大（1987年）：系统阐述社会主义初级阶段理论，提出“一个中心、两个基本点”的基本路线', '★中共十五大（1997年）：把邓小平理论确立为党的指导思想；中共十六大把“三个代表”重要思想确立为指导思想；中共十八大把科学发展观确立为指导思想', '★中共十九大（2017年）：习近平新时代中国特色社会主义思想确立为党的指导思想，社会主要矛盾已转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾', '中共二十大（2022年）：提出以中国式现代化全面推进中华民族伟大复兴'],
+      rel: [['gaige', '改革实践的理论总结'], ['shiyijie', '思想解放']],
+      qs: [
+        { q: '把邓小平理论确立为党的指导思想的会议是（ ）', o: ['中共十三大', '中共十四大', '中共十五大', '中共十六大'], a: 2, ex: '1997年中共十五大把邓小平理论确立为党的指导思想，写入党章。' },
+        { q: '系统阐述社会主义初级阶段理论的是（ ）', o: ['中共十二大', '中共十三大', '中共十四大', '中共十五大'], a: 1, ex: '1987年中共十三大系统阐述社会主义初级阶段理论，提出“一个中心、两个基本点”的基本路线。' }
+      ]
+    },
+    {
+      id: 'tongyi', t: '民族团结与祖国统一', era: '1984年至今', star: 3,
+      sum: '实行民族区域自治和“一国两制”，香港、澳门回归祖国，推进祖国统一大业。',
+      pts: ['★民族区域自治制度：我国的一项基本政治制度；1984年颁布《中华人民共和国民族区域自治法》；实行西部大开发，兴建青藏铁路', '★“一国两制”：邓小平提出的伟大构想，在中华人民共和国内，大陆坚持社会主义制度，香港、澳门、台湾保持原有资本主义制度长期不变', '★1997年7月1日香港回归祖国，1999年12月20日澳门回归祖国，是“一国两制”的成功实践', '★台湾问题：1979年《告台湾同胞书》倡导两岸和平统一；1992年海基会与海协会达成“九二共识”（坚持一个中国原则）；1993年汪辜会谈；2008年两岸“三通”实现；坚持“和平统一、一国两制”方针', '台湾是中国领土不可分割的一部分，一个中国原则是两岸关系的政治基础'],
+      rel: [['zhengzhi', '民族区域自治制度'], ['qingjiang', '清朝对台湾、西藏的管辖'], ['waijiao', '国际社会对一个中国原则的认同']],
+      tip: '高频：香港回归是1997年7月1日，澳门回归是1999年12月20日；九二共识的核心是“坚持一个中国原则”。',
+      qs: [
+        { q: '“一国两制”构想的提出者是（ ）', o: ['毛泽东', '周恩来', '邓小平', '叶剑英'], a: 2, ex: '邓小平提出“一国两制”的伟大构想，为香港、澳门回归祖国开辟了途径。' },
+        { q: '海基会与海协会达成“九二共识”的核心内容是（ ）', o: ['两岸实现三通', '坚持一个中国原则', '和平统一、一国两制', '两岸经济合作'], a: 1, ex: '1992年两会达成各自以口头方式表述“海峡两岸均坚持一个中国原则”的共识，即“九二共识”。' }
+      ]
+    },
+    {
+      id: 'waijiao', t: '国防建设与外交成就', era: '1949年至今', star: 3,
+      sum: '中国坚持独立自主的和平外交政策，国际地位不断提高，国防力量不断壮大。',
+      pts: ['★和平共处五项原则（1953年周恩来提出）：互相尊重主权和领土完整、互不侵犯、互不干涉内政、平等互利、和平共处，成为处理国与国关系的基本准则', '★1955年万隆会议：周恩来提出“求同存异”方针，促进了会议的圆满成功', '★1971年10月第26届联合国大会恢复中华人民共和国在联合国的一切合法权利', '★1972年尼克松访华，中美发表《联合公报》，中美关系开始走向正常化；1979年1月1日中美正式建交；1972年中日建交', '国防：人民海军、人民空军建立；1966年组建第二炮兵（战略导弹部队）；新时代强军目标；外交布局：全方位、多层次、立体化；构建人类命运共同体，共建“一带一路”'],
+      rel: [['chaoxian', '抗美援朝提高国际地位'], ['kaifang', '对外开放与外交相互促进'], ['lilun', '新时代外交理念']],
+      qs: [
+        { q: '新中国处理国与国关系的基本准则是（ ）', o: ['和平共处五项原则', '独立自主的和平外交政策', '“求同存异”方针', '不结盟政策'], a: 0, ex: '1953年周恩来提出的和平共处五项原则，成为处理国与国之间关系的基本准则。' },
+        { q: '中美正式建立外交关系的时间是（ ）', o: ['1971年', '1972年', '1978年', '1979年'], a: 3, ex: '1972年尼克松访华中美关系开始正常化，1979年1月1日中美正式建交。' },
+        { q: '恢复中华人民共和国在联合国的一切合法权利的会议是（ ）', o: ['第25届联合国大会', '第26届联合国大会', '万隆会议', '日内瓦会议'], a: 1, ex: '1971年10月第26届联合国大会通过决议，恢复中华人民共和国在联合国的一切合法权利。' }
+      ]
+    },
+    {
+      id: 'keji', t: '现代科技、教育与文化', era: '1949年至今', star: 3,
+      sum: '中国在国防科技、农业科技、航天等领域取得举世瞩目的成就，实施科教兴国战略。',
+      pts: ['★国防科技：“两弹一星”（1964年第一颗原子弹爆炸成功，1967年第一颗氢弹，1970年“东方红一号”卫星发射成功），邓稼先、钱学森', '★农业与医药：1973年袁隆平培育出籼型杂交水稻，被誉为“杂交水稻之父”；屠呦呦发现青蒿素，2015年获诺贝尔生理学或医学奖', '★航天：2003年“神舟五号”载人飞船升空（杨利伟）；“嫦娥”探月工程、“天问一号”火星探测、“北斗”导航系统', '★教育：1986年颁布《中华人民共和国义务教育法》，实施“科教兴国”战略；1977年恢复高考', '★文化：2012年莫言获诺贝尔文学奖；社会主义核心价值观'],
+      rel: [['tansuo', '两弹一星的探索时期奠基'], ['lilun', '科教兴国战略'], ['waijiao', '科技实力提升国际地位']],
+      qs: [
+        { q: '被誉为“杂交水稻之父”的科学家是（ ）', o: ['邓稼先', '袁隆平', '屠呦呦', '钱学森'], a: 1, ex: '袁隆平于1973年成功培育出籼型杂交水稻，被誉为“杂交水稻之父”。' },
+        { q: '中国第一颗原子弹爆炸成功的时间是（ ）', o: ['1964年', '1967年', '1970年', '1973年'], a: 0, ex: '1964年10月16日，我国第一颗原子弹爆炸成功；1967年第一颗氢弹爆炸成功。' }
+      ]
+    }
+  ]
+}
+];
+
+;
+/* 世界史：古代 · 近代 · 现代 */
+window.__D5 = [
+{
+  id: '__g14', t: '世界古代史：多元文明与封建时代', era: '约前3500年—1453年',
+  children: [
+    {
+      id: 'egypt', t: '古代埃及', era: '约前3500年—前30年', star: 2,
+      sum: '尼罗河流域孕育了古代埃及文明，金字塔是法老权力的象征。',
+      pts: ['发源于尼罗河，“埃及是尼罗河的赠礼”', '★约公元前3100年，埃及初步实现统一，最高统治者称为法老，集军政大权于一身', '★金字塔是古埃及文明的象征，其中胡夫金字塔最大', '文明成果：象形文字、太阳历、木乃伊（解剖学与防腐技术）', '前525年被波斯帝国所灭，后被亚历山大帝国、罗马帝国吞并'],
+      rel: [['mesopotamia', '大河文明的对比'], ['greece', '早期文明的交流']],
+      qs: [
+        { q: '古代埃及文明的象征是（ ）', o: ['《汉谟拉比法典》', '金字塔', '帕特农神庙', '空中花园'], a: 1, ex: '金字塔是古埃及文明的象征，是法老的陵墓，也体现了古埃及人在建筑和数学方面的成就。' }
+      ]
+    },
+    {
+      id: 'mesopotamia', t: '古代两河流域', era: '约前3500年—前539年', star: 2,
+      sum: '幼发拉底河与底格里斯河流域孕育了古巴比伦文明，以《汉谟拉比法典》最著名。',
+      pts: ['两河流域（美索不达米亚）孕育苏美尔文明，约前3500年出现小国', '★《汉谟拉比法典》（古巴比伦王国，前18世纪，汉谟拉比在位时制定）：是迄今已知世界上第一部较为完整的成文法典', '法典内容：君权神授，保护奴隶主利益，同态复仇，商品经济相关条文', '文明成果：楔形文字、六十进制计时法', '前539年被波斯帝国所灭'],
+      rel: [['egypt', '大河文明对比'], ['india', '早期法典与等级制度对比']],
+      qs: [
+        { q: '世界上现存最早的较为完整的成文法典是（ ）', o: ['《查士丁尼法典》', '《汉谟拉比法典》', '《十二铜表法》', '《拿破仑法典》'], a: 1, ex: '公元前18世纪古巴比伦王国国王汉谟拉比制定的《汉谟拉比法典》，是迄今已知世界上第一部较为完整的成文法典。' }
+      ]
+    },
+    {
+      id: 'india', t: '古代印度与种姓制度', era: '约前23世纪—前6世纪', star: 2,
+      sum: '古代印度形成严格的种姓制度，佛教在反对婆罗门特权的背景下产生。',
+      pts: ['发源于印度河流域，成就包括哈拉帕和摩亨佐·达罗遗址（前23世纪—前18世纪）', '★种姓制度：婆罗门（祭司）、刹帝利（武士贵族）、吠舍（平民）、首陀罗（被征服者）；各等级世代相袭，贵贱分明', '★佛教：公元前6世纪乔达摩·悉达多（释迦牟尼）创立，反对婆罗门特权，主张“众生平等”，后传播到中亚、东亚、东南亚', '阿拉伯数字：0—9的计数法由古印度人发明，后经阿拉伯人传播到世界', '种姓制度的实质是维护奴隶主贵族利益的等级制度'],
+      rel: [['mesopotamia', '法典与等级制度'], ['greece', '古代民主与等级制度对比'], ['tangfan', '佛教传播与唐代玄奘西行']],
+      qs: [
+        { q: '古代印度种姓制度中，掌管祭祀的是（ ）', o: ['婆罗门', '刹帝利', '吠舍', '首陀罗'], a: 0, ex: '种姓制度中婆罗门是祭司贵族，地位最高；刹帝利是武士贵族，掌握军政大权。' },
+        { q: '佛教创立的时间和创始人是（ ）', o: ['前6世纪、乔达摩·悉达多', '前3世纪、阿育王', '前1世纪、释迦牟尼', '前8世纪、汉谟拉比'], a: 0, ex: '公元前6世纪古印度人乔达摩·悉达多创立佛教，后世尊称释迦牟尼。' }
+      ]
+    },
+    {
+      id: 'greece', t: '古代希腊与雅典民主政治', era: '约前8世纪—前4世纪', star: 3,
+      sum: '希腊城邦雅典实行民主政治，伯里克利时期达到高峰，对后世民主政治影响深远。',
+      pts: ['★希腊城邦：约前8世纪出现，突出特点是小国寡民，代表为雅典和斯巴达', '★伯里克利时期（前5世纪中后期）雅典奴隶制民主政治发展到高峰', '★雅典民主的表现：公民大会是最高权力机构；建立津贴制度，保证贫穷公民参政；陶片放逐法', '局限性：占人口多数的妇女、奴隶、外邦人没有政治权利，雅典民主是奴隶主贵族的民主', '亚历山大帝国（前4世纪）东征，促进东西方文化交流；希腊化时代'],
+      rel: [['rome', '雅典民主与罗马共和制对比'], ['egypt', '文明的碰撞'], ['grCulture', '希腊文化的辉煌']],
+      tip: '高频：雅典民主的实质是奴隶主民主，注意“局限性”考点。',
+      qs: [
+        { q: '雅典民主政治发展到高峰是在（ ）时期', o: ['梭伦', '克利斯提尼', '伯里克利', '亚历山大'], a: 2, ex: '公元前5世纪中后期伯里克利主政时期，雅典达到全盛，奴隶制民主政治发展到高峰。' },
+        { q: '对雅典民主政治评价正确的是（ ）', o: ['是全体雅典居民的民主', '实质是奴隶主民主，妇女、奴隶和外邦人没有政治权利', '建立了三权分立的民主共和制', '对其民主范围应完全肯定'], a: 1, ex: '雅典民主政治是奴隶制民主政治，妇女、奴隶、外邦人没有政治权利，具有明显的阶级局限性。' }
+      ]
+    },
+    {
+      id: 'rome', t: '罗马共和国与罗马帝国', era: '前509年—476年', star: 3,
+      sum: '罗马从共和国发展到帝国，法律体系完备，鼎盛时地中海成为其“内湖”。',
+      pts: ['★前509年建立罗马共和国，元老院掌握决策权，执政官、保民官分权制衡', '★前450年左右颁布《十二铜表法》，是罗马第一部成文法，使量刑定罪有法可依', '★前27年屋大维建立元首制，罗马进入帝国时代；2世纪最终版图地跨欧亚非，地中海成为罗马帝国的“内湖”', '395年罗马帝国分裂为东、西两部分；476年西罗马帝国灭亡，标志西欧奴隶社会结束', '罗马法与“万民法”，对近代欧美法律影响深远'],
+      rel: [['greece', '雅典民主与罗马共和制对比'], ['byzantium', '东罗马（拜占庭）的延续'], ['feudal', '西罗马灭亡后西欧进入封建社会']],
+      qs: [
+        { q: '罗马第一部成文法是（ ）', o: ['《汉谟拉比法典》', '《十二铜表法》', '《查士丁尼法典》', '《拿破仑法典》'], a: 1, ex: '公元前450年左右罗马颁布《十二铜表法》，是罗马第一部成文法，使量刑定罪有了文字依据。' },
+        { q: '罗马帝国进入鼎盛时期，地中海成为其“内湖”是在（ ）', o: ['公元前1世纪', '1世纪', '2世纪', '4世纪'], a: 2, ex: '2世纪时罗马帝国版图横跨欧亚非，地中海成为罗马帝国的“内湖”。' }
+      ]
+    },
+    {
+      id: 'grCulture', t: '希腊罗马古典文化', era: '古代', star: 2,
+      sum: '希腊罗马文化在文学、艺术、哲学、法律等方面成就辉煌，对西方文化影响深远。',
+      pts: ['建筑：雅典帕特农神庙（古希腊）、罗马大竞技场、引水道、凯旋门、万神庙', '文学：《荷马史诗》（《伊利亚特》《奥德赛》）；悲剧作家索福克勒斯《俄狄浦斯王》，喜剧家阿里斯托芬', '哲学：苏格拉底（“认识你自己”）、柏拉图、亚里士多德（创立逻辑学）', '法律与历法：罗马法；《儒略历》（凯撒时期制定）；雕塑《掷铁饼者》', '特点：希腊文化充满人文精神与理性探索，罗马文化注重实用与法律'],
+      rel: [['greece', '雅典民主与文化的繁荣'], ['rome', '罗马法']],
+      qs: [
+        { q: '主张“认识你自己”的古希腊哲学家是（ ）', o: ['亚里士多德', '苏格拉底', '柏拉图', '荷马'], a: 1, ex: '苏格拉底提出“认识你自己”，强调人的理性和道德自觉，是西方哲学的奠基人之一。' }
+      ]
+    },
+    {
+      id: 'feudal', t: '封建时代的西欧与庄园制度', era: '5世纪—15世纪', star: 3,
+      sum: '西罗马灭亡后西欧进入封建社会，封君封臣制和庄园经济构成其基本特征。',
+      pts: ['★法兰克王国：481年克洛维建立法兰克王国，皈依基督教；800年查理曼加冕，帝国后分裂为德意志、法兰西、意大利', '★封君封臣制：以土地的封赐为纽带，封臣必须效忠封君，封君保护封臣；“我的附庸的附庸不是我的附庸”', '★庄园（9世纪兴起）：自给自足的经济和政治单位，居民为领主和佃户（农民、农奴）；庄园法庭维护领主利益', '★基督教会：4世纪末成为罗马国教，在西欧拥有大量土地和至高权威', '10世纪西欧城市兴起，出现市民阶层，大学的兴起（巴黎、牛津、博洛尼亚大学）'],
+      rel: [['rome', '西罗马帝国灭亡'], ['byzantium', '东罗马与西欧的对比'], ['japan', '东西方封建制度对比']],
+      qs: [
+        { q: '西欧封建制度的核心是（ ）', o: ['封君封臣制', '种姓制度', '庄园法庭', '君主立宪制'], a: 0, ex: '西欧封建制度以土地的封赐为纽带，形成封君封臣关系，是西欧封建社会的基本特征。' },
+        { q: '西欧庄园的主要居民是（ ）', o: ['领主和佃户', '领主和市民', '教士和骑士', '商人和手工业者'], a: 0, ex: '西欧庄园的居民包括领主和佃户（农民、农奴），庄园是一个独立的自给自足的经济和政治单位。' }
+      ]
+    },
+    {
+      id: 'byzantium', t: '拜占庭帝国与《罗马民法大全》', era: '395年—1453年', star: 2,
+      sum: '东罗马帝国（拜占庭帝国）编撰《罗马民法大全》，对后世法律影响深远。',
+      pts: ['东罗马帝国定都君士坦丁堡，6世纪查士丁尼统治时期国力强盛', '★《罗马民法大全》：包括《查士丁尼法典》《法学汇纂》《法理概要》《新法典》，奠定欧洲民法的基础', '拜占庭文化兼收并蓄，是东西方文化交流的桥梁', '1453年奥斯曼帝国攻破君士坦丁堡，拜占庭帝国灭亡'],
+      rel: [['rome', '罗马法的继承'], ['feudal', '东西欧的发展差异']],
+      qs: [
+        { q: '奠定欧洲民法基础的文献是（ ）', o: ['《十二铜表法》', '《罗马民法大全》', '《权利法案》', '《人权宣言》'], a: 1, ex: '查士丁尼统治时期编纂的《罗马民法大全》奠定了欧洲民法的基础。' }
+      ]
+    },
+    {
+      id: 'japan', t: '古代日本与大化改新', era: '646年—1192年', star: 2,
+      sum: '日本仿效唐朝制度进行大化改新，走上封建社会道路，后形成幕府统治。',
+      pts: ['★646年孝德天皇进行大化改新：政治上建立以天皇为中心的中央集权制度；经济上实行土地国有（班田收授法）和租庸调', '★大化改新的意义：使日本发展成为一个中央集权制的封建国家，是日本从奴隶社会向封建社会过渡的标志', '12世纪晚期，源赖朝建立镰仓幕府，天皇成为傀儡，日本进入幕府统治时期（近700年）', '武士阶层形成，武士道精神影响深远', '日本善于学习外来先进文化并进行创新'],
+      rel: [['feudal', '东西方封建制度对比'], ['suitang', '唐朝制度对日本的影响']],
+      qs: [
+        { q: '日本大化改新产生的重要影响是（ ）', o: ['建立了幕府统治', '使日本发展成为一个中央集权制的封建国家', '走上了资本主义道路', '实现了全国统一'], a: 1, ex: '大化改新仿效唐朝制度，使日本从奴隶社会过渡到封建社会，成为中央集权制的封建国家。' }
+      ]
+    },
+    {
+      id: 'arab', t: '阿拉伯帝国与伊斯兰教', era: '7世纪—8世纪', star: 2,
+      sum: '穆罕默德创立伊斯兰教并建立政教合一的阿拉伯帝国，是东西方文化交流的桥梁。',
+      pts: ['★7世纪初穆罕默德在麦加创立伊斯兰教；622年迁往麦地那，建立政教合一的穆斯林公社', '★8世纪中期阿拉伯帝国地跨欧亚非三洲，首都巴格达', '★阿拉伯人的贡献：翻译保存希腊罗马典籍，传播阿拉伯数字，是东西方文化交流的使者', '文化成就：《天方夜谭》；《医学集成》《医典》；《古兰经》'],
+      rel: [['india', '阿拉伯数字的传播'], ['greece', '阿拉伯人保存希腊文化']],
+      qs: [
+        { q: '阿拉伯人对世界文化交流的重要贡献是（ ）', o: ['发明了阿拉伯数字', '改造并传播了古印度的计数法，保存了希腊罗马古籍', '开辟了通往美洲的新航路', '创立了佛教'], a: 1, ex: '阿拉伯数字由古印度人发明，经阿拉伯人改造并传播；阿拉伯人还翻译保存了大量希腊罗马典籍。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g15', t: '世界近代史：西方文明的崛起与资本主义制度的确立', era: '14世纪—1917年',
+  children: [
+    {
+      id: 'renaissance', t: '文艺复兴运动', era: '14世纪—16世纪', star: 3,
+      sum: '以人文主义为核心的思想解放运动，为资本主义社会的产生奠定思想文化基础。',
+      pts: ['★兴起：14世纪中叶起源于意大利，15—16世纪扩展到欧洲其他国家', '★核心思想：人文主义，主张以人为中心而不是以神为中心，肯定人的价值和尊严', '★代表人物：但丁（先驱，《神曲》）、达·芬奇（《蒙娜丽莎》《最后的晚餐》）、莎士比亚（《哈姆雷特》《罗密欧与朱丽叶》）', '★实质：资产阶级性质的反封建的思想解放运动', '★意义：推动了欧洲文化思想领域的繁荣，为欧洲资本主义社会的产生和发展奠定了思想文化基础'],
+      rel: [['navigation', '人的发现与地理大发现'], ['ukrev', '为资产阶级革命提供思想基础'], ['xinwenhua', '中外思想解放运动对比']],
+      tip: '高频：文艺复兴是“发现自己”的运动，核心是人文主义；实质是反封建的资产阶级思想解放运动。',
+      qs: [
+        { q: '文艺复兴的核心思想是（ ）', o: ['人文主义', '理性主义', '马克思主义', '三民主义'], a: 0, ex: '文艺复兴以人文主义为核心，主张以人为中心而不是以神为中心，肯定人的价值和尊严。' },
+        { q: '文艺复兴运动最早兴起于（ ）', o: ['英国', '法国', '意大利', '德意志'], a: 2, ex: '14世纪中叶文艺复兴最早在意大利兴起，15—16世纪扩展到欧洲其他国家。' }
+      ]
+    },
+    {
+      id: 'navigation', t: '新航路的开辟', era: '15世纪—16世纪', star: 3,
+      sum: '新航路开辟使世界开始连为一个整体，为欧洲资本主义发展提供了条件。',
+      pts: ['★根本原因：欧洲商品经济的发展和资本主义萌芽的出现；直接原因：奥斯曼帝国控制商路，西欧寻求通往东方的新航路', '★主要航海家：迪亚士（1487年到达非洲好望角）、哥伦布（1492年到达美洲）、达·伽马（1498年到达印度）、麦哲伦船队（1519—1522年环球航行）', '★意义：欧洲大西洋沿岸工商业经济繁荣，促进资本主义发展；欧洲与亚非美之间往来日益密切，世界开始连成一个整体', '消极影响：欧洲国家走上殖民扩张道路，给亚非拉人民带来灾难', '地圆学说得到证实，世界市场雏形开始出现'],
+      rel: [['renaissance', '思想解放与地理发现'], ['colon', '伴随殖民掠夺'], ['industry', '世界市场不断扩大推动工业革命']],
+      qs: [
+        { q: '首次实现环球航行的航海家是（ ）', o: ['哥伦布', '达·伽马', '迪亚士', '麦哲伦船队'], a: 3, ex: '1519—1522年麦哲伦船队完成环球航行，证实了地圆学说。' },
+        { q: '新航路开辟对世界历史发展的最主要影响是（ ）', o: ['证实了地圆学说', '世界开始连为一个整体，促进资本主义发展', '给亚非拉带来灾难', '加强了东西方贸易'], a: 1, ex: '新航路开辟后，世界开始连为一体，欧洲大西洋沿岸经济繁荣，为资本主义发展提供了条件。' }
+      ]
+    },
+    {
+      id: 'colon', t: '早期殖民掠夺', era: '16世纪—18世纪', star: 2,
+      sum: '欧洲殖民者进行殖民扩张和三角贸易，给殖民地人民带来深重灾难。',
+      pts: ['葡萄牙、西班牙最早进行殖民扩张；英国后来居上，打败“无敌舰队”，成为“日不落帝国”', '★三角贸易：欧洲（廉价工业品）→非洲（奴隶）→美洲（金银、原料）→欧洲，非洲损失上亿人口', '殖民掠夺的影响：为欧洲积累巨额资本，促进资本主义发展；给亚非拉人民带来深重灾难', '客观作用：传播了近代文明，但建立在暴力掠夺基础上'],
+      rel: [['navigation', '航路开辟后的殖民扩张'], ['usrev', '殖民统治与独立战争'], ['africa', '非洲的殖民历史']],
+      qs: [
+        { q: '“三角贸易”中，殖民者的主要贸易活动是（ ）', o: ['在非洲掠夺黄金', '在美洲种植烟草', '贩卖黑人奴隶到美洲', '向亚洲输出机器'], a: 2, ex: '三角贸易中，欧洲殖民者把黑人奴隶从非洲运往美洲，是资本原始积累的血腥手段。' }
+      ]
+    },
+    {
+      id: 'ukrev', t: '英国资产阶级革命与君主立宪制', era: '1640年—1689年', star: 3,
+      sum: '英国通过资产阶级革命颁布《权利法案》，确立君主立宪制。',
+      pts: ['★原因：斯图亚特王朝的封建专制统治阻碍了英国资本主义的发展', '★过程：1640年议会重新召开（开始）→内战（克伦威尔）→1649年处死查理一世，成立共和国→1660年王朝复辟→1688年“光荣革命”', '★1689年《权利法案》：以法律形式限制国王的权力，确立议会高于王权的原则，标志着君主立宪制在英国确立', '1701年《王位继承法》进一步巩固议会权力', '影响：英国走上资本主义发展道路，为工业革命提供政治前提'],
+      rel: [['renaissance', '思想基础'], ['industry', '为工业革命提供政治前提'], ['usrev', '美法资产阶级革命对比']],
+      tip: '高频：1689年《权利法案》确立的是议会权力至上、君主立宪制，不是民主共和制。',
+      qs: [
+        { q: '英国《权利法案》颁布的意义是（ ）', o: ['确立君主专制统治', '以法律形式限制王权，确立君主立宪制', '建立民主共和制', '确立三权分立原则'], a: 1, ex: '1689年《权利法案》限制国王的权力，确立议会高于王权的原则，标志英国君主立宪制确立。' }
+      ]
+    },
+    {
+      id: 'usrev', t: '美国独立战争与1787年宪法', era: '1775年—1787年', star: 3,
+      sum: '美国独立战争摆脱英国殖民统治，1787年宪法确立联邦制与三权分立。',
+      pts: ['★原因：英国的殖民统治阻碍了北美资本主义的发展', '★过程：1775年来克星顿枪声（开始）→第二届大陆会议组建大陆军，华盛顿任总司令→1776年7月4日《独立宣言》（标志着美国诞生）→1777年萨拉托加大捷（转折）→1783年英国承认美国独立', '★1787年宪法：确立联邦制共和国；行政、立法、司法三权分立，总统、国会、最高法院各司其职、相互制衡', '性质：既是民族独立战争，又是资产阶级革命；局限：未废除奴隶制，妇女、黑人和印第安人无政治权利', '华盛顿：领导独立战争，当选第一任总统'],
+      rel: [['ukrev', '资产阶级革命对比'], ['frrev', '启蒙思想的影响'], ['colon', '摆脱殖民统治']],
+      qs: [
+        { q: '美国诞生的标志是（ ）', o: ['来克星顿枪声', '《独立宣言》的发表', '萨拉托加大捷', '1787年宪法制定'], a: 1, ex: '1776年7月4日大陆会议通过《独立宣言》，宣告北美13个殖民地脱离英国独立，标志美国诞生。' },
+        { q: '1787年美国宪法确立的政权组织原则是（ ）', o: ['君主立宪制', '三权分立、相互制衡', '中央集权制', '民主共和制下的议会至上'], a: 1, ex: '1787年宪法把国家权力分为立法、司法、行政三部分，立法、行政、司法三权分立，相互制衡。' }
+      ]
+    },
+    {
+      id: 'frrev', t: '法国大革命与《人权宣言》', era: '1789年—1815年', star: 3,
+      sum: '法国大革命摧毁封建统治，传播自由民主思想，影响深远。',
+      pts: ['★根本原因：封建专制统治阻碍资本主义发展；思想基础：启蒙运动（伏尔泰、孟德斯鸠、卢梭）', '★过程：1789年7月14日巴黎人民攻占巴士底狱（开始）→制宪议会通过《人权宣言》（宣告人权、自由、平等，私有财产神圣不可侵犯）→1792年建立法兰西第一共和国，处死路易十六→雅各宾派专政', '★《拿破仑法典》（1804年《法国民法典》）：体现自由平等和私有财产神圣不可侵犯，成为许多国家民法的参照', '★意义：摧毁了法国的封建君主统治，传播了资产阶级自由民主思想，具有世界性影响', '拿破仑帝国1815年滑铁卢战败后覆灭'],
+      rel: [['ukrev', '英法美革命对比'], ['usrev', '启蒙思想的实践'], ['frrev2', '资产阶级革命的法律文献']],
+      qs: [
+        { q: '法国大革命开始的标志是（ ）', o: ['三级会议召开', '攻占巴士底狱', '《人权宣言》发表', '法兰西第一共和国成立'], a: 1, ex: '1789年7月14日巴黎人民攻占巴士底狱，标志着法国大革命的开始。' },
+        { q: '《人权宣言》的核心内容是（ ）', o: ['推翻君主专制，建立共和国', '宣告人权、自由、平等，私有财产神圣不可侵犯', '确立三权分立', '废除奴隶制度'], a: 1, ex: '《人权宣言》宣布人们生来自由、权利平等，私有财产神圣不可侵犯，体现了资产阶级的民主原则。' }
+      ]
+    },
+    {
+      id: 'frrev2', t: '早期资产阶级革命法律文献比较', era: '17—18世纪', star: 3,
+      sum: '英、美、法三国通过法律文献确立资本主义制度，是中考高频比较考点。',
+      pts: ['★英国《权利法案》（1689年）：限制王权，确立议会至上，君主立宪制', '★美国《独立宣言》（1776年）：宣布独立、天赋人权；1787年宪法：联邦制、三权分立', '★法国《人权宣言》（1789年）：人权、自由、平等、私有财产神圣不可侵犯', '共同点：都以法律形式确立资产阶级民主原则，反对专制，维护资产阶级利益', '启示：法制建设是社会进步的重要保障'],
+      rel: [['ukrev', '英国革命'], ['usrev', '美国独立'], ['frrev', '法国大革命']],
+      qs: [
+        { q: '下列文献中，确立君主立宪制的是（ ）', o: ['《独立宣言》', '《权利法案》', '《人权宣言》', '《拿破仑法典》'], a: 1, ex: '1689年英国《权利法案》限制王权，确立议会至上的原则，君主立宪制逐步确立。' }
+      ]
+    },
+    {
+      id: 'industry', t: '第一次工业革命', era: '18世纪60年代—19世纪中期', star: 3,
+      sum: '英国率先完成工业革命，人类进入“蒸汽时代”，工厂制度确立。',
+      pts: ['★开始：18世纪60年代英国，从棉纺织业开始，哈格里夫斯发明珍妮机', '★标志性成就：瓦特改良蒸汽机（1785年），人类进入“蒸汽时代”；史蒂芬孙发明蒸汽机车（火车）', '★完成：19世纪中期，机器生产取代手工劳动，英国成为世界上第一个工业国家', '影响：生产力极大提高；现代工厂制度确立；城市化进程加快；环境污染与贫富分化；世界市场初步形成', '前提：君主立宪制确立；资本、市场、劳动力、技术的积累'],
+      rel: [['ukrev', '政治前提'], ['industry2', '第二次工业革命对比'], ['navigation', '世界市场扩大']],
+      tip: '高频：工业革命首先从棉纺织业开始，最重要的发明是瓦特改良蒸汽机（不是发明蒸汽机）。',
+      qs: [
+        { q: '第一次工业革命最先开始的国家和行业是（ ）', o: ['英国、棉纺织业', '法国、钢铁业', '美国、汽车工业', '德国、化学工业'], a: 0, ex: '18世纪60年代工业革命首先在英国开始，从棉纺织业的一系列发明开始。' },
+        { q: '工业革命中使人类进入“蒸汽时代”的发明是（ ）', o: ['珍妮机', '瓦特改良蒸汽机', '火车机车', '蒸汽轮船'], a: 1, ex: '瓦特改良蒸汽机并广泛应用于生产，人类进入“蒸汽时代”，成为工业革命最重要的标志。' }
+      ]
+    },
+    {
+      id: 'marxism', t: '马克思主义的诞生与国际工人运动', era: '1848年—1871年', star: 3,
+      sum: '《共产党宣言》的发表标志马克思主义诞生，国际工人运动进入新阶段。',
+      pts: ['★1848年马克思、恩格斯发表《共产党宣言》，标志着马克思主义的诞生，社会主义由空想变为科学', '主要内容：资本主义必然灭亡、社会主义必然胜利；无产阶级的历史使命；建立无产阶级政党', '1864年第一国际（国际工人协会）成立，马克思参与领导', '★1871年巴黎公社建立，是无产阶级建立政权的第一次伟大尝试，公社失败后欧仁·鲍狄埃创作《国际歌》', '意义：马克思主义成为国际工人运动的指导思想，对世界历史发展产生深远影响'],
+      rel: [['industry', '工业革命后阶级矛盾激化'], ['october', '马克思主义从理论到实践'], ['gongchandang', '马克思主义在中国的传播']],
+      qs: [
+        { q: '标志马克思主义诞生的著作是（ ）', o: ['《资本论》', '《共产党宣言》', '《英国工人阶级状况》', '《人权宣言》'], a: 1, ex: '1848年《共产党宣言》的发表，标志马克思主义的诞生，社会主义由空想变为科学。' },
+        { q: '无产阶级建立政权的第一次伟大尝试是（ ）', o: ['第一国际成立', '巴黎公社建立', '十月革命胜利', '宪章运动'], a: 1, ex: '1871年巴黎公社是无产阶级建立政权的第一次伟大尝试。' }
+      ]
+    },
+    {
+      id: 'rujp', t: '俄国农奴制改革、美国内战与日本明治维新', era: '1861年—1868年', star: 3,
+      sum: '19世纪中期，俄国、美国、日本通过不同方式扫除资本主义发展的障碍，走上强国之路。',
+      pts: ['★俄国1861年改革：亚历山大二世颁布法令，农奴获得人身自由，可付出赎金获得土地；是自上而下的资产阶级性质改革，保留农奴制残余，但推动俄国走上资本主义道路', '★美国内战（1861—1865年）：根本原因是南北两种经济制度的矛盾（奴隶制存废）；1862年《解放黑人奴隶宣言》《宅地法》扭转战局；林肯维护国家统一、废除奴隶制', '★日本明治维新（1868年）：废藩置县、殖产兴业、征兵制、文明开化；使日本走上资本主义道路，但保留军国主义传统，走上对外侵略扩张道路', '共同作用：扫除了资本主义发展的障碍，促进了资本主义发展', '时代特征：资产阶级统治在世界范围内巩固和扩大'],
+      rel: [['industry', '工业革命的推动'], ['japan', '大化改新与明治维新对比'], ['frrev', '资产阶级革命与改革的对比']],
+      tip: '高频：俄国1861年改革和美国内战都是资产阶级性质的；日本明治维新“殖产兴业”是经济措施，“文明开化”是社会生活措施。',
+      qs: [
+        { q: '俄国1861年农奴制改革的性质是（ ）', o: ['奴隶主阶级性质', '自上而下的资产阶级性质改革', '无产阶级革命', '民族独立运动'], a: 1, ex: '1861年改革由沙皇亚历山大二世自上而下推行，是资产阶级性质的改革，推动了俄国走上资本主义道路。' },
+        { q: '使日本走上资本主义道路的改革是（ ）', o: ['大化改新', '明治维新', '1861年改革', '彼得一世改革'], a: 1, ex: '1868年开始的明治维新使日本从一个闭关锁国的封建国家逐步转变为资本主义国家。' },
+        { q: '美国内战爆发前南北矛盾的焦点是（ ）', o: ['关税问题', '奴隶制度的存废', '中央与地方权力', '西部土地分配'], a: 1, ex: '南北两种经济制度在奴隶制存废问题上的矛盾日益尖锐，成为美国内战爆发的根本原因。' }
+      ]
+    },
+    {
+      id: 'industry2', t: '第二次工业革命', era: '19世纪六七十年代—20世纪初', star: 3,
+      sum: '第二次工业革命以电力和内燃机的广泛应用为标志，把人类带入“电气时代”。',
+      pts: ['★特点：自然科学与工业生产密切结合；同时在几个先进国家发生；美国、德国处于领先地位', '★主要成就：电力（爱迪生发明白炽灯泡）、内燃机（卡尔·本茨发明汽车）、飞机（莱特兄弟）、化学工业（诺贝尔）、新通讯工具（电话、电报）', '★影响：人类进入“电气时代”；生产力迅猛发展；主要资本主义国家进入垄断（帝国主义）阶段；世界市场最终形成', '社会问题：环境污染、贫富分化加剧', '与第一次工业革命比较：技术来源不同、范围不同、地区不同'],
+      rel: [['industry', '第一次工业革命对比'], ['worldwar1', '帝国主义国家矛盾激化，引发一战'], ['global', '世界市场最终形成']],
+      qs: [
+        { q: '第二次工业革命的主要标志是（ ）', o: ['蒸汽机的广泛应用', '电力和内燃机的广泛应用', '计算机的广泛应用', '互联网的普及'], a: 1, ex: '第二次工业革命以电力的广泛使用和内燃机的发明为主要标志，把人类带入“电气时代”。' },
+        { q: '下列发明创造属于第二次工业革命的是（ ）', o: ['珍妮机', '蒸汽机车', '汽车', '工厂制度'], a: 2, ex: '19世纪80年代德国人卡尔·本茨制造出汽车，属于第二次工业革命的成就。' }
+      ]
+    },
+    {
+      id: 'worldwar1', t: '第一次世界大战', era: '1914年—1918年', star: 3,
+      sum: '第一次世界大战是帝国主义国家争夺霸权和殖民地的非正义战争，给人类带来巨大灾难。',
+      pts: ['★根源：帝国主义国家政治经济发展不平衡；两大军事集团：三国同盟（德、奥匈、意）和三国协约（英、法、俄）', '★导火索：1914年6月28日萨拉热窝事件', '★主要战场：欧洲战场；重要战役：1916年凡尔登战役（“凡尔登绞肉机”）；1917年美国参战，中国加入协约国作战', '★性质：是一场非正义的帝国主义掠夺战争', '1918年11月德国投降，一战结束；一战削弱了帝国主义力量，促进民族解放运动'],
+      rel: [['industry2', '帝国主义矛盾激化'], ['versailles', '战后凡尔赛体系'], ['october', '战争催生十月革命']],
+      qs: [
+        { q: '第一次世界大战的导火索是（ ）', o: ['三国同盟成立', '萨拉热窝事件', '德国闪击波兰', '珍珠港事件'], a: 1, ex: '1914年6月28日萨拉热窝事件成为一战的导火索，奥匈帝国以此为借口向塞尔维亚宣战。' },
+        { q: '第一次世界大战的性质是（ ）', o: ['民族解放战争', '反法西斯战争', '帝国主义掠夺战争', '帝国主义与封建势力争夺战争'], a: 2, ex: '一战是帝国主义国家为重新瓜分世界、争夺霸权和殖民地而进行的非正义战争。' }
+      ]
+    },
+    {
+      id: 'october', t: '十月革命与苏联的社会主义建设', era: '1917年—1936年', star: 3,
+      sum: '十月革命建立世界上第一个无产阶级专政的国家，苏联探索社会主义建设道路。',
+      pts: ['★1917年11月7日（俄历十月）列宁领导彼得格勒武装起义，推翻资产阶级临时政府，建立世界上第一个无产阶级专政的国家，是人类历史上第一次胜利的社会主义革命', '★新经济政策（1921年）：以征收粮食税代替余粮收集制，允许多种经济并存，大力发展商品经济，促进国民经济恢复发展', '★斯大林模式：1928—1937年实施两个五年计划，重点发展重工业，实现社会主义工业化和农业集体化；1936年新宪法标志苏联模式形成', '评价：使苏联迅速成为世界工业强国，但高度集中的计划经济体制、个人崇拜、农业轻工业长期落后', '1922年苏联成立'],
+      rel: [['marxism', '马克思主义从理论变为现实'], ['worldwar1', '战争与革命'], ['soviet', '苏联的改革与解体']],
+      tip: '高频：十月革命“第一个无产阶级专政国家”；新经济政策“允许多种经济并存、发展商品经济”；苏联模式“高度集中”。',
+      qs: [
+        { q: '建立世界上第一个无产阶级专政国家的革命是（ ）', o: ['英国资产阶级革命', '法国大革命', '俄国十月革命', '巴黎公社'], a: 2, ex: '1917年俄国十月革命胜利，建立了世界上第一个无产阶级专政的国家。' },
+        { q: '1921年苏俄实行新经济政策的特点是（ ）', o: ['取消一切商品贸易', '允许多种经济并存，大力发展商品经济', '全部实行国有化', '优先发展重工业'], a: 1, ex: '新经济政策允许多种经济成分并存，大力发展商品经济，促进了国民经济的恢复和发展。' }
+      ]
+    }
+  ]
+},
+{
+  id: '__g16', t: '世界现代史：战争、冷战与世界多极化', era: '1919年至今',
+  children: [
+    {
+      id: 'versailles', t: '凡尔赛—华盛顿体系', era: '1919年—1922年', star: 2,
+      sum: '一战后帝国主义国家重新瓜分世界，建立凡尔赛—华盛顿体系。',
+      pts: ['1919年巴黎和会签订《凡尔赛条约》，对德国进行严厉处置，确立凡尔赛体系', '1921—1922年华盛顿会议签订《九国公约》，确立战后帝国主义在远东和太平洋地区的统治秩序', '“凡尔赛—华盛顿体系”确立了战后国际新秩序，但埋下了新的矛盾，为二战爆发埋下隐患', '国际联盟（1920年）成立，实际被英法控制', '实质：帝国主义重新瓜分世界的分赃体系'],
+      rel: [['worldwar1', '一战后国际秩序'], ['worldwar2', '体系崩溃与二战爆发']],
+      qs: [
+        { q: '《九国公约》的实质是（ ）', o: ['维护中国的主权和领土完整', '几个帝国主义国家共同支配中国', '确立美日在亚太地区的均势', '承认日本独占中国'], a: 1, ex: '1922年《九国公约》宣称尊重中国主权独立与领土完整，实质是几个帝国主义国家共同支配中国。' }
+      ]
+    },
+    {
+      id: 'newdeal', t: '经济大危机与罗斯福新政', era: '1929年—1939年', star: 3,
+      sum: '1929—1933年经济大危机后，美国实行罗斯福新政，开创国家干预经济的新模式。',
+      pts: ['★经济大危机（1929—1933年）：从美国开始，席卷资本主义世界，特点为涉及范围广、持续时间长、破坏性强；根本原因是资本主义基本矛盾', '★罗斯福新政（1933年始）：中心措施是对工业的调整，颁布《国家工业复兴法》；整顿金融、调整农业、推行“以工代赈”、建立社会保障制度', '★特点：国家干预经济；实质是在维护资本主义制度前提下的调整，不能从根本上消除经济危机', '影响：美国经济逐渐复苏，联邦政府权力扩大，开创了国家干预经济的新模式，对二战后资本主义国家影响深远', '德日走向法西斯道路：1933年希特勒上台，欧洲战争策源地形成；1936年日本军部法西斯专政建立，亚洲战争策源地形成'],
+      rel: [['worldwar2', '经济危机与法西斯扩张'], ['postwar', '战后资本主义国家干预经济'], ['industry2', '垄断资本主义发展']],
+      tip: '高频：罗斯福新政“新”在国家干预经济；中心措施是对工业的调整；实质是维护资本主义制度。',
+      qs: [
+        { q: '罗斯福新政的中心措施是（ ）', o: ['整顿金融体系', '对工业的调整', '调整农业政策', '推行以工代赈'], a: 1, ex: '罗斯福新政的中心措施是对工业的调整，颁布《国家工业复兴法》，防止盲目竞争引起生产过剩。' },
+        { q: '罗斯福新政的实质是（ ）', o: ['取消资本主义制度', '在维护资本主义制度前提下的调整', '建立社会主义制度', '实行自由放任政策'], a: 1, ex: '新政是在维护资本主义制度的前提下作出的政策调整，开创了国家干预经济的新模式，不能消除资本主义矛盾。' }
+      ]
+    },
+    {
+      id: 'worldwar2', t: '第二次世界大战', era: '1939年—1945年', star: 3,
+      sum: '世界反法西斯战争取得胜利，是人类历史上规模空前的战争。',
+      pts: ['★爆发：1939年9月1日德国闪击波兰，英法对德宣战，二战全面爆发；1941年6月苏德战争爆发，12月日本偷袭珍珠港，二战规模进一步扩大', '★转折：1942年1月《联合国家宣言》签署，世界反法西斯同盟正式建立；1942—1943年斯大林格勒战役（二战转折点）；1944年6月6日诺曼底登陆，开辟欧洲第二战场', '★1945年2月雅尔塔会议：决定成立联合国，彻底消灭德国法西斯主义，苏联对日作战', '★胜利：1945年5月8日德国投降；8月美国在日本投下原子弹，苏联对日宣战；9月2日日本正式签署投降书，二战结束', '意义：彻底击败法西斯，维护了世界和平，推动了民族解放运动和科技进步'],
+      rel: [['newdeal', '经济危机与法西斯兴起'], ['versailles', '凡尔赛体系崩溃'], ['africa', '二战促进民族解放运动']],
+      qs: [
+        { q: '第二次世界大战全面爆发的标志是（ ）', o: ['九一八事变', '德国闪击波兰', '珍珠港事件', '苏德战争爆发'], a: 1, ex: '1939年9月1日德国闪击波兰，英法对德宣战，第二次世界大战全面爆发。' },
+        { q: '第二次世界大战的转折点是（ ）', o: ['莫斯科保卫战', '斯大林格勒战役', '诺曼底登陆', '日本偷袭珍珠港'], a: 1, ex: '1942—1943年斯大林格勒战役是苏德战场的转折点，也是第二次世界大战的重要转折点。' },
+        { q: '世界反法西斯同盟正式建立的标志是（ ）', o: ['《大西洋宪章》发表', '《联合国家宣言》签署', '雅尔塔会议召开', '诺曼底登陆'], a: 1, ex: '1942年1月1日，美英苏中等26国签署《联合国家宣言》，标志世界反法西斯同盟正式建立。' }
+      ]
+    },
+    {
+      id: 'coldwar', t: '冷战与两极格局', era: '1947年—1991年', star: 3,
+      sum: '二战后美苏冷战对峙，形成两极格局，1991年苏联解体标志冷战结束。',
+      pts: ['★冷战开始：1947年3月杜鲁门主义出台，标志美苏冷战开始', '★冷战表现：政治（杜鲁门主义）、经济（马歇尔计划）、军事（1949年北约成立）；1955年华约成立，标志美苏两极格局形成', '★德国分裂：1949年分裂为联邦德国和民主德国，成为冷战的焦点', '★结束：1991年苏联解体，标志冷战结束、两极格局瓦解', '实质：美苏两个超级大国争夺世界霸权'],
+      rel: [['worldwar2', '雅尔塔体系奠定基础'], ['soviet', '苏联解体'], ['global', '世界多极化趋势']],
+      qs: [
+        { q: '冷战开始的标志是（ ）', o: ['丘吉尔“铁幕演说”', '杜鲁门主义出台', '马歇尔计划实施', '北约成立'], a: 1, ex: '1947年杜鲁门主义出台，标志着美苏冷战正式开始。' },
+        { q: '标志两极格局形成的事件是（ ）', o: ['北约成立', '华约成立', '德国分裂', '朝鲜战争爆发'], a: 1, ex: '1949年北约成立，1955年华约成立，标志着以美苏为首的两极格局形成。' }
+      ]
+    },
+    {
+      id: 'postwar', t: '战后资本主义国家的发展', era: '20世纪50年代—90年代', star: 2,
+      sum: '战后西欧和日本经济恢复发展，欧洲一体化推进，美国经济地位变化。',
+      pts: ['西欧经济恢复的原因：美国马歇尔计划援助、科学技术革命、国家垄断资本主义的调节', '★欧洲一体化：1951年欧洲煤钢共同体成立，1967年欧洲共同体成立，1993年欧洲联盟（欧盟）成立，1999年欧元开始使用', '★日本：20世纪60年代末成为资本主义世界第二经济大国；主要依靠美国扶持、科技立国、教育发展', '美国：战后初期超级大国，后经历“滞胀”，实行“新经济”政策', '社会保障制度不断完善，缓和了社会矛盾'],
+      rel: [['newdeal', '国家干预经济的延续'], ['coldwar', '美国对西欧的扶持'], ['global', '欧盟推动多极化']],
+      qs: [
+        { q: '二战后西欧和日本经济迅速恢复发展的共同原因是（ ）', o: ['都受到美国援助', '都进行了社会主义改造', '都实行专制统治', '都被苏联占领'], a: 0, ex: '二战结束后，西欧和日本都得到美国的援助和扶持，并重视科技教育，促进了经济恢复发展。' }
+      ]
+    },
+    {
+      id: 'soviet', t: '苏联的改革与解体', era: '1953年—1991年', star: 2,
+      sum: '赫鲁晓夫、勃列日涅夫、戈尔巴乔夫的改革都未能从根本上突破苏联模式，最终导致苏联解体。',
+      pts: ['赫鲁晓夫改革：批判斯大林个人崇拜，进行农业改革，但未从根本上突破斯大林模式', '勃列日涅夫改革：推行“新体制”，重点发展军事和重工业，未能突破计划经济体制', '★戈尔巴乔夫改革（1985年开始）：经济改革成效不佳，后期政治改革取消苏共领导地位，实行多党制，指导思想多元化，导致思想混乱、局势失控', '1991年苏联解体，标志冷战结束、两极格局瓦解；东欧剧变也在此时期发生', '苏联解体的根本原因：苏联模式的弊端长期积累；直接原因：戈尔巴乔夫改革失败'],
+      rel: [['october', '苏联模式的形成'], ['coldwar', '冷战的结束'], ['global', '多极化趋势']],
+      qs: [
+        { q: '苏联解体的根本原因是（ ）', o: ['戈尔巴乔夫改革', '苏联模式的弊端长期积累', '美国“和平演变”', '民族矛盾激化'], a: 1, ex: '苏联解体的根本原因是高度集中的政治经济体制（苏联模式）的弊端长期得不到纠正，戈尔巴乔夫改革失败是直接原因。' }
+      ]
+    },
+    {
+      id: 'africa', t: '亚非拉民族解放运动', era: '1945年—1990年', star: 2,
+      sum: '二战后亚非拉民族解放运动高涨，帝国主义殖民体系最终崩溃。',
+      pts: ['★亚洲：1947年印度独立（印巴分治），尼赫鲁任总理', '★非洲：1960年“非洲独立年”（17个国家独立）；1990年纳米比亚独立，标志帝国主义在非洲的殖民体系最终崩溃', '★拉丁美洲：1959年古巴革命胜利（卡斯特罗）；1999年巴拿马收回运河区全部主权', '1956年埃及收回苏伊士运河主权（纳赛尔领导）', '1955年万隆会议：第一次没有殖民主义国家参加的亚非会议，周恩来提出“求同存异”'],
+      rel: [['colon', '殖民体系的形成与崩溃'], ['waijiao', '万隆会议与不结盟运动'], ['global', '发展中国家的崛起']],
+      qs: [
+        { q: '标志帝国主义在非洲殖民体系最终崩溃的事件是（ ）', o: ['1960年非洲独立年', '1990年纳米比亚独立', '1956年埃及收回苏伊士运河', '1955年万隆会议召开'], a: 1, ex: '1990年纳米比亚获得独立，标志着帝国主义在非洲的殖民体系最终崩溃。' }
+      ]
+    },
+    {
+      id: 'global', t: '世界多极化与经济全球化', era: '20世纪90年代至今', star: 3,
+      sum: '冷战结束后世界政治多极化、经济全球化趋势加强，和平与发展成为时代主题。',
+      pts: ['★政治多极化：苏联解体后形成“一超多强”局面，欧盟、日本、中国、俄罗斯等实力增强，世界政治格局朝着多极化方向发展', '★经济全球化：1995年世界贸易组织（WTO）成立，2001年中国加入WTO；跨国公司和国际组织作用增强', '★第三次科技革命：20世纪四五十年代以来，以原子能、计算机、航天技术、生物工程为代表；90年代互联网普及，人类进入信息化时代', '和平与发展是当今时代主题；霸权主义和强权政治仍是威胁；构建人类命运共同体', '全球性问题：环境污染、人口爆炸、恐怖主义，需要国际合作解决'],
+      rel: [['coldwar', '两极格局瓦解'], ['postwar', '欧盟等力量增强'], ['kaifang', '中国加入WTO']],
+      qs: [
+        { q: '世界贸易组织正式成立的时间是（ ）', o: ['1945年', '1995年', '2001年', '2015年'], a: 1, ex: '1995年1月1日世界贸易组织（WTO）正式成立，推动了经济全球化进程。' },
+        { q: '当今世界政治格局的发展趋势是（ ）', o: ['两极格局', '多极化', '单极世界', '中央集权'], a: 1, ex: '冷战结束后，世界格局呈现“一超多强”局面，正朝着多极化方向发展。' }
+      ]
+    }
+  ]
+}
+];
+
+;
+/* 初中历史知识树 · 交互逻辑 v2（闯关 + 成长值 + 成就） */
+(function () {
+  'use strict';
+
+  var ROOT = [
+    { id: 'cn-ancient', t: '中国古代史', era: '约170万年前—1840年', icon: '🐉', children: window.__D1.concat(window.__D2) },
+    { id: 'cn-modern', t: '中国近代史', era: '1840年—1949年', icon: '🚂', children: window.__D3 },
+    { id: 'cn-contemp', t: '中国现代史', era: '1949年至今', icon: '🌟', children: window.__D4 },
+    { id: 'world', t: '世界史', era: '约前3500年—至今', icon: '🌍', children: window.__D5 }
+  ];
+
+  var GROUP_ICON = {
+    __g1: '🦴', __g2: '🏺', __g3: '🏯', __g4: '⚔️', __g5: '🏛️', __g6: '🧭', __g7: '👑', __g8: '🚢',
+    __g9: '🔥', __g10: '🚩', __g11: '🌅', __g12: '🔧', __g13: '🚀', __g14: '🗿', __g15: '⚗️', __g16: '🛰️'
+  };
+
+  var STORE_KEY = 'histree_state_v2';
+  var LEGACY_KEY = 'histree_progress_v1';
+
+  var LEVELS = [
+    { xp: 0, icon: '🌱', name: '蒙学童生' },
+    { xp: 120, icon: '📖', name: '秀才' },
+    { xp: 300, icon: '🖋️', name: '举人' },
+    { xp: 520, icon: '🎓', name: '贡士' },
+    { xp: 800, icon: '🏅', name: '进士' },
+    { xp: 1150, icon: '🌸', name: '探花' },
+    { xp: 1500, icon: '🥈', name: '榜眼' },
+    { xp: 1900, icon: '👑', name: '状元' }
+  ];
+
+  var BADGES = [
+    { id: 'first', icon: '🐣', name: '初试啼声', desc: '答对第一道题', chk: function (s) { return s.correct >= 1; } },
+    { id: 'streak3', icon: '🔥', name: '三连击', desc: '连续答对 3 题', chk: function (s) { return s.bestStreak >= 3; } },
+    { id: 'streak5', icon: '⚡', name: '五连绝世', desc: '连续答对 5 题', chk: function (s) { return s.bestStreak >= 5; } },
+    { id: 'explorer', icon: '🧭', name: '行者无疆', desc: '浏览 30 个知识点', chk: function (s, c) { return c.seen >= 30; } },
+    { id: 'lvl1', icon: '🚩', name: '首战告捷', desc: '通关任意一个时期', chk: function (s, c) { return c.cleared >= 1; } },
+    { id: 'lvl5', icon: '🗺️', name: '五关连破', desc: '通关 5 个时期', chk: function (s, c) { return c.cleared >= 5; } },
+    { id: 'master10', icon: '🌿', name: '小有所成', desc: '熟练掌握 10 个知识点', chk: function (s, c) { return c.good >= 10; } },
+    { id: 'master30', icon: '📚', name: '学富五车', desc: '熟练掌握 30 个知识点', chk: function (s, c) { return c.good >= 30; } },
+    { id: 'perfect', icon: '📜', name: '满分卷', desc: '一次 5 题以上的测试全部答对', chk: function (s) { return (s.perfectRuns || 0) >= 1; } },
+    { id: 'fifty', icon: '⚒️', name: '五十题斩', desc: '累计答对 50 题', chk: function (s) { return s.correct >= 50; } },
+    { id: 'hundred', icon: '🗡️', name: '百题斩', desc: '累计答对 100 题', chk: function (s) { return s.correct >= 100; } },
+    { id: 'xueba', icon: '👑', name: '状元及第', desc: '成长值达到 1900 XP', chk: function (s) { return s.xp >= 1900; } },
+    { id: 'mk3', icon: '🩹', name: '错题终结者', desc: '攻克 3 道错题（连对 3 次）', chk: function (s, c) { return c.masteredMistakes >= 3; } },
+    { id: 'mk10', icon: '🧹', name: '错题清道夫', desc: '攻克 10 道错题', chk: function (s, c) { return c.masteredMistakes >= 10; } }
+  ];
+
+  var S = {
+    view: 'map',
+    sel: null,
+    filter: 'all',
+    query: '',
+    collapsed: {},
+    state: null,
+    quiz: null,
+    nodeMap: {},
+    groupMap: {},
+    leaves: [],
+    groups: []
+  };
+
+  /* ---------- 工具 ---------- */
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  /* 书名、年份、引号词自动加粗着色，扫读更快 */
+  function rich(text) {
+    var s = esc(text);
+    s = s.replace(/《([^》]{1,26})》/g, '<b class="k-book">《$1》</b>');
+    s = s.replace(/(公元前?\d+年(?:代)?|公元前?\d+世纪(?:[七八九]十年代)?|\d{1,4}年)/g, '<b class="k-num">$1</b>');
+    s = s.replace(/“([^”]{1,26})”/g, '<b class="k-term">“$1”</b>');
+    return s;
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function levelInfo(xp) {
+    var i = 0;
+    for (var k = 0; k < LEVELS.length; k++) if (xp >= LEVELS[k].xp) i = k;
+    var cur = LEVELS[i], next = LEVELS[i + 1] || null;
+    var pct = next ? Math.min(100, Math.round((xp - cur.xp) / (next.xp - cur.xp) * 100)) : 100;
+    return { i: i, cur: cur, next: next, pct: pct };
+  }
+
+  /* ---------- 存档 ---------- */
+  function freshState() {
+    return { v: 2, nodes: {}, xp: 0, streak: 0, bestStreak: 0, correct: 0, answered: 0, perfectRuns: 0, badges: {}, levels: {}, mistakes: {} };
+  }
+  function loadProgress() {
+    var st = null;
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) st = JSON.parse(raw);
+    } catch (e) { st = null; }
+    if (!st) {
+      st = freshState();
+      try {
+        var old = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
+        if (old && typeof old === 'object') {
+          Object.keys(old).forEach(function (k) {
+            if (old[k] && typeof old[k] === 'object' && ('r' in old[k] || 'w' in old[k])) st.nodes[k] = old[k];
+          });
+        }
+      } catch (e2) { }
+    }
+    var base = freshState();
+    Object.keys(base).forEach(function (k) { if (!(k in st)) st[k] = base[k]; });
+    S.state = st;
+  }
+  function saveProgress() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(S.state)); } catch (e) { }
+  }
+  function pget(id) {
+    if (!S.state.nodes[id]) S.state.nodes[id] = { r: 0, w: 0, seen: false };
+    return S.state.nodes[id];
+  }
+  function mastery(id) {
+    var p = S.state.nodes[id];
+    var tot = p ? p.r + p.w : 0;
+    if (!tot) return { level: 'new', label: '未测', acc: 0, tot: 0 };
+    var acc = p.r / tot;
+    if (acc >= 0.8 && tot >= 2) return { level: 'good', label: '熟练', acc: acc, tot: tot };
+    if (acc >= 0.6) return { level: 'ok', label: '掌握', acc: acc, tot: tot };
+    return { level: 'bad', label: '薄弱', acc: acc, tot: tot };
+  }
+  function counts() {
+    var s = S.state, good = 0, seen = 0, cleared = 0;
+    S.leaves.forEach(function (l) {
+      if (mastery(l.id).level === 'good') good++;
+      var p = s.nodes[l.id];
+      if (p && p.seen) seen++;
+    });
+    Object.keys(s.levels).forEach(function (k) { if (s.levels[k] && s.levels[k].stars > 0) cleared++; });
+    var pendingMistakes = 0, masteredMistakes = 0;
+    Object.keys(s.mistakes || {}).forEach(function (k) { var m = s.mistakes[k]; if (!m) return; if (m.mastered) masteredMistakes++; else pendingMistakes++; });
+    return { good: good, seen: seen, cleared: cleared, pendingMistakes: pendingMistakes, masteredMistakes: masteredMistakes };
+  }
+  function stars(n) {
+    var s = '';
+    for (var i = 0; i < 3; i++) s += i < n ? '★' : '☆';
+    return s;
+  }
+  function starLabel(n) { return n >= 3 ? '高频必考' : n === 2 ? '常考重点' : '了解识记'; }
+  function levelStars(starsN) {
+    var s = '';
+    for (var i = 0; i < 3; i++) s += i < starsN ? '<b>★</b>' : '☆';
+    return s;
+  }
+
+  /* ---------- 构建模型 ---------- */
+  function build() {
+    S.leaves = []; S.groups = []; S.groupMap = {};
+    var gi = 0;
+    ROOT.forEach(function (block) {
+      S.nodeMap[block.id] = { data: block, type: 'block' };
+      block.children.forEach(function (g) {
+        gi++;
+        var entry = { data: g, block: block, index: gi, icon: GROUP_ICON[g.id] || '📌', leaves: g.children };
+        S.groups.push(entry);
+        S.groupMap[g.id] = entry;
+        S.nodeMap[g.id] = { data: g, type: 'group', block: block };
+        g.children.forEach(function (leaf) {
+          leaf._block = block;
+          leaf._group = g;
+          leaf._idx = S.leaves.length;
+          S.leaves.push(leaf);
+          S.nodeMap[leaf.id] = { data: leaf, type: 'leaf', block: block, group: g };
+        });
+      });
+    });
+  }
+
+  /* ---------- 筛选 ---------- */
+  function matchFilter(leaf) {
+    var m = mastery(leaf.id);
+    if (S.filter === 'star3') return leaf.star >= 3;
+    if (S.filter === 'weak') return m.level !== 'good';
+    if (S.filter === 'mastered') return m.level === 'good';
+    return true;
+  }
+  function matchQuery(leaf) {
+    var q = S.query.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [leaf.t, leaf.era, leaf.sum, leaf.tip || '', leaf.pts.join(' '), leaf.qs.map(function (x) { return x.q; }).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+  function visibleGroups() {
+    var out = [];
+    ROOT.forEach(function (block) {
+      var gs = [];
+      block.children.forEach(function (g) {
+        var ls = g.children.filter(function (l) { return matchFilter(l) && matchQuery(l); });
+        if (ls.length) gs.push({ group: g, leaves: ls });
+      });
+      if (gs.length) out.push({ block: block, groups: gs });
+    });
+    return out;
+  }
+
+  /* ---------- 渲染：顶栏 ---------- */
+  function renderStats() {
+    var c = counts();
+    var tot = S.state.answered;
+    var acc = tot ? Math.round(S.state.correct / tot * 100) : 0;
+    $('#stats').innerHTML = '' +
+      '<div class="stat"><b>' + S.leaves.length + '</b><span>知识点</span></div>' +
+      '<div class="stat"><b>' + c.seen + '</b><span>已浏览</span></div>' +
+      '<div class="stat"><b>' + (tot ? acc + '%' : '—') + '</b><span>答题正确率</span></div>' +
+      '<div class="stat"><b>' + c.good + '</b><span>熟练掌握</span></div>';
+    var mc = $('#mcount');
+    if (mc) { mc.textContent = c.pendingMistakes; mc.style.display = c.pendingMistakes ? 'inline-flex' : 'none'; }
+  }
+  function renderLevel() {
+    var lv = levelInfo(S.state.xp);
+    $('#levelbox').innerHTML = '' +
+      '<div class="lvl-top"><span class="lvl-icon">' + lv.cur.icon + '</span><b>' + lv.cur.name + '</b>' +
+      '<span class="lvl-xp">' + S.state.xp + (lv.next ? ' / ' + lv.next.xp : '') + ' XP</span></div>' +
+      '<div class="lvl-bar"><i style="width:' + lv.pct + '%"></i></div>';
+  }
+  function renderTabs() {
+    document.querySelectorAll('.vtab').forEach(function (b) { b.classList.toggle('on', b.dataset.view === S.view || (S.view === 'node' && b.dataset.view === 'tree')); });
+  }
+
+  /* ---------- 渲染：知识树 ---------- */
+  function renderTree() {
+    var data = visibleGroups();
+    var host = $('#tree');
+    var keepTop = host.scrollTop;
+    if (!data.length) {
+      host.innerHTML = '<div class="empty-tree">没有匹配的知识点。<br>换个关键词，或把筛选调回“全部”。</div>';
+      return;
+    }
+    var html = '';
+    data.forEach(function (b) {
+      var blockOpen = !S.collapsed['B:' + b.block.id];
+      var leafCount = 0;
+      b.groups.forEach(function (x) { leafCount += x.leaves.length; });
+      html += '<div class="t-block' + (blockOpen ? '' : ' closed') + '">';
+      html += '<button class="t-blockhead" data-toggle="B:' + b.block.id + '">' +
+        '<span class="caret">▾</span><span class="t-blockname">' + b.block.icon + ' ' + esc(b.block.t) + '</span>' +
+        '<span class="t-count">' + leafCount + '</span></button>';
+      html += '<div class="t-blockbody">';
+      b.groups.forEach(function (x) {
+        var gOpen = !S.collapsed['G:' + x.group.id];
+        var gEntry = S.groupMap[x.group.id];
+        html += '<div class="t-group' + (gOpen ? '' : ' closed') + '">';
+        html += '<button class="t-grouphead" data-toggle="G:' + x.group.id + '">' +
+          '<span class="caret">▾</span><span class="t-groupname">' + (gEntry ? gEntry.icon : '📌') + ' ' + esc(x.group.t) + '</span>' +
+          '<span class="t-era">' + esc(x.group.era) + '</span></button>';
+        html += '<ul class="t-leaves">';
+        x.leaves.forEach(function (l) {
+          var m = mastery(l.id);
+          var active = S.sel === l.id ? ' active' : '';
+          html += '<li class="t-leaf' + active + '" data-id="' + l.id + '">' +
+            '<span class="dot dot-' + m.level + '"></span>' +
+            '<span class="t-name">' + esc(l.t) + '</span>' +
+            '<span class="t-star s' + l.star + '" title="' + starLabel(l.star) + '">' + stars(l.star) + '</span>' +
+            '</li>';
+        });
+        html += '</ul></div>';
+      });
+      html += '</div></div>';
+    });
+    host.innerHTML = html;
+    host.scrollTop = keepTop;
+  }
+
+  /* ---------- 渲染：闯关地图 ---------- */
+  function nextLevelEntry() {
+    for (var i = 0; i < S.groups.length; i++) {
+      var rec = S.state.levels[S.groups[i].data.id];
+      if (!rec || !rec.stars) return S.groups[i];
+    }
+    for (var j = 0; j < S.groups.length; j++) {
+      var r2 = S.state.levels[S.groups[j].data.id];
+      if (r2 && r2.stars < 3) return S.groups[j];
+    }
+    return S.groups[0];
+  }
+  function renderMap() {
+    var host = $('#detail');
+    var c = counts();
+    var lv = levelInfo(S.state.xp);
+    var tot = S.state.answered;
+    var acc = tot ? Math.round(S.state.correct / tot * 100) : 0;
+    var nextG = nextLevelEntry();
+
+    var html = '' +
+      '<div class="map-hero">' +
+      '<div>' +
+      '<p class="map-kicker">闯关模式 · 共 16 关</p>' +
+      '<h1>从元谋人打到世界多极化，一关一关啃下来</h1>' +
+      '<p class="map-sub">每关抽 6 道题：正确率 ≥80% 得 ★★★，≥60% 得 ★★，≥40% 得 ★。答对加成长值，连对还有额外加成；答错当场给解析，并把该知识点自动标成“薄弱”。</p>' +
+      '<div class="hero-actions">' +
+      '<button class="btn primary big" data-act="continue">▶ 继续闯关：' + esc(nextG.data.t) + '</button>' +
+      '<button class="btn big" data-act="random-node">🎲 随机抽个考点</button>' +
+      '</div></div>' +
+      '<div class="map-stats">' +
+      '<div class="mstat"><b>' + c.cleared + '/16</b><span>已通关</span></div>' +
+      '<div class="mstat"><b>' + acc + '%</b><span>答题正确率</span></div>' +
+      '<div class="mstat"><b>' + S.state.bestStreak + '</b><span>最佳连击</span></div>' +
+      '<div class="mstat"><b>' + lv.cur.icon + '</b><span>' + lv.cur.name + '</span></div>' +
+      '</div></div>';
+
+    ROOT.forEach(function (block) {
+      var gs = S.groups.filter(function (g) { return g.block.id === block.id; });
+      var cleared = 0, good = 0, total = 0;
+      gs.forEach(function (g) {
+        var rec = S.state.levels[g.data.id];
+        if (rec && rec.stars > 0) cleared++;
+        g.leaves.forEach(function (l) { total++; if (mastery(l.id).level === 'good') good++; });
+      });
+      html += '<section class="map-block">' +
+        '<div class="mb-head"><span class="mb-icon">' + block.icon + '</span><h3>' + esc(block.t) + '</h3>' +
+        '<span class="mb-era">' + esc(block.era) + '</span>' +
+        '<span class="mb-prog">通关 ' + cleared + '/' + gs.length + ' · 熟练 ' + good + '/' + total + '</span></div>' +
+        '<div class="lv-grid">';
+      gs.forEach(function (g) {
+        var rec = S.state.levels[g.data.id] || { stars: 0, acc: 0, plays: 0 };
+        var goodN = 0;
+        g.leaves.forEach(function (l) { if (mastery(l.id).level === 'good') goodN++; });
+        var pct = Math.round(goodN / g.leaves.length * 100);
+        html += '<div class="lv-card' + (rec.stars > 0 ? ' done' : '') + '">' +
+          '<div class="lv-top"><span class="lv-no">第 ' + g.index + ' 关</span><span class="lv-icon">' + g.icon + '</span>' +
+          '<span class="lv-stars" title="闯关评级">' + levelStars(rec.stars) + '</span></div>' +
+          '<h4>' + esc(g.data.t) + '</h4>' +
+          '<div class="lv-era">' + esc(g.data.era) + '</div>' +
+          '<div class="lv-meta">' + g.leaves.length + ' 个知识点 · 熟练 ' + goodN + (rec.plays ? ' · 最高 ' + rec.acc + '%' : '') + '</div>' +
+          '<div class="lv-prog"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="lv-btns">' +
+          '<button class="btn primary sm" data-act="level-quiz" data-group="' + g.data.id + '">开始闯关</button>' +
+          '<button class="btn ghost sm" data-act="level-open" data-group="' + g.data.id + '">看考点</button>' +
+          '</div></div>';
+      });
+      html += '</div></section>';
+    });
+    host.innerHTML = html;
+  }
+
+  /* ---------- 渲染：节点详情 ---------- */
+  function renderDetail() {
+    if (S.view === 'map') { renderMap(); return; }
+    if (!S.sel) S.sel = S.leaves[0].id;
+    var host = $('#detail');
+    var n = S.nodeMap[S.sel];
+    if (!n || n.type !== 'leaf') { S.sel = S.leaves[0].id; n = S.nodeMap[S.sel]; }
+    var leaf = n.data;
+    var m = mastery(leaf.id);
+    var idx = leaf._idx;
+    var prev = idx > 0 ? S.leaves[idx - 1] : null;
+    var next = idx < S.leaves.length - 1 ? S.leaves[idx + 1] : null;
+
+    var ptsHtml = leaf.pts.map(function (p) {
+      var isExam = p.charAt(0) === '★';
+      var text = isExam ? p.slice(1) : p;
+      return '<li class="' + (isExam ? 'exam' : '') + '">' + (isExam ? '<span class="badge-exam">中考重点</span>' : '') + rich(text) + '</li>';
+    }).join('');
+
+    var relHtml = '';
+    if (leaf.rel && leaf.rel.length) {
+      relHtml = '<div class="sec"><h3>关联知识点</h3><div class="rels">' +
+        leaf.rel.map(function (r) {
+          return '<button class="rel-chip" data-jump="' + r[0] + '"><span class="rel-title">' + esc(S.nodeMap[r[0]].data.t) + '</span><span class="rel-why">' + esc(r[1]) + '</span></button>';
+        }).join('') + '</div></div>';
+    }
+
+    host.innerHTML = '' +
+      '<div class="crumb"><button class="backmap" data-act="view" data-view="map">← 闯关地图</button><i>/</i><span>' + leaf._block.icon + ' ' + esc(leaf._block.t) + '</span><i>/</i><span>' + esc(leaf._group.t) + '</span><i>/</i><span class="crumb-cur">第 ' + (idx + 1) + ' 节</span></div>' +
+      '<div class="detail-head">' +
+      '<div>' +
+      '<h2>' + esc(leaf.t) + '</h2>' +
+      '<div class="meta"><span class="era">🕰 ' + esc(leaf.era) + '</span>' +
+      '<span class="star-tag s' + leaf.star + '">' + stars(leaf.star) + ' ' + starLabel(leaf.star) + '</span>' +
+      '<span class="mastery-tag m-' + m.level + '">' + m.label + (m.tot ? '（' + Math.round(m.acc * 100) + '% · ' + m.tot + '题）' : '') + '</span>' +
+      '</div></div>' +
+      '<div class="detail-actions">' +
+      '<button class="btn primary" data-act="practice-node">⚔️ 随堂练习（' + leaf.qs.length + '题）</button>' +
+      '</div></div>' +
+      '<p class="summary">' + rich(leaf.sum) + '</p>' +
+      '<div class="sec"><h3>核心考点</h3><ul class="points">' + ptsHtml + '</ul></div>' +
+      (leaf.tip ? '<div class="tipbox"><b>💡 易错点拨</b><p>' + rich(leaf.tip) + '</p></div>' : '') +
+      relHtml +
+      '<div class="pager">' +
+      (prev ? '<button class="btn ghost" data-jump="' + prev.id + '">← ' + esc(prev.t) + '</button>' : '<span></span>') +
+      (next ? '<button class="btn ghost right" data-jump="' + next.id + '">' + esc(next.t) + ' →</button>' : '<span></span>') +
+      '</div>';
+  }
+
+  /* ---------- 选中节点 ---------- */
+  function selectNode(id, opts) {
+    var n = S.nodeMap[id];
+    if (!n || n.type === 'block') return;
+    if (n.type === 'group') { toggleGroup('G:' + id); return; }
+    S.view = 'node';
+    S.sel = id;
+    pget(id).seen = true;
+    saveProgress();
+    delete S.collapsed['B:' + n.block.id];
+    delete S.collapsed['G:' + n.group.id];
+    checkBadges();
+    renderAll();
+    if (!opts || !opts.noScroll) {
+      var el = $('#detail'); if (el) el.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    var li = document.querySelector('.t-leaf[data-id="' + id + '"]');
+    if (li && li.scrollIntoView) li.scrollIntoView({ block: 'nearest' });
+  }
+  function toggleGroup(key) { S.collapsed[key] = !S.collapsed[key]; renderTree(); }
+  function renderAll() { renderStats(); renderLevel(); renderTabs(); renderTree(); renderDetail(); }
+
+  /* ---------- 成就 / 提示 ---------- */
+  function toast(icon, title, desc) {
+    var box = $('#toasts');
+    if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.className = 'toasts'; document.body.appendChild(box); }
+    var d = document.createElement('div');
+    d.className = 'toast';
+    d.innerHTML = '<span class="ti">' + icon + '</span><div><b>' + esc(title) + '</b><span>' + esc(desc || '') + '</span></div>';
+    while (box.children.length >= 3) box.removeChild(box.firstChild);
+    box.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 4000);
+  }
+  function checkBadges() {
+    var s = S.state, c = counts(), got = false;
+    BADGES.forEach(function (b) {
+      if (!s.badges[b.id] && b.chk(s, c)) {
+        s.badges[b.id] = 1;
+        got = true;
+        toast(b.icon, '解锁成就 · ' + b.name, b.desc);
+      }
+    });
+    if (got) saveProgress();
+  }
+
+  /* ---------- 测试引擎 ---------- */
+  function poolFor(scope) {
+    var pool = [];
+    if (scope === 'mistakes') {
+      Object.keys(S.state.mistakes || {}).forEach(function (k) {
+        var m = S.state.mistakes[k];
+        if (!m || m.mastered) return;
+        var ent = S.nodeMap[m.leaf];
+        if (!ent || ent.type !== 'leaf' || !ent.data.qs[m.qi]) return;
+        pool.push({ leaf: ent.data, q: ent.data.qs[m.qi], qi: m.qi });
+      });
+      return pool;
+    }
+    S.leaves.forEach(function (l) {
+      if (!matchScope(l, scope)) return;
+      l.qs.forEach(function (q, i) { pool.push({ leaf: l, q: q, qi: i }); });
+    });
+    return pool;
+  }
+  function matchScope(l, scope) {
+    if (scope === 'all' || scope === 'retry') return true;
+    if (scope === 'cna') return l._block.id === 'cn-ancient';
+    if (scope === 'cnm') return l._block.id === 'cn-modern';
+    if (scope === 'cnc') return l._block.id === 'cn-contemp';
+    if (scope === 'world') return l._block.id === 'world';
+    if (scope === 'star3') return l.star >= 3;
+    if (scope === 'weak') return mastery(l.id).level !== 'good';
+    if (scope === 'node') return l.id === S.sel;
+    if (scope.indexOf('node:') === 0) return l.id === scope.slice(5);
+    if (scope.indexOf('group:') === 0) return l._group.id === scope.slice(6);
+    return true;
+  }
+  function scopeLabel(scope) {
+    var map = { all: '全部知识点', cna: '中国古代史', cnm: '中国近代史', cnc: '中国现代史', world: '世界史', star3: '仅中考高频（★★★）', weak: '未掌握知识点', node: '本节知识点', retry: '错题重练', mistakes: '错题本（待攻克）' };
+    if (scope.indexOf('node:') === 0) return S.nodeMap[scope.slice(5)].data.t;
+    if (scope.indexOf('group:') === 0) {
+      var g = S.groupMap[scope.slice(6)];
+      return g ? '第 ' + g.index + ' 关 · ' + g.data.t : '闯关';
+    }
+    return map[scope] || '全部知识点';
+  }
+
+  function openQuizSetup(scope) {
+    scope = scope || 'all';
+    S.quiz = { view: 'setup', scope: scope, count: 10 };
+    renderQuiz();
+    showMask();
+  }
+  function openBadges() {
+    S.quiz = { view: 'badges' };
+    renderQuiz();
+    showMask();
+  }
+  function openMistakes() {
+    S.quiz = { view: 'mistakes' };
+    renderQuiz();
+    showMask();
+  }
+  function collectMistakes() {
+    var st = S.state, pending = [], mastered = [];
+    Object.keys(st.mistakes || {}).forEach(function (k) {
+      var m = st.mistakes[k]; if (!m) return;
+      var ent = S.nodeMap[m.leaf];
+      if (!ent || ent.type !== 'leaf' || !ent.data.qs[m.qi]) return;
+      (m.mastered ? mastered : pending).push({ k: k, m: m, leaf: ent.data, q: ent.data.qs[m.qi] });
+    });
+    pending.sort(function (a, b) { return b.m.t - a.m.t; });
+    mastered.sort(function (a, b) { return b.m.t - a.m.t; });
+    return { pending: pending, mastered: mastered };
+  }
+  function renderMistakes(box) {
+    var col = collectMistakes();
+    var pending = col.pending, mastered = col.mastered;
+    var tab = S.mistakeFilter || 'pending';
+    var list = tab === 'pending' ? pending : mastered;
+    var rows = list.map(function (x) {
+      var right = 'ABCD'.charAt(x.q.a) + '. ' + x.q.o[x.q.a];
+      var mark;
+      if (x.m.mastered) mark = '<span class="mk-tag">✓ 已掌握</span>';
+      else {
+        var dots = '';
+        for (var i = 0; i < 3; i++) dots += i < x.m.streak ? '●' : '○';
+        mark = '<span class="mk-dots" title="连续答对次数">' + dots + ' ' + x.m.streak + '/3</span>';
+      }
+      return '<div class="mk-item' + (x.m.mastered ? ' done' : '') + '">' +
+        '<div class="mk-top"><button class="link" data-jump="' + x.leaf.id + '">' + esc(x.leaf.t) + '</button>' +
+        '<span class="mk-meta">错 ' + (x.m.w || 1) + ' 次</span>' + mark + '</div>' +
+        '<div class="mk-q">' + rich(x.q.q) + '</div>' +
+        '<div class="mk-a">正确答案：' + rich(right) + '</div>' +
+        '<div class="mk-ex">' + rich(x.q.ex) + '</div>' +
+        '</div>';
+    }).join('');
+    var emptyText = tab === 'pending'
+      ? '没有待攻克的错题。做几套题试试，答错的题会自动收进来。'
+      : '还没有攻克的错题。同一道错题连续答对 3 次，就会出现在这里。';
+    box.innerHTML = '<div class="qz-head"><h2>📕 错题本</h2><button class="icon-btn" data-act="close-quiz">✕</button></div>' +
+      '<div class="qz-body">' +
+      '<div class="mk-stats">' +
+      '<div class="bstat"><b>' + pending.length + '</b><span>待攻克</span></div>' +
+      '<div class="bstat"><b>' + mastered.length + '</b><span>已掌握</span></div>' +
+      '<div class="bstat"><b>' + (pending.length + mastered.length) + '</b><span>错题总数</span></div>' +
+      '</div>' +
+      '<p class="qz-pool">规则：同一道错题<b>连续答对 3 次</b>自动标为“已掌握”，每次攻克再奖励 +20 XP；中途答错一次，连对次数清零重来。先看解析再刷题，比蒙答案快得多。</p>' +
+      '<div class="mk-tabs">' +
+      '<button class="scope-btn' + (tab === 'pending' ? ' on' : '') + '" data-act="mistake-tab" data-tab="pending">待攻克 ' + pending.length + '</button>' +
+      '<button class="scope-btn' + (tab === 'mastered' ? ' on' : '') + '" data-act="mistake-tab" data-tab="mastered">已掌握 ' + mastered.length + '</button>' +
+      '</div>' +
+      '<div class="mk-list">' + (rows || '<div class="mk-empty">' + emptyText + '</div>') + '</div>' +
+      '<div class="qz-foot">' +
+      '<button class="btn ghost" data-act="clear-mistakes">清空错题本</button>' +
+      '<button class="btn primary" data-act="quiz-mistakes"' + (pending.length ? '' : ' disabled') + '>🎯 刷错题（' + pending.length + ' 题）</button>' +
+      '</div></div>';
+  }
+  function startLevelQuiz(gid) {
+    showMask();
+    beginQuiz('group:' + gid, 6);
+  }
+  function beginQuiz(scope, count) {
+    var pool = poolFor(scope);
+    if (!pool.length) { alert('该范围内暂时没有题目。'); return; }
+    var picked = shuffle(pool);
+    if (count && count < picked.length) picked = picked.slice(0, count);
+    S.quiz = {
+      view: 'run', scope: scope, items: picked, i: 0,
+      picked: null, answered: false, wrong: [], rightCount: 0, startAt: Date.now(),
+      record: /^group:/.test(scope), finished: false
+    };
+    renderQuiz();
+  }
+  function prepareQuestion(item) {
+    var order = shuffle(item.q.o.map(function (_, i) { return i; }));
+    var opts = order.map(function (oi) { return item.q.o[oi]; });
+    var ans = order.indexOf(item.q.a);
+    return { opts: opts, ans: ans };
+  }
+
+  function renderQuiz() {
+    var q = S.quiz;
+    var box = $('#quizbox');
+    if (!q) { box.innerHTML = ''; return; }
+
+    if (q.view === 'setup') {
+      var pal = poolFor(q.scope).length;
+      box.innerHTML = '<div class="qz-head"><h2>🎯 测试熟练程度</h2><button class="icon-btn" data-act="close-quiz">✕</button></div>' +
+        '<div class="qz-body">' +
+        '<p class="qz-label">测试范围</p>' +
+        '<div class="scope-grid">' +
+        [['all', '全部'], ['cna', '中国古代史'], ['cnm', '中国近代史'], ['cnc', '中国现代史'], ['world', '世界史'], ['star3', '仅三星高频'], ['weak', '未掌握']].map(function (s) {
+          return '<button class="scope-btn' + (q.scope === s[0] ? ' on' : '') + '" data-act="pick-scope" data-scope="' + s[0] + '">' + s[1] + '</button>';
+        }).join('') + '</div>' +
+        '<p class="qz-label">题目数量</p>' +
+        '<div class="scope-grid">' +
+        [10, 20, 30, 0].map(function (c) {
+          return '<button class="scope-btn' + (q.count === c ? ' on' : '') + '" data-act="pick-count" data-count="' + c + '">' + (c === 0 ? '全部' : c + ' 题') + '</button>';
+        }).join('') + '</div>' +
+        '<p class="qz-pool">当前范围可用题目：<b>' + pal + '</b> 道。答对一题 +10 XP，三星高频题再 +5，连对 3 题起还有连击奖励。</p>' +
+        '<button class="btn primary big block" data-act="go-quiz">开始测试</button></div>';
+      return;
+    }
+
+    if (q.view === 'mistakes') { renderMistakes(box); return; }
+
+    if (q.view === 'badges') {
+      var s = S.state, c = counts();
+      var got = BADGES.filter(function (b) { return s.badges[b.id]; }).length;
+      var tot2 = s.answered, acc0 = tot2 ? Math.round(s.correct / tot2 * 100) : 0;
+      box.innerHTML = '<div class="qz-head"><h2>🏅 成就与战绩</h2><button class="icon-btn" data-act="close-quiz">✕</button></div>' +
+        '<div class="qz-body">' +
+        '<div class="bstats">' +
+        '<div class="bstat"><b>' + s.xp + '</b><span>成长值 XP</span></div>' +
+        '<div class="bstat"><b>' + c.good + '</b><span>熟练掌握</span></div>' +
+        '<div class="bstat"><b>' + c.cleared + '/16</b><span>通关时期</span></div>' +
+        '<div class="bstat"><b>' + (tot2 ? acc0 + '%' : '—') + '</b><span>正确率</span></div>' +
+        '<div class="bstat"><b>' + s.bestStreak + '</b><span>最佳连击</span></div>' +
+        '</div>' +
+        '<p class="qz-label">成就 ' + got + ' / ' + BADGES.length + '</p>' +
+        '<div class="badge-grid">' + BADGES.map(function (b) {
+          var ok = !!s.badges[b.id];
+          return '<div class="bg-item' + (ok ? ' got' : '') + '"><span class="bg-ic">' + b.icon + '</span><div><b>' + b.name + '</b><span>' + b.desc + (ok ? ' · 已解锁' : '') + '</span></div></div>';
+        }).join('') + '</div></div>';
+      return;
+    }
+
+    if (q.view === 'run') {
+      var item = q.items[q.i];
+      if (q.picked === null) q.picked = prepareQuestion(item);
+      var pk = q.picked;
+      var prog = Math.round(q.i / q.items.length * 100);
+      var optsHtml = pk.opts.map(function (o, k) {
+        var cls = '';
+        if (q.answered) {
+          if (k === pk.ans) cls = ' correct';
+          else if (k === q.choose) cls = ' wrong';
+        }
+        return '<button class="opt' + cls + '" data-act="answer" data-k="' + k + '"' + (q.answered ? ' disabled' : '') + '>' +
+          '<span class="opt-key">' + 'ABCD'.charAt(k) + '</span><span class="opt-text">' + rich(o) + '</span></button>';
+      }).join('');
+
+      var fb = '';
+      if (q.answered) {
+        var ok = q.choose === pk.ans;
+        fb = '<div class="feedback ' + (ok ? 'ok' : 'no') + '">' +
+          '<div class="fb-title">' + (ok ? '✓ 答对了' + (q._combo >= 3 ? '　🔥 连对 ' + q._combo + ' 题！' : '') : '✗ 答错了，正确答案是 ' + 'ABCD'.charAt(pk.ans)) + '</div>' +
+          '<div class="fb-ex"><b>解析：</b>' + rich(item.q.ex) + '</div>' +
+          '<div class="fb-src">出处：<button class="link" data-jump="' + item.leaf.id + '">' + esc(item.leaf.t) + '</button> · ' + esc(item.leaf.era) + '</div>' +
+          '</div>';
+      }
+      var comboTag = (!q.answered && S.state.streak >= 2) ? '<span class="qz-combo">🔥 连对 ' + S.state.streak + '</span>' : '';
+      var pop = (q.answered && q._gain > 0) ? '<div class="xp-pop">+' + q._gain + ' XP</div>' : '';
+
+      box.innerHTML = '' +
+        '<div class="qz-head"><div class="qz-title">' + esc(scopeLabel(q.scope)) + ' · 第 ' + (q.i + 1) + '/' + q.items.length + ' 题' + comboTag + '</div>' +
+        '<div class="qz-tools"><span class="qz-score">答对 ' + q.rightCount + '</span><button class="icon-btn" data-act="close-quiz">✕</button></div></div>' +
+        '<div class="qz-bar"><i style="width:' + prog + '%"></i></div>' +
+        pop +
+        '<div class="qz-body">' +
+        '<div class="qz-q">' + rich(item.q.q) + '</div>' +
+        '<div class="opts">' + optsHtml + '</div>' +
+        fb +
+        '<div class="qz-foot">' +
+        '<span class="qz-hint">' + (q.answered ? '按 Enter 进入下一题' : '点击选项，或按 1–4 / A–D') + '</span>' +
+        '<button class="btn primary" data-act="next-q"' + (q.answered ? '' : ' disabled') + '>' + (q.i === q.items.length - 1 ? '查看结果' : '下一题 →') + '</button>' +
+        '</div></div>';
+      return;
+    }
+
+    if (q.view === 'result') {
+      var total = q.items.length;
+      var acc2 = Math.round(q.rightCount / total * 100);
+      var dur = Math.max(1, Math.round((Date.now() - q.startAt) / 1000));
+      var ringColor = acc2 >= 80 ? 'var(--good)' : acc2 >= 60 ? 'var(--warn)' : 'var(--bad)';
+      var wrongHtml;
+      if (q.wrong.length) {
+        wrongHtml = '<p class="qz-label">错题回顾（已存入错题本，连续答对 3 次即掌握；点击标题回看知识点）</p><div class="wrong-list">' +
+          q.wrong.map(function (w) {
+            return '<div class="wrong-item"><button class="link" data-jump="' + w.leaf.id + '">' + esc(w.leaf.t) + '</button>' +
+              '<div class="wq">' + rich(w.q.q) + '</div>' +
+              '<div class="wa">正确答案：' + 'ABCD'.charAt(w.ans) + '. ' + rich(w.opts[w.ans]) + '</div>' +
+              '<div class="we">' + rich(w.q.ex) + '</div></div>';
+          }).join('') + '</div>';
+      } else {
+        wrongHtml = '<div class="allright">🎉 全部答对！这组知识点可以放心标成“熟练”。</div>';
+      }
+      var advice = acc2 >= 80 ? '稳。下一个目标：把范围切到“未掌握”，清理前面的欠账。' : acc2 >= 60 ? '框架有了，细节还松。把错题涉及的知识点重读一遍，再原范围刷一次。' : '地基不稳。先回知识树，把三星考点的“中考重点”条目逐条读一遍，再回来打。';
+      var gEntry = q.record ? S.groupMap[q.scope.slice(6)] : null;
+      var lvHtml = '';
+      if (gEntry) {
+        var rec = S.state.levels[gEntry.data.id] || { stars: 0, acc: 0 };
+        lvHtml = '<div class="lv-result">' + (q.newStars > 0 ? '🎊 新评级！' : '本关评级：') +
+          '<span class="rstars">' + levelStars(q.resultStars || 0) + '</span>　历史最高 <span class="rstars">' + levelStars(rec.stars) + '</span>' +
+          (q.newStars > 0 ? '　第 ' + gEntry.index + ' 关已记入战绩' : '') + '</div>';
+      }
+
+      box.innerHTML = '' +
+        '<div class="qz-head"><h2>' + (gEntry ? '第 ' + gEntry.index + ' 关 · ' : '') + '测试结果</h2><button class="icon-btn" data-act="close-quiz">✕</button></div>' +
+        '<div class="qz-body">' +
+        '<div class="result-top">' +
+        '<div class="ring" style="background:conic-gradient(' + ringColor + ' ' + acc2 + '%, var(--line) 0)"><div class="ring-in"><b>' + acc2 + '%</b><span>' + q.rightCount + '/' + total + '</span></div></div>' +
+        '<div class="result-txt"><h3>' + (acc2 >= 80 ? '表现优秀' : acc2 >= 60 ? '基本过关' : '需要补强') + '</h3>' +
+        '<p>范围：' + esc(scopeLabel(q.scope)) + '　用时约 ' + dur + ' 秒</p><p>' + advice + '</p>' + lvHtml + '</div>' +
+        '</div>' +
+        wrongHtml +
+        '<div class="qz-foot center">' +
+        (q.wrong.length ? '<button class="btn" data-act="retry-wrong">只重做错题（' + q.wrong.length + '）</button>' : '') +
+        '<button class="btn" data-act="requiz">同范围再来一次</button>' +
+        (q.scope === 'mistakes' && collectMistakes().pending.length ? '<button class="btn" data-act="quiz-mistakes">再刷一轮错题（' + collectMistakes().pending.length + '）</button>' : '') +
+        (q.record ? '<button class="btn" data-act="next-level">挑战下一关 →</button>' : '') +
+        '<button class="btn primary" data-act="close-quiz">返回</button>' +
+        '</div></div>';
+      return;
+    }
+  }
+
+  function finishQuiz(q) {
+    if (q.finished) return;
+    q.finished = true;
+    var total = q.items.length;
+    var acc = Math.round(q.rightCount / total * 100);
+    if (q.record) {
+      var gid = q.scope.slice(6);
+      var starsN = acc >= 80 ? 3 : acc >= 60 ? 2 : acc >= 40 ? 1 : 0;
+      var rec = S.state.levels[gid] || (S.state.levels[gid] = { stars: 0, acc: 0, plays: 0 });
+      rec.plays++;
+      if (acc > rec.acc) rec.acc = acc;
+      q.resultStars = starsN;
+      q.newStars = 0;
+      if (starsN > rec.stars) { q.newStars = starsN; rec.stars = starsN; }
+    }
+    if (total >= 5 && acc === 100) S.state.perfectRuns = (S.state.perfectRuns || 0) + 1;
+    saveProgress();
+    checkBadges();
+  }
+
+  function answer(k) {
+    var q = S.quiz;
+    if (!q || q.view !== 'run' || q.answered) return;
+    var item = q.items[q.i];
+    q.choose = k;
+    q.answered = true;
+    if (k === q.picked.ans) {
+      var st = S.state;
+      var before = levelInfo(st.xp).i;
+      var base = 10 + (item.leaf.star === 3 ? 5 : 0);
+      var combo = st.streak + 1;
+      var comboBonus = combo >= 5 ? 10 : combo >= 3 ? 5 : 0;
+      var gain = base + comboBonus;
+      st.xp += gain;
+      st.streak = combo;
+      if (combo > st.bestStreak) st.bestStreak = combo;
+      st.correct++;
+      st.answered++;
+      pget(item.leaf.id).r++;
+      q.rightCount++;
+      var mm = S.state.mistakes[item.leaf.id + '#' + item.qi];
+      if (mm && !mm.mastered) {
+        mm.streak++;
+        mm.t = Date.now();
+        if (mm.streak >= 3) {
+          mm.mastered = true;
+          S.state.xp += 20;
+          gain += 20;
+          toast('✅', '错题已攻克', '「' + item.leaf.t + '」这道题连对 3 次，已移入“已掌握”，+20 XP');
+        }
+      }
+      q._gain = gain; q._combo = combo;
+      if (levelInfo(st.xp).i > before) {
+        var nl = levelInfo(st.xp).cur;
+        toast('🎉', '升级！' + nl.icon + ' ' + nl.name, '当前成长值 ' + st.xp + ' XP');
+      }
+    } else {
+      S.state.answered++;
+      S.state.streak = 0;
+      pget(item.leaf.id).w++;
+      q._gain = 0; q._combo = 0;
+      q.wrong.push({ leaf: item.leaf, q: item.q, qi: item.qi, opts: q.picked.opts, ans: q.picked.ans });
+      var mkKey = item.leaf.id + '#' + item.qi;
+      var mk = S.state.mistakes[mkKey];
+      if (!mk) mk = S.state.mistakes[mkKey] = { leaf: item.leaf.id, qi: item.qi, w: 0, streak: 0, mastered: false, t: 0 };
+      mk.w++; mk.streak = 0; mk.mastered = false; mk.t = Date.now();
+    }
+    pget(item.leaf.id).seen = true;
+    saveProgress();
+    checkBadges();
+    renderQuiz();
+    renderStats();
+    renderLevel();
+    renderTree();
+    if (S.view === 'node') renderDetail();
+  }
+
+  function nextQuestion() {
+    var q = S.quiz;
+    if (!q || q.view !== 'run' || !q.answered) return;
+    if (q.i === q.items.length - 1) {
+      q.view = 'result';
+      finishQuiz(q);
+      renderQuiz();
+      return;
+    }
+    q.i++;
+    q.answered = false;
+    q.choose = null;
+    q._gain = 0;
+    q.picked = prepareQuestion(q.items[q.i]);
+    renderQuiz();
+  }
+
+  function retryWrong() {
+    var q = S.quiz;
+    if (!q || !q.wrong || !q.wrong.length) return;
+    var items = q.wrong.map(function (w) { return { leaf: w.leaf, q: w.q, qi: w.qi || 0 }; });
+    S.quiz = { view: 'run', scope: 'retry', items: items, i: 0, picked: null, answered: false, wrong: [], rightCount: 0, startAt: Date.now(), record: false, finished: false };
+    renderQuiz();
+  }
+
+  function showMask() { $('#mask').classList.add('show'); document.body.classList.add('no-scroll'); }
+  function closeQuiz() { S.quiz = null; hideMask(); renderAll(); }
+  function hideMask() { $('#mask').classList.remove('show'); document.body.classList.remove('no-scroll'); }
+
+  /* ---------- 事件 ---------- */
+  function bind() {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-act],[data-toggle],[data-id],[data-jump]');
+      if (!t) {
+        if (e.target.id === 'mask') { closeQuiz(); }
+        return;
+      }
+      if (t.dataset.toggle) { toggleGroup(t.dataset.toggle); return; }
+      if (t.dataset.jump) {
+        var jid = t.dataset.jump;
+        if (t.closest('#mask')) { S.quiz = null; hideMask(); }
+        selectNode(jid);
+        renderAll();
+        return;
+      }
+      if (t.dataset.id && t.classList.contains('t-leaf')) { selectNode(t.dataset.id); return; }
+      var act = t.dataset.act;
+      if (!act) return;
+
+      if (act === 'view') {
+        S.view = t.dataset.view;
+        if (S.view === 'tree' && !S.sel) S.sel = S.leaves[0].id;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      else if (act === 'level-quiz') { startLevelQuiz(t.dataset.group); }
+      else if (act === 'level-open') {
+        var ge = S.groupMap[t.dataset.group];
+        if (ge) selectNode(ge.leaves[0].id);
+      }
+      else if (act === 'continue') { startLevelQuiz(nextLevelEntry().data.id); }
+      else if (act === 'next-level') {
+        var cur = S.quiz && S.quiz.scope.indexOf('group:') === 0 ? S.quiz.scope.slice(6) : null;
+        var g = nextLevelEntry();
+        if (cur && S.groupMap[cur]) {
+          var idx = S.groupMap[cur].index;
+          var after = S.groups.filter(function (x) { return x.index > idx; })[0];
+          if (after) g = after;
+        }
+        S.quiz = null; hideMask();
+        startLevelQuiz(g.data.id);
+      }
+      else if (act === 'random-node') {
+        var cands = S.leaves.filter(function (l) { return mastery(l.id).level !== 'good'; });
+        if (!cands.length) cands = S.leaves;
+        selectNode(cands[Math.floor(Math.random() * cands.length)].id);
+      }
+      else if (act === 'open-quiz') { openQuizSetup(t.dataset.scope || 'all'); }
+      else if (act === 'open-badges') { openBadges(); }
+      else if (act === 'open-mistakes') { openMistakes(); }
+      else if (act === 'mistake-tab') { S.mistakeFilter = t.dataset.tab; renderQuiz(); }
+      else if (act === 'quiz-mistakes') { beginQuiz('mistakes', 0); }
+      else if (act === 'clear-mistakes') {
+        if (confirm('清空错题本？已掌握的记录也会一并清除。')) {
+          S.state.mistakes = {};
+          saveProgress();
+          renderStats();
+          renderQuiz();
+        }
+      }
+      else if (act === 'close-quiz') { closeQuiz(); }
+      else if (act === 'pick-scope') { S.quiz.scope = t.dataset.scope; renderQuiz(); }
+      else if (act === 'pick-count') { S.quiz.count = parseInt(t.dataset.count, 10); renderQuiz(); }
+      else if (act === 'go-quiz') { beginQuiz(S.quiz.scope, S.quiz.count || 10); }
+      else if (act === 'practice-node') {
+        if (!S.sel) return;
+        S.quiz = { view: 'setup', scope: 'node:' + S.sel, count: 0 };
+        showMask();
+        beginQuiz('node:' + S.sel, 0);
+      }
+      else if (act === 'answer') { answer(parseInt(t.dataset.k, 10)); }
+      else if (act === 'next-q') { nextQuestion(); }
+      else if (act === 'requiz') {
+        var sc = S.quiz.scope;
+        if (/^group:/.test(sc)) { startLevelQuiz(sc.slice(6)); }
+        else {
+          var c = S.quiz.items.length >= 30 ? 30 : Math.max(10, S.quiz.items.length);
+          S.quiz = { view: 'setup', scope: sc, count: c };
+          renderQuiz();
+        }
+      }
+      else if (act === 'retry-wrong') { retryWrong(); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var q = S.quiz;
+      if (!q) return;
+      if (q.view !== 'run') { if (e.key === 'Escape') { closeQuiz(); } return; }
+      var k = -1;
+      if (['1', '2', '3', '4'].indexOf(e.key) >= 0) k = parseInt(e.key, 10) - 1;
+      var low = e.key.toLowerCase();
+      if (['a', 'b', 'c', 'd'].indexOf(low) >= 0) k = ['a', 'b', 'c', 'd'].indexOf(low);
+      if (k >= 0 && !q.answered && k < q.items[q.i].q.o.length) { e.preventDefault(); answer(k); }
+      if (e.key === 'Enter' && q.answered) { e.preventDefault(); nextQuestion(); }
+    });
+
+    $('#search').addEventListener('input', function () { S.query = this.value; renderTree(); });
+    document.querySelectorAll('.fchip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.fchip').forEach(function (b) { b.classList.remove('on'); });
+        btn.classList.add('on');
+        S.filter = btn.dataset.filter;
+        renderTree();
+      });
+    });
+    $('#btn-test').addEventListener('click', function () { openQuizSetup('all'); });
+    $('#btn-badges').addEventListener('click', function () { openBadges(); });
+    $('#btn-mistakes').addEventListener('click', function () { openMistakes(); });
+    $('#btn-reset').addEventListener('click', function () {
+      if (!confirm('确定清空本机的全部进度（成长值、成就、闯关评级、答题记录）？不可恢复。')) return;
+      S.state = freshState();
+      saveProgress();
+      renderAll();
+    });
+    $('#btn-expand').addEventListener('click', function () {
+      var anyClosed = Object.keys(S.collapsed).some(function (k) { return S.collapsed[k] && k.charAt(0) === 'G'; });
+      S.collapsed = {};
+      if (!anyClosed) S.groups.forEach(function (g) { S.collapsed['G:' + g.data.id] = true; });
+      renderTree();
+    });
+  }
+
+  function init() {
+    loadProgress();
+    build();
+    renderAll();
+    bind();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
