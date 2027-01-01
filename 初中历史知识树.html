@@ -33,6 +33,12 @@ h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:.02em;}
   border-bottom:1px solid var(--line);
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.hub-link{
+  display:inline-flex;align-items:center;gap:3px;padding:6px 11px;border-radius:999px;flex:0 0 auto;
+  background:var(--panel2);border:1px solid var(--line);color:var(--ink2);font-size:12.5px;font-weight:700;
+  text-decoration:none;white-space:nowrap;transition:.16s ease;
+}
+.hub-link:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px);}
 .seal{
   width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:var(--red);color:#fff8ee;
   font-family:var(--serif);font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;
@@ -505,11 +511,32 @@ h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:.02em;}
   .qa-q{font-size:15px;}
   .qa-res-score{font-size:12px;}
 }
+/* ===== 问答题自动判分 ===== */
+.qa-jres{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:linear-gradient(135deg,#eff8f3,#eaf4ef);border:1px solid #c9e2d5;}
+.qa-jres-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;}
+.qa-jres-tag{font-size:11px;font-weight:700;color:#fff;background:var(--good);border-radius:6px;padding:2px 8px;}
+.qa-jres-main b{font-size:25px;line-height:1;color:var(--good);font-variant-numeric:tabular-nums;}
+.qa-jres-of{font-size:13px;color:var(--muted);}
+.qa-jres-pct{font-size:13px;font-weight:700;color:var(--ink);margin-left:4px;}
+.qa-jres-detail{font-size:12px;color:var(--ink2);margin-left:6px;}
+.qa-jres-sub{margin-top:6px;font-size:12px;line-height:1.7;color:var(--muted);}
+.qa-pt.half{border-color:#e2bf72;background:#fdf6e4;}
+.qa-pt.half .qa-check{background:var(--gold);border-color:var(--gold);}
+.qa-pt-state{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;white-space:nowrap;margin-top:1px;}
+.qa-pt-state.hit{color:var(--good);background:#e3f2ea;}
+.qa-pt-state.part{color:#96660f;background:#f8e8bd;}
+.qa-pt-state.miss{color:var(--bad);background:#fbe9e5;}
+.qa-pt.on .qa-pt-state.hit{background:#fff;}
+@media (max-width:560px){
+  .qa-jres-detail{display:block;margin-left:0;}
+  .qa-pt-state{font-size:10.5px;padding:1px 6px;}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
+    <a class="hub-link" href="https://qingyang2608.github.io/subject-hub/" title="返回学科选择">← 学科</a>
     <span class="seal">史</span>
     <div>
       <h1>初中历史知识树</h1>
@@ -2389,6 +2416,185 @@ window.__WD = [
 ];
 
 ;
+/* 问答题自动判分：离线关键词匹配（不联网、不调用外部服务）
+   用法：window.__JUDGE.judgeQa(题目对象, 用户答案文本) -> { got, total, pct, points:[{i,state(2满/1半/0无),ratio,gain,full}], empty }
+   说明：结果用于自评参考，学生可在界面上点击得分点手动改判。 */
+window.__JUDGE = (function () {
+  /* 常见同义表达归一：把不同说法映射到同一“标准词”，减少措辞差异导致的误判 */
+  var SYN = [
+    [/以人民为中心的发展思想|以人民为中心|人民至上|人民为中心/g, '以人民为中心'],
+    [/中国共产党领导|党的领导/g, '党的领导'],
+    [/依法治国|法治国家|法治社会/g, '法治'],
+    [/创新驱动发展战略|科技创新|自主创新/g, '科技创新'],
+    [/绿水青山就是金山银山|生态文明建设/g, '生态文明'],
+    [/中华民族共同体意识|中华民族共同体/g, '民族共同体'],
+    [/人类命运共同体|命运共同体/g, '命运共同体'],
+    [/全过程人民民主/g, '人民民主'],
+    [/人民代表大会制度/g, '人大制度'],
+    [/基层群众自治制度/g, '基层自治'],
+    [/社会主义核心价值观/g, '核心价值观'],
+    [/中华优秀传统文化|优秀传统文化/g, '传统文化'],
+    [/总体国家安全观/g, '国家安全'],
+    [/尊重和保障人权/g, '人权'],
+    [/从严治党/g, '从严治党'],
+    [/不但|不仅|不只/g, '不仅'],
+    [/抗日战争|全民族抗战|抗战/g, '抗日战争'],
+    [/甲午中日战争|甲午战争/g, '甲午战争'],
+    [/社会主义改造|三大改造/g, '三大改造'],
+    [/第一个五年计划|一五计划/g, '一五计划'],
+    [/家庭联产承包责任制|包产到户/g, '家庭联产承包责任制'],
+    [/中共十一届三中全会|十一届三中全会/g, '十一届三中全会'],
+    [/丝绸之路经济带|一带一路/g, '一带一路'],
+    [/中华人民共和国成立|新中国成立/g, '新中国成立']
+  ];
+
+  function norm(s) {
+    s = String(s == null ? '' : s);
+    s = s.replace(/[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]/g, '');
+    s = s.replace(/[（(]\s*[0-9一二三四五六七八九十]+\s*[)）]/g, '');
+    s = s.replace(/[，。、；：？！“”‘’"'（）()【】\[\]《》〈〉<>—–\-…·.,;:?!~～\s\u3000]/g, '');
+    for (var i = 0; i < SYN.length; i++) s = s.replace(SYN[i][0], SYN[i][1]);
+    return s;
+  }
+
+  /* 把一个得分点拆成若干“匹配单元”（短语） */
+  function unitsOf(pt) {
+    var t = String(pt || '');
+    t = t.replace(/^[^：:，。；]{1,10}[：:]\s*/, '');
+    t = t.replace(/[（(]\s*/g, '').replace(/\s*[）)]/g, '');
+    t = t.replace(/[“”"‘’']/g, '');
+    var raw = t.split(/[、，,；;+＋\/／]|以及|并且|同时|而且|还有/);
+    var out = [];
+    raw.forEach(function (u) {
+      u = norm(u);
+      if (u.length >= 2) out.push(u);
+    });
+    if (!out.length) {
+      var f = norm(t);
+      if (f) out.push(f);
+    }
+    return out;
+  }
+
+  /* 单元在用户答案中的覆盖率：短词要求原样出现；长短语按 2-gram 命中比例 */
+  function cover(unit, user) {
+    if (!unit || !user) return 0;
+    if (user.indexOf(unit) >= 0) return 1;
+    if (unit.length <= 3) return 0;
+    var hit = 0, tot = 0, seen = {};
+    for (var i = 0; i < unit.length - 1; i++) {
+      var b = unit.slice(i, i + 2);
+      if (seen[b]) continue;
+      seen[b] = 1; tot++;
+      if (user.indexOf(b) >= 0) hit++;
+    }
+    return tot ? hit / tot : 0;
+  }
+
+  /* 参考文本被用户覆盖的比例（bigram 覆盖率） */
+  function refCover(refNorm, user) {
+    if (!refNorm || !user) return 0;
+    if (user.indexOf(refNorm) >= 0) return 1;
+    if (refNorm.length <= 3) return 0;
+    var hit = 0, tot = 0, seen = {};
+    for (var i = 0; i < refNorm.length - 1; i++) {
+      var b = refNorm.slice(i, i + 2);
+      if (seen[b]) continue;
+      seen[b] = 1; tot++;
+      if (user.indexOf(b) >= 0) hit++;
+    }
+    return tot ? hit / tot : 0;
+  }
+
+  /* ---------- 参考答案分句 + 与得分点对齐（DP 顺序分组） ---------- */
+  function splitRef(ans) {
+    var s = String(ans || '').trim();
+    if (!s) return [];
+    var marks = s.match(/[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯]/g);
+    var parts;
+    if (marks && marks.length >= 2) {
+      parts = s.split(/(?=[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯])/);
+    } else {
+      parts = s.split(/[。；;！？!?]/);
+    }
+    parts = parts.map(function (x) { return x.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯]\s*/, '').trim(); })
+      .filter(function (x) { return norm(x).length >= 2; });
+    return parts;
+  }
+  function refine(parts) {
+    var out = [];
+    parts.forEach(function (p) {
+      p.split(/[，,。；;！？!?]/).forEach(function (x) { x = x.trim(); if (norm(x).length >= 2) out.push(x); });
+    });
+    return out;
+  }
+  function alignRef(pts, ans) {
+    var parts = splitRef(ans);
+    if (!parts.length || !pts.length) return pts.map(function () { return ''; });
+    var k = pts.length;
+    if (parts.length < k) parts = refine(parts);
+    var n = parts.length;
+    if (n < k) return pts.map(function () { return ''; });
+    var np = parts.map(norm), npPts = pts.map(function (p) { return norm(p); });
+    var NEG = -1e9;
+    var dp = [], cut = [], i, j, t;
+    for (i = 0; i <= k; i++) { dp.push(new Array(n + 1).fill(NEG)); cut.push(new Array(n + 1).fill(-1)); }
+    dp[0][0] = 0;
+    for (i = 1; i <= k; i++) {
+      for (j = i; j <= n; j++) {
+        for (t = i - 1; t < j; t++) {
+          if (dp[i - 1][t] <= NEG / 2) continue;
+          var seg = np.slice(t, j).join('');
+          var c = refCover(npPts[i - 1], seg);
+          var want = (i - 0.5) / k, have = ((t + j - 1) / 2 + 0.5) / n;
+          var sc = dp[i - 1][t] + c + 0.12 * (1 - Math.abs(want - have));
+          if (sc > dp[i][j]) { dp[i][j] = sc; cut[i][j] = t; }
+        }
+      }
+    }
+    var out = new Array(k), end = n;
+    for (i = k; i >= 1; i--) {
+      var st = cut[i][end];
+      out[i - 1] = parts.slice(st, end).join('；');
+      end = st;
+    }
+    return out;
+  }
+
+  function judgePoint(pt, refText, user) {
+    var units = unitsOf(pt);
+    var totalW = 0, hitW = 0;
+    units.forEach(function (u) {
+      var w = u.length <= 3 ? 0.7 : 1;
+      totalW += w; hitW += w * cover(u, user);
+    });
+    var r1 = totalW ? hitW / totalW : 0;
+    var r2 = refText ? refCover(norm(refText), user) : 0;
+    return Math.max(r1, r2);
+  }
+
+  function stateOf(ratio) { return ratio >= 0.62 ? 2 : ratio >= 0.34 ? 1 : 0; }
+
+  function judgeQa(w, userText) {
+    var user = norm(userText);
+    var pts = (w.pts || []).map(function (p) { return p[0]; });
+    var refs = alignRef(pts, w.ans || '');
+    var total = 0, got = 0, points = [];
+    (w.pts || []).forEach(function (p, i) {
+      var full = p[1] || 0;
+      var ratio = user ? judgePoint(p[0], refs[i] || '', user) : 0;
+      var st = stateOf(ratio);
+      var gain = st === 2 ? full : st === 1 ? Math.floor(full / 2) : 0;
+      total += full; got += gain;
+      points.push({ i: i, state: st, ratio: Math.round(ratio * 100), gain: gain, full: full, ref: refs[i] || '' });
+    });
+    return { got: got, total: total, pct: total ? Math.round(got / total * 100) : 0, points: points, empty: !user };
+  }
+
+  return { judgeQa: judgeQa, _norm: norm, _units: unitsOf, _align: alignRef };
+})();
+
+;
 /* 初中历史知识树 · 交互逻辑 v2（闯关 + 成长值 + 成就） */
 (function () {
   'use strict';
@@ -3204,18 +3410,36 @@ window.__WD = [
     S.quiz = { view: 'qa-run', scope: scope, items: picked, i: 0, revealed: false, hits: [], results: [], draft: {}, startAt: Date.now(), finished: false };
     renderQuiz();
   }
-  function qaReveal() {
+  function qaPointGain(p, st) { return st === 2 ? p[1] : st === 1 ? Math.floor(p[1] / 2) : 0; }
+  function qaJudge() {
     var q = S.quiz;
     if (!q || q.view !== 'qa-run' || q.revealed) return;
+    var it = q.items[q.i], w = it.qa;
+    var draft = q.draft[q.i] || '';
+    var J = window.__JUDGE;
+    var res = J ? J.judgeQa(w, draft) : null;
     q.revealed = true;
-    q.hits = q.items[q.i].qa.pts.map(function () { return false; });
+    q.judged = true;
+    q.manual = {};
+    q.autoEmpty = res ? res.empty : true;
+    q.hits = w.pts.map(function (p, i) { return res && res.points[i] ? res.points[i].state : 0; });
+    q.autoHits = q.hits.slice();
     renderQuiz();
   }
+  function qaRejudge() {
+    var q = S.quiz;
+    if (!q || q.view !== 'qa-run' || !q.revealed) return;
+    q.revealed = false; q.judged = false; q.manual = {}; q.hits = []; q.autoHits = null;
+    renderQuiz();
+  }
+  function qaReveal() { qaJudge(); }
   function qaHit(i) {
     var q = S.quiz;
     if (!q || q.view !== 'qa-run' || !q.revealed) return;
     if (i < 0 || i >= q.hits.length) return;
-    q.hits[i] = !q.hits[i];
+    var cur = q.hits[i] || 0;
+    q.hits[i] = cur === 0 ? 2 : cur === 2 ? 1 : 0;
+    q.manual[i] = true;
     renderQuiz();
   }
   function applyQaResult(w, leaf, got, total, pct) {
@@ -3249,12 +3473,13 @@ window.__WD = [
     if (!q || q.view !== 'qa-run' || !q.revealed) return;
     var it = q.items[q.i], w = it.qa;
     var total = qaTotal(w), got = 0;
-    w.pts.forEach(function (p, i) { if (q.hits[i]) got += p[1]; });
+    w.pts.forEach(function (p, i) { got += qaPointGain(p, q.hits[i] || 0); });
     var pct = total ? Math.round(got / total * 100) : 0;
     var gain = applyQaResult(w, it.leaf, got, total, pct);
     q.results.push({
       id: w.id, got: got, total: total, pct: pct, gain: gain,
-      missed: w.pts.map(function (p, i) { return q.hits[i] ? -1 : i; }).filter(function (x) { return x >= 0; })
+      missed: w.pts.map(function (p, i) { return (q.hits[i] || 0) === 0 ? i : -1; }).filter(function (x) { return x >= 0; }),
+      partial: w.pts.map(function (p, i) { return (q.hits[i] || 0) === 1 ? i : -1; }).filter(function (x) { return x >= 0; })
     });
     if (q.i === q.items.length - 1) {
       q.view = 'qa-result';
@@ -3265,7 +3490,7 @@ window.__WD = [
       if (S.view === 'node') renderDetail();
       return;
     }
-    q.i++; q.revealed = false; q.hits = [];
+    q.i++; q.revealed = false; q.judged = false; q.hits = []; q.manual = {}; q.autoHits = null;
     renderQuiz();
   }
   function qaRetryMissed() {
@@ -3322,21 +3547,41 @@ window.__WD = [
       var it = q.items[q.i], w = it.qa, leaf = it.leaf;
       var total = qaTotal(w);
       var got = 0;
-      if (q.revealed) w.pts.forEach(function (p, i) { if (q.hits[i]) got += p[1]; });
+      if (q.revealed) w.pts.forEach(function (p, i) { got += qaPointGain(p, q.hits[i] || 0); });
       var prog = Math.round(q.i / q.items.length * 100);
       var draft = q.draft[q.i] || '';
+      var manualN = q.revealed && q.manual ? Object.keys(q.manual).length : 0;
       var ptsHtml = w.pts.map(function (p, i) {
-        var on = !!q.hits[i];
-        return '<button class="qa-pt' + (on ? ' on' : '') + '" data-act="qa-hit" data-i="' + i + '">' +
-          '<span class="qa-check">' + (on ? '✓' : '') + '</span>' +
+        var st = q.revealed ? (q.hits[i] || 0) : 0;
+        var gain = qaPointGain(p, st);
+        var tag = st === 2 ? '<span class="qa-pt-state hit">✓ 命中</span>'
+          : st === 1 ? '<span class="qa-pt-state part">◐ 半对</span>'
+            : '<span class="qa-pt-state miss">✗ 未答到</span>';
+        return '<button class="qa-pt' + (st === 2 ? ' on' : st === 1 ? ' half' : '') + '" data-act="qa-hit" data-i="' + i + '" title="点击可手动改判：命中 / 半对 / 未答到">' +
+          '<span class="qa-check">' + (st === 2 ? '✓' : st === 1 ? '◐' : '') + '</span>' +
           '<span class="qa-pt-txt">' + (i + 1) + '. ' + rich(p[0]) + '</span>' +
-          '<span class="qa-pt-sc">' + p[1] + ' 分</span></button>';
+          tag +
+          '<span class="qa-pt-sc">' + (q.revealed ? gain + ' / ' + p[1] + ' 分' : p[1] + ' 分') + '</span></button>';
       }).join('');
+      var pctNow = total ? Math.round(got / total * 100) : 0;
+      var jres = '';
+      if (q.revealed) {
+        var hitN = 0, partN = 0, missN = 0;
+        w.pts.forEach(function (p, i) { var s = q.hits[i] || 0; if (s === 2) hitN++; else if (s === 1) partN++; else missN++; });
+        jres = '<div class="qa-jres">' +
+          '<div class="qa-jres-main"><span class="qa-jres-tag">' + (manualN ? '手动改判' : '自动判分') + '</span>' +
+          '<b>' + got + '</b><span class="qa-jres-of">/ ' + total + ' 分</span>' +
+          '<span class="qa-jres-pct">' + pctNow + '% · ' + qaScoreLabel(pctNow) + '</span>' +
+          '<span class="qa-jres-detail">命中 ' + hitN + ' 点' + (partN ? ' · 半对 ' + partN + ' 点' : '') + ' · 未答到 ' + missN + ' 点</span></div>' +
+          '<div class="qa-jres-sub">' + (q.autoEmpty ? '未检测到作答内容，判 0 分。' : '按得分点对应的知识点比对给分：命中得满分、半对得一半、未答到不得分。') + '点下方得分点可手动改判（命中 / 半对 / 未答到）。</div>' +
+          '</div>';
+      }
       var refHtml = q.revealed ? '<div class="qa-ref">' +
+        jres +
         '<div class="qa-ref-label">参考答案</div>' +
         '<div class="qa-ref-ans">' + rich(w.ans) + '</div>' +
-        '<div class="qa-ref-label">得分点（答到就点一下，意思相近也算）' +
-        '<span class="qa-total">自评 <b>' + got + '</b> / ' + total + ' 分 · ' + qaScoreLabel(total ? Math.round(got / total * 100) : 0) + '</span></div>' +
+        '<div class="qa-ref-label">得分点与判分（按知识点）' +
+        '<span class="qa-total">' + (manualN ? '手动改判 ' : '自动判分 ') + '<b>' + got + '</b> / ' + total + ' 分 · ' + qaScoreLabel(pctNow) + '</span></div>' +
         '<div class="qa-pt-list">' + ptsHtml + '</div>' +
         (w.tip ? '<div class="qa-tip">💡 ' + rich(w.tip) + '</div>' : '') +
         '</div>' : '';
@@ -3351,14 +3596,14 @@ window.__WD = [
         '<span class="qa-full">满分 ' + total + ' 分</span></div>' +
         (w.mat ? '<div class="qa-mat">' + rich(w.mat) + '</div>' : '') +
         '<div class="qa-q">' + rich(w.q) + '</div>' +
-        '<textarea id="qa-draft" class="qa-draft" rows="5" placeholder="先自己写下要点（列关键词也行），写完再对答案，记得才牢。">' + esc(draft) + '</textarea>' +
+        '<textarea id="qa-draft" class="qa-draft" rows="5" placeholder="先写下要点（列关键词也行），写完点【提交判分】，系统按知识点给出得分情况。">' + esc(draft) + '</textarea>' +
         '<p class="qa-strategy">答题模板：审设问（问什么答什么）→ 按“时间 + 人物 + 事件 + 内容 + 影响”分点作答 → 每点写成一句完整的话，标上 ①②③。</p>' +
         refHtml +
         '<div class="qz-foot">' +
-        '<span class="qz-hint">' + (q.revealed ? '勾选得分点后点“下一题”提交自评' : '先憋 1 分钟，再看参考答案') + '</span>' +
+        '<span class="qz-hint">' + (q.revealed ? '看判分结果，点得分点可改判，确认后记录成绩' : '先写下要点，提交后按知识点自动判分') + '</span>' +
         (q.revealed
-          ? '<button class="btn primary" data-act="qa-next">' + (q.i === q.items.length - 1 ? '提交并查看结果' : '下一题 →') + '</button>'
-          : '<button class="btn primary" data-act="qa-reveal">查看参考答案与得分点</button>') +
+          ? '<button class="btn ghost" data-act="qa-rejudge">改答案重判</button><button class="btn primary" data-act="qa-next">' + (q.i === q.items.length - 1 ? '确认并查看结果' : '确认，下一题 →') + '</button>'
+          : '<button class="btn primary" data-act="qa-judge">提交判分</button>') +
         '</div></div>';
       return;
     }
@@ -3382,8 +3627,11 @@ window.__WD = [
           '<div class="qa-res-top"><button class="link" data-jump="' + w._leaf.id + '">' + esc(w._leaf.t) + '</button>' +
           '<span class="qa-res-score">' + r.got + ' / ' + r.total + ' 分 · ' + r.pct + '%' + (r.pct >= 100 ? ' 🎉' : '') + '</span></div>' +
           '<div class="qa-res-q">' + rich(w.q) + '</div>' +
-          (r.missed.length
-            ? '<div class="qa-missed"><b>漏掉：</b>' + r.missed.map(function (i) { return rich(w.pts[i][0]) + '（' + w.pts[i][1] + '分）'; }).join('；') + '</div>'
+          ((r.missed.length || (r.partial && r.partial.length))
+            ? '<div class="qa-missed">' +
+              (r.missed.length ? '<b>未答到：</b>' + r.missed.map(function (i) { return rich(w.pts[i][0]) + '（' + w.pts[i][1] + '分）'; }).join('；') : '') +
+              (r.partial && r.partial.length ? (r.missed.length ? '<br>' : '') + '<b>半对：</b>' + r.partial.map(function (i) { return rich(w.pts[i][0]) + '（+' + Math.floor(w.pts[i][1] / 2) + '分）'; }).join('；') : '') +
+              '</div>'
             : '<div class="qa-allpts">✓ 得分点全部命中</div>') +
           '<button class="btn ghost sm" data-act="toggle-qa-ans">查看参考答案与得分点 ▾</button>' +
           qaAnswerHtml(w) +
@@ -3601,6 +3849,8 @@ window.__WD = [
       else if (act === 'qa-scope') { S.quiz.scope = t.dataset.scope; renderQuiz(); }
       else if (act === 'qa-count') { S.quiz.count = parseInt(t.dataset.count, 10); renderQuiz(); }
       else if (act === 'qa-go') { beginQa(S.quiz.scope, S.quiz.count || 0); }
+      else if (act === 'qa-judge') { qaJudge(); }
+      else if (act === 'qa-rejudge') { qaRejudge(); }
       else if (act === 'qa-reveal') { qaReveal(); }
       else if (act === 'qa-hit') { qaHit(parseInt(t.dataset.i, 10)); }
       else if (act === 'qa-next') { qaNext(); }

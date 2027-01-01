@@ -813,18 +813,36 @@
     S.quiz = { view: 'qa-run', scope: scope, items: picked, i: 0, revealed: false, hits: [], results: [], draft: {}, startAt: Date.now(), finished: false };
     renderQuiz();
   }
-  function qaReveal() {
+  function qaPointGain(p, st) { return st === 2 ? p[1] : st === 1 ? Math.floor(p[1] / 2) : 0; }
+  function qaJudge() {
     var q = S.quiz;
     if (!q || q.view !== 'qa-run' || q.revealed) return;
+    var it = q.items[q.i], w = it.qa;
+    var draft = q.draft[q.i] || '';
+    var J = window.__JUDGE;
+    var res = J ? J.judgeQa(w, draft) : null;
     q.revealed = true;
-    q.hits = q.items[q.i].qa.pts.map(function () { return false; });
+    q.judged = true;
+    q.manual = {};
+    q.autoEmpty = res ? res.empty : true;
+    q.hits = w.pts.map(function (p, i) { return res && res.points[i] ? res.points[i].state : 0; });
+    q.autoHits = q.hits.slice();
     renderQuiz();
   }
+  function qaRejudge() {
+    var q = S.quiz;
+    if (!q || q.view !== 'qa-run' || !q.revealed) return;
+    q.revealed = false; q.judged = false; q.manual = {}; q.hits = []; q.autoHits = null;
+    renderQuiz();
+  }
+  function qaReveal() { qaJudge(); }
   function qaHit(i) {
     var q = S.quiz;
     if (!q || q.view !== 'qa-run' || !q.revealed) return;
     if (i < 0 || i >= q.hits.length) return;
-    q.hits[i] = !q.hits[i];
+    var cur = q.hits[i] || 0;
+    q.hits[i] = cur === 0 ? 2 : cur === 2 ? 1 : 0;
+    q.manual[i] = true;
     renderQuiz();
   }
   function applyQaResult(w, leaf, got, total, pct) {
@@ -858,12 +876,13 @@
     if (!q || q.view !== 'qa-run' || !q.revealed) return;
     var it = q.items[q.i], w = it.qa;
     var total = qaTotal(w), got = 0;
-    w.pts.forEach(function (p, i) { if (q.hits[i]) got += p[1]; });
+    w.pts.forEach(function (p, i) { got += qaPointGain(p, q.hits[i] || 0); });
     var pct = total ? Math.round(got / total * 100) : 0;
     var gain = applyQaResult(w, it.leaf, got, total, pct);
     q.results.push({
       id: w.id, got: got, total: total, pct: pct, gain: gain,
-      missed: w.pts.map(function (p, i) { return q.hits[i] ? -1 : i; }).filter(function (x) { return x >= 0; })
+      missed: w.pts.map(function (p, i) { return (q.hits[i] || 0) === 0 ? i : -1; }).filter(function (x) { return x >= 0; }),
+      partial: w.pts.map(function (p, i) { return (q.hits[i] || 0) === 1 ? i : -1; }).filter(function (x) { return x >= 0; })
     });
     if (q.i === q.items.length - 1) {
       q.view = 'qa-result';
@@ -874,7 +893,7 @@
       if (S.view === 'node') renderDetail();
       return;
     }
-    q.i++; q.revealed = false; q.hits = [];
+    q.i++; q.revealed = false; q.judged = false; q.hits = []; q.manual = {}; q.autoHits = null;
     renderQuiz();
   }
   function qaRetryMissed() {
@@ -931,21 +950,41 @@
       var it = q.items[q.i], w = it.qa, leaf = it.leaf;
       var total = qaTotal(w);
       var got = 0;
-      if (q.revealed) w.pts.forEach(function (p, i) { if (q.hits[i]) got += p[1]; });
+      if (q.revealed) w.pts.forEach(function (p, i) { got += qaPointGain(p, q.hits[i] || 0); });
       var prog = Math.round(q.i / q.items.length * 100);
       var draft = q.draft[q.i] || '';
+      var manualN = q.revealed && q.manual ? Object.keys(q.manual).length : 0;
       var ptsHtml = w.pts.map(function (p, i) {
-        var on = !!q.hits[i];
-        return '<button class="qa-pt' + (on ? ' on' : '') + '" data-act="qa-hit" data-i="' + i + '">' +
-          '<span class="qa-check">' + (on ? '✓' : '') + '</span>' +
+        var st = q.revealed ? (q.hits[i] || 0) : 0;
+        var gain = qaPointGain(p, st);
+        var tag = st === 2 ? '<span class="qa-pt-state hit">✓ 命中</span>'
+          : st === 1 ? '<span class="qa-pt-state part">◐ 半对</span>'
+            : '<span class="qa-pt-state miss">✗ 未答到</span>';
+        return '<button class="qa-pt' + (st === 2 ? ' on' : st === 1 ? ' half' : '') + '" data-act="qa-hit" data-i="' + i + '" title="点击可手动改判：命中 / 半对 / 未答到">' +
+          '<span class="qa-check">' + (st === 2 ? '✓' : st === 1 ? '◐' : '') + '</span>' +
           '<span class="qa-pt-txt">' + (i + 1) + '. ' + rich(p[0]) + '</span>' +
-          '<span class="qa-pt-sc">' + p[1] + ' 分</span></button>';
+          tag +
+          '<span class="qa-pt-sc">' + (q.revealed ? gain + ' / ' + p[1] + ' 分' : p[1] + ' 分') + '</span></button>';
       }).join('');
+      var pctNow = total ? Math.round(got / total * 100) : 0;
+      var jres = '';
+      if (q.revealed) {
+        var hitN = 0, partN = 0, missN = 0;
+        w.pts.forEach(function (p, i) { var s = q.hits[i] || 0; if (s === 2) hitN++; else if (s === 1) partN++; else missN++; });
+        jres = '<div class="qa-jres">' +
+          '<div class="qa-jres-main"><span class="qa-jres-tag">' + (manualN ? '手动改判' : '自动判分') + '</span>' +
+          '<b>' + got + '</b><span class="qa-jres-of">/ ' + total + ' 分</span>' +
+          '<span class="qa-jres-pct">' + pctNow + '% · ' + qaScoreLabel(pctNow) + '</span>' +
+          '<span class="qa-jres-detail">命中 ' + hitN + ' 点' + (partN ? ' · 半对 ' + partN + ' 点' : '') + ' · 未答到 ' + missN + ' 点</span></div>' +
+          '<div class="qa-jres-sub">' + (q.autoEmpty ? '未检测到作答内容，判 0 分。' : '按得分点对应的知识点比对给分：命中得满分、半对得一半、未答到不得分。') + '点下方得分点可手动改判（命中 / 半对 / 未答到）。</div>' +
+          '</div>';
+      }
       var refHtml = q.revealed ? '<div class="qa-ref">' +
+        jres +
         '<div class="qa-ref-label">参考答案</div>' +
         '<div class="qa-ref-ans">' + rich(w.ans) + '</div>' +
-        '<div class="qa-ref-label">得分点（答到就点一下，意思相近也算）' +
-        '<span class="qa-total">自评 <b>' + got + '</b> / ' + total + ' 分 · ' + qaScoreLabel(total ? Math.round(got / total * 100) : 0) + '</span></div>' +
+        '<div class="qa-ref-label">得分点与判分（按知识点）' +
+        '<span class="qa-total">' + (manualN ? '手动改判 ' : '自动判分 ') + '<b>' + got + '</b> / ' + total + ' 分 · ' + qaScoreLabel(pctNow) + '</span></div>' +
         '<div class="qa-pt-list">' + ptsHtml + '</div>' +
         (w.tip ? '<div class="qa-tip">💡 ' + rich(w.tip) + '</div>' : '') +
         '</div>' : '';
@@ -960,14 +999,14 @@
         '<span class="qa-full">满分 ' + total + ' 分</span></div>' +
         (w.mat ? '<div class="qa-mat">' + rich(w.mat) + '</div>' : '') +
         '<div class="qa-q">' + rich(w.q) + '</div>' +
-        '<textarea id="qa-draft" class="qa-draft" rows="5" placeholder="先自己写下要点（列关键词也行），写完再对答案，记得才牢。">' + esc(draft) + '</textarea>' +
+        '<textarea id="qa-draft" class="qa-draft" rows="5" placeholder="先写下要点（列关键词也行），写完点【提交判分】，系统按知识点给出得分情况。">' + esc(draft) + '</textarea>' +
         '<p class="qa-strategy">答题模板：审设问（问什么答什么）→ 按“时间 + 人物 + 事件 + 内容 + 影响”分点作答 → 每点写成一句完整的话，标上 ①②③。</p>' +
         refHtml +
         '<div class="qz-foot">' +
-        '<span class="qz-hint">' + (q.revealed ? '勾选得分点后点“下一题”提交自评' : '先憋 1 分钟，再看参考答案') + '</span>' +
+        '<span class="qz-hint">' + (q.revealed ? '看判分结果，点得分点可改判，确认后记录成绩' : '先写下要点，提交后按知识点自动判分') + '</span>' +
         (q.revealed
-          ? '<button class="btn primary" data-act="qa-next">' + (q.i === q.items.length - 1 ? '提交并查看结果' : '下一题 →') + '</button>'
-          : '<button class="btn primary" data-act="qa-reveal">查看参考答案与得分点</button>') +
+          ? '<button class="btn ghost" data-act="qa-rejudge">改答案重判</button><button class="btn primary" data-act="qa-next">' + (q.i === q.items.length - 1 ? '确认并查看结果' : '确认，下一题 →') + '</button>'
+          : '<button class="btn primary" data-act="qa-judge">提交判分</button>') +
         '</div></div>';
       return;
     }
@@ -991,8 +1030,11 @@
           '<div class="qa-res-top"><button class="link" data-jump="' + w._leaf.id + '">' + esc(w._leaf.t) + '</button>' +
           '<span class="qa-res-score">' + r.got + ' / ' + r.total + ' 分 · ' + r.pct + '%' + (r.pct >= 100 ? ' 🎉' : '') + '</span></div>' +
           '<div class="qa-res-q">' + rich(w.q) + '</div>' +
-          (r.missed.length
-            ? '<div class="qa-missed"><b>漏掉：</b>' + r.missed.map(function (i) { return rich(w.pts[i][0]) + '（' + w.pts[i][1] + '分）'; }).join('；') + '</div>'
+          ((r.missed.length || (r.partial && r.partial.length))
+            ? '<div class="qa-missed">' +
+              (r.missed.length ? '<b>未答到：</b>' + r.missed.map(function (i) { return rich(w.pts[i][0]) + '（' + w.pts[i][1] + '分）'; }).join('；') : '') +
+              (r.partial && r.partial.length ? (r.missed.length ? '<br>' : '') + '<b>半对：</b>' + r.partial.map(function (i) { return rich(w.pts[i][0]) + '（+' + Math.floor(w.pts[i][1] / 2) + '分）'; }).join('；') : '') +
+              '</div>'
             : '<div class="qa-allpts">✓ 得分点全部命中</div>') +
           '<button class="btn ghost sm" data-act="toggle-qa-ans">查看参考答案与得分点 ▾</button>' +
           qaAnswerHtml(w) +
@@ -1210,6 +1252,8 @@
       else if (act === 'qa-scope') { S.quiz.scope = t.dataset.scope; renderQuiz(); }
       else if (act === 'qa-count') { S.quiz.count = parseInt(t.dataset.count, 10); renderQuiz(); }
       else if (act === 'qa-go') { beginQa(S.quiz.scope, S.quiz.count || 0); }
+      else if (act === 'qa-judge') { qaJudge(); }
+      else if (act === 'qa-rejudge') { qaRejudge(); }
       else if (act === 'qa-reveal') { qaReveal(); }
       else if (act === 'qa-hit') { qaHit(parseInt(t.dataset.i, 10)); }
       else if (act === 'qa-next') { qaNext(); }

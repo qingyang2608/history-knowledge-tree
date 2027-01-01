@@ -33,6 +33,12 @@ h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:.02em;}
   border-bottom:1px solid var(--line);
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.hub-link{
+  display:inline-flex;align-items:center;gap:3px;padding:6px 11px;border-radius:999px;flex:0 0 auto;
+  background:var(--panel2);border:1px solid var(--line);color:var(--ink2);font-size:12.5px;font-weight:700;
+  text-decoration:none;white-space:nowrap;transition:.16s ease;
+}
+.hub-link:hover{border-color:var(--red);color:var(--red);transform:translateY(-1px);}
 .seal{
   width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:var(--red);color:#fff8ee;
   font-family:var(--serif);font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;
@@ -505,11 +511,32 @@ h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:.02em;}
   .qa-q{font-size:15px;}
   .qa-res-score{font-size:12px;}
 }
+/* ===== 问答题自动判分 ===== */
+.qa-jres{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:linear-gradient(135deg,#eff8f3,#eaf4ef);border:1px solid #c9e2d5;}
+.qa-jres-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;}
+.qa-jres-tag{font-size:11px;font-weight:700;color:#fff;background:var(--good);border-radius:6px;padding:2px 8px;}
+.qa-jres-main b{font-size:25px;line-height:1;color:var(--good);font-variant-numeric:tabular-nums;}
+.qa-jres-of{font-size:13px;color:var(--muted);}
+.qa-jres-pct{font-size:13px;font-weight:700;color:var(--ink);margin-left:4px;}
+.qa-jres-detail{font-size:12px;color:var(--ink2);margin-left:6px;}
+.qa-jres-sub{margin-top:6px;font-size:12px;line-height:1.7;color:var(--muted);}
+.qa-pt.half{border-color:#e2bf72;background:#fdf6e4;}
+.qa-pt.half .qa-check{background:var(--gold);border-color:var(--gold);}
+.qa-pt-state{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;white-space:nowrap;margin-top:1px;}
+.qa-pt-state.hit{color:var(--good);background:#e3f2ea;}
+.qa-pt-state.part{color:#96660f;background:#f8e8bd;}
+.qa-pt-state.miss{color:var(--bad);background:#fbe9e5;}
+.qa-pt.on .qa-pt-state.hit{background:#fff;}
+@media (max-width:560px){
+  .qa-jres-detail{display:block;margin-left:0;}
+  .qa-pt-state{font-size:10.5px;padding:1px 6px;}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
+    <a class="hub-link" href="https://qingyang2608.github.io/subject-hub/" title="返回学科选择">← 学科</a>
     <span class="seal">史</span>
     <div>
       <h1>初中历史知识树</h1>
@@ -568,6 +595,7 @@ h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:.02em;}
 <script src="d4.js"></script>
 <script src="d5.js"></script>
 <script src="wenda.js"></script>
+<script src="judge.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
